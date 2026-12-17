@@ -1,6 +1,6 @@
 # The decision framework
 
-Every add-on you install costs something: context the model reads on every turn, files it changes, hooks that run on every tool call, money, or a dependency on someone else's maintenance. This page is the rule set the atlas uses to decide whether that cost is worth paying **for a specific project**. The bundled [`atlas` plugin](../plugins/atlas) makes Claude apply it for you.
+Every add-on you install costs something: context the model reads on every turn, files it changes, hooks that run on every tool call, money, or a dependency on someone else's maintenance. This page is the rule set the atlas uses to decide whether that cost is worth paying **for a specific project**. The bundled [`stack-atlas` plugin](../plugins/stack-atlas) makes Claude apply it for you.
 
 The short version: **install a tool only when it does a job this project actually has, better than what is already installed, at a cost you can see.** Popularity is evidence, not a reason.
 
@@ -71,4 +71,4 @@ The catalog is a snapshot. Before installing for a new project:
 
 - Re-run the decision when the project changes direction.
 - Remove anything not used in the last few sessions. Fewer tools means more context for the work.
-- Record each decision in the project's `ATLAS.md` (the `atlas` plugin does this) so the next session does not redo it.
+- Record each decision in the project's `ATLAS.md` (the `stack-atlas` plugin does this) so the next session does not redo it.

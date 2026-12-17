@@ -1,6 +1,6 @@
 # Catalog schema
 
-`catalog/catalog.yaml` is the single source of truth. Category pages, the starter-kit page, the README tables and the copy bundled with the `atlas` plugin are generated from it by `scripts/build.py`. `scripts/validate.py` enforces every rule below.
+`catalog/catalog.yaml` is the single source of truth. Category pages, the starter-kit page, the README tables and the copy bundled with the `stack-atlas` plugin are generated from it by `scripts/build.py`. `scripts/validate.py` enforces every rule below.
 
 ## Tool entry
 

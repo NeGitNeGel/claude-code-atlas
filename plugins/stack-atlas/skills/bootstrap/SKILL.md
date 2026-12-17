@@ -9,7 +9,7 @@ Pick the smallest set of add-ons that does this project's real jobs. Every tool 
 
 Bundled data, read only what you need:
 
-- `references/catalog.yaml` — 100+ tools with verdict, context cost, file impact, paid, local-machine need, conflicts, install commands and evidence.
+- `references/catalog.yaml` — 100+ tools with verdict, context cost, file impact, paid, local-machine need, conflicts, source and evidence.
 - `references/kits.yaml` — minimal starter sets per project type.
 
 The catalog is a snapshot. Its `meta.last_reviewed` date tells you how old it is.
@@ -33,7 +33,7 @@ Match the project to the closest kit in `kits.yaml`. Take its `install` list, th
 
 Search before deciding — the catalog may be out of date:
 
-- `find-skills` or `npx skills find <topic>`;
+- the find-skills skill, if it is installed;
 - the official marketplace (`/plugin` → Discover) and claude.com/plugins;
 - "<product> Claude Code plugin" / "<product> MCP server" on the web — prefer the vendor's own tool.
 
@@ -70,7 +70,7 @@ Always get explicit approval before installing a tool that costs money, writes s
 
 ### 6. Install and verify
 
-Run the approved install commands. Then confirm each one loaded (`claude plugin list`, `claude mcp list`, or the skill appearing). Report failures plainly; do not retry blindly.
+Install each approved tool by following the instructions on its `source` page — the vendor's README or docs are the authority, not this catalog. Then confirm each one loaded (`claude plugin list`, `claude mcp list`, or the skill appearing). Report failures plainly; do not retry blindly.
 
 ### 7. Record the decision
 
@@ -88,4 +88,4 @@ Last reviewed: <date> · catalog snapshot: <meta.last_reviewed>
 - <tool> — <one-line reason>
 ```
 
-Future sessions read `ATLAS.md` instead of redoing the analysis. Use `/atlas:audit` later to prune.
+Future sessions read `ATLAS.md` instead of redoing the analysis. Use `/stack-atlas:audit` later to prune.

@@ -13,7 +13,7 @@ a decision framework, starter kits for common projects, and a plugin that applie
 
 <!-- atlas:count -->
 **109 tools** · last reviewed **2026-12-17**
-<!-- /atlas:count -->
+<!-- /stack-atlas:count -->
 
 [Türkçe](README.tr.md)
 
@@ -38,11 +38,11 @@ The atlas answers a narrower question: **for the project in front of you, what i
 
 ```text
 /plugin marketplace add NeGitNeGel/claude-code-atlas
-/plugin install atlas@claude-code-atlas
-/atlas:bootstrap
+/plugin install stack-atlas@claude-code-atlas
+/stack-atlas:bootstrap
 ```
 
-`bootstrap` reads your project, starts from the closest starter kit, searches for anything newer than the catalog, scores every candidate, shows you a plan with the cost of each tool, installs only what you approve, and records the decisions in `ATLAS.md`. Later, `/atlas:audit` finds what to remove.
+`bootstrap` reads your project, starts from the closest starter kit, searches for anything newer than the catalog, scores every candidate, shows you a plan with the cost of each tool, installs only what you approve, and records the decisions in `ATLAS.md`. Later, `/stack-atlas:audit` finds what to remove.
 
 ### Or pick a starter kit yourself
 
@@ -62,7 +62,7 @@ The atlas answers a narrower question: **for the project in front of you, what i
 | [Data analysis and reporting](docs/starter-kits.md#data-analysis-and-reporting) | Questions answered from data, delivered as reports or decks. |
 | [Business automation](docs/starter-kits.md#business-automation) | Connecting SaaS apps and running recurring jobs. |
 | [Joining an existing codebase](docs/starter-kits.md#joining-an-existing-codebase) | Understanding and safely changing code you did not write. |
-<!-- /atlas:kits -->
+<!-- /stack-atlas:kits -->
 
 ### Or browse by category
 
@@ -90,7 +90,7 @@ The atlas answers a narrower question: **for the project in front of you, what i
 | [Web research and scraping](docs/catalog/research.md) | 4 | Playwright, Firecrawl |
 | [Large collections (cherry-pick only)](docs/catalog/collections.md) | 7 | — |
 | [Libraries and engines (project dependencies)](docs/catalog/libraries.md) | 4 | — |
-<!-- /atlas:categories -->
+<!-- /stack-atlas:categories -->
 
 ## What the evidence says
 
@@ -116,7 +116,7 @@ A few findings that change what you should install:
 | taste-skill | Same job as Impeccable or Hallmark with conflicting rules — install one design skill. |
 | TRELLIS.2 | No 24 GB NVIDIA GPU — use fal or Blender instead. |
 | unslop-anything | Impeccable's audit and polish commands already cover this. |
-<!-- /atlas:avoid -->
+<!-- /stack-atlas:avoid -->
 
 ## How verdicts are decided
 
@@ -145,7 +145,7 @@ catalog/kits.yaml        starter kits
 docs/catalog/*.md        generated category pages
 docs/starter-kits.md     generated kit page
 docs/decision-framework.md
-plugins/atlas/           the Claude Code plugin (bootstrap + audit skills)
+plugins/stack-atlas/     the Claude Code plugin (bootstrap + audit skills)
 scripts/validate.py      schema, conflict and link checks
 scripts/build.py         regenerates every page from the YAML
 ```

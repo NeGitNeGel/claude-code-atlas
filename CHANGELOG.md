@@ -5,5 +5,11 @@
 - First public release: 109 tools in 20 categories, each with a verdict, context cost, file impact, requirements and evidence.
 - Decision framework: hard gates, six-criterion score, conflict rules, discovery protocol.
 - 13 starter kits.
-- `atlas` Claude Code plugin with `bootstrap` and `audit` skills.
+- `atlas` Claude Code plugin (`stack-atlas`) with `bootstrap` and `audit` skills.
 - Generator, validator and CI (schema check, generated-pages check, weekly link check).
+
+## 1.0.1 — 2026-12-17
+
+- Plugin renamed `atlas` → `stack-atlas` (the old name belongs to an existing directory connector).
+- Plugin icon added.
+- The catalog bundled inside the plugin no longer carries install commands; the skill sends Claude to each tool's own install instructions.
