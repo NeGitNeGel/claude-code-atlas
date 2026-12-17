@@ -10,6 +10,7 @@ a decision framework, starter kits for common projects, and a plugin that applie
 [![validate](https://github.com/NeGitNeGel/claude-code-atlas/actions/workflows/validate.yml/badge.svg)](https://github.com/NeGitNeGel/claude-code-atlas/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Machine-readable](https://img.shields.io/badge/catalog-YAML-orange.svg)](catalog/catalog.yaml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/NeGitNeGel/claude-code-atlas/badge)](https://scorecard.dev/viewer/?uri=github.com/NeGitNeGel/claude-code-atlas)
 
 <!-- atlas:count -->
 **109 tools** · last reviewed **2026-12-17**
