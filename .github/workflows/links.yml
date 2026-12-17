@@ -25,5 +25,5 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if grep -q "broken link" links.txt; then
-            gh issue create --title "Broken links $(date +%F)" --label outdated --body "$(grep 'broken link' links.txt)"
+            gh issue create --title "Broken links $(date +%F)" --body "$(grep 'broken link' links.txt)"
           fi
