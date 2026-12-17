@@ -13,3 +13,11 @@
 - Plugin renamed `atlas` → `stack-atlas` (the old name belongs to an existing directory connector).
 - Plugin icon added.
 - The catalog bundled inside the plugin no longer carries install commands; the skill sends Claude to each tool's own install instructions.
+
+## 1.0.2 — 2026-12-17
+
+- Plugin manifest now links the privacy policy (`PRIVACY.md`), support page (Issues) and documentation.
+- `PRIVACY.md` added: the plugin collects no data.
+- `SECURITY.md` added, pointing to GitHub's private vulnerability reporting.
+- Social preview image added at `.github/social-preview.png`.
+- Weekly link check no longer depends on a label that may not exist.
