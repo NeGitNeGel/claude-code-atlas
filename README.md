@@ -155,6 +155,8 @@ scripts/build.py         regenerates every page from the YAML
 
 Corrections with evidence are the most valuable contribution. See [CONTRIBUTING.md](CONTRIBUTING.md) — edit the YAML, run the two scripts, open a PR. Use the issue forms to suggest a tool or report an outdated entry.
 
+New here? Start with a [good first issue](https://github.com/NeGitNeGel/claude-code-atlas/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) — each one is a small, self-contained change with step-by-step instructions.
+
 ## Disclaimer
 
 Independent project; not affiliated with Anthropic or any vendor listed. Not a security audit — read what you install. Star counts are dated snapshots.

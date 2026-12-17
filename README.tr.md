@@ -63,6 +63,8 @@ Her araç önce dört kapıdan geçer: uygunluk, meşruiyet, kaynağın okunabil
 
 Kanıtla desteklenmiş düzeltmeler en değerli katkıdır. Bkz. [CONTRIBUTING.md](CONTRIBUTING.md).
 
+İlk katkın mı? Adım adım anlatılmış küçük işler için [good first issue](https://github.com/NeGitNeGel/claude-code-atlas/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) listesine bak.
+
 ## Uyarı
 
 Bağımsız bir projedir; Anthropic ya da listelenen üreticilerle bağlantısı yoktur. Bir güvenlik denetimi değildir: kurduğun aracı önce oku. Yıldız sayıları tarihli anlık değerlerdir.
