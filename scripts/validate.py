@@ -9,6 +9,7 @@ Exit code 0 means the catalog is valid.
 """
 from __future__ import annotations
 
+import re
 import sys
 import urllib.request
 import urllib.error
@@ -54,6 +55,12 @@ def check_catalog(data: dict) -> tuple[list[str], dict]:
         if tid in seen:
             errors.append(f"{where}: duplicate id '{tid}'")
         seen[tid] = tool
+        if "stars" in tool:
+            stars = tool["stars"]
+            if not isinstance(stars, str) or not re.fullmatch(
+                r"[0-9]+(?:(?:\.[0-9]+)?[kM])? \([0-9]{4}-(?:0[1-9]|1[0-2])\)", stars
+            ):
+                errors.append(f"{where}: invalid stars {stars!r}, expected a count followed by (YYYY-MM)")
         if tool.get("kind") not in KINDS:
             errors.append(f"{where}: kind '{tool.get('kind')}' not in {sorted(KINDS)}")
         if tool.get("maintainer") not in MAINTAINERS:

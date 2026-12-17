@@ -13,7 +13,7 @@
 | `maintainer` | yes | `anthropic` `vendor` `community` | `vendor` = the company behind the product the tool controls. |
 | `author` | no | text | Person or company. |
 | `source` | yes | URL | The repository or official page. |
-| `stars` | no | `"<n>k (YYYY-MM)"` | GitHub stars with the month they were read. Never undated. |
+| `stars` | no | `"<count> (YYYY-MM)"` | GitHub stars with the month they were read. Use a whole number or a count abbreviated with `k` or `M`, then a space and the month (01–12). Examples: `950 (2026-12)`, `12.3k (2026-12)`, `1.2M (2026-12)`. |
 | `summary` | yes | ≤ 220 chars | What it does, concretely. No adjectives without a fact. |
 | `install` | yes | list of commands | Exact commands; comments start with `#`. Empty list if there is nothing to install. |
 | `requires` | no | list | Binaries, hardware, accounts, running apps. |
