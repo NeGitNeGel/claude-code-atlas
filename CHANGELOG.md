@@ -24,6 +24,8 @@
 
 ## Unreleased
 
+- `@claude` workflow for the maintainer, and `CLAUDE.md` with repository conventions.
+
 - `CODE_OF_CONDUCT.md` added.
 
 - Workflows run with least-privilege tokens and actions pinned to commit SHAs.
