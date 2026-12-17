@@ -21,3 +21,10 @@
 - `SECURITY.md` added, pointing to GitHub's private vulnerability reporting.
 - Social preview image added at `.github/social-preview.png`.
 - Weekly link check no longer depends on a label that may not exist.
+
+## Unreleased
+
+- Workflows run with least-privilege tokens and actions pinned to commit SHAs.
+- OpenSSF Scorecard workflow and badge.
+- Dependabot keeps GitHub Actions up to date (monthly, grouped).
+- `CODEOWNERS` requests the maintainer's review on every pull request.
