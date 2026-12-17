@@ -37,3 +37,5 @@ Use the **Outdated or broken entry** issue form. Include the link that shows the
 - Tools whose main purpose breaks a licence, terms of service or the law.
 - Pages that only re-host another project's skills without changes.
 - Entries without a reachable source.
+
+By taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
