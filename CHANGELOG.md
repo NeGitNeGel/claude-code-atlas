@@ -24,6 +24,8 @@
 
 ## Unreleased
 
+- `CODE_OF_CONDUCT.md` added.
+
 - Workflows run with least-privilege tokens and actions pinned to commit SHAs.
 - OpenSSF Scorecard workflow and badge.
 - Dependabot keeps GitHub Actions up to date (monthly, grouped).
