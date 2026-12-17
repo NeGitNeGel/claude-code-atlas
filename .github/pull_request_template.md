@@ -1,0 +1,5 @@
+- [ ] Edited `catalog/catalog.yaml` (and `kits.yaml` if needed) only by hand
+- [ ] `python3 scripts/validate.py` passes
+- [ ] Ran `python3 scripts/build.py` and committed the generated pages
+- [ ] Every new claim has an `evidence` URL I opened
+- [ ] Conflicts are listed on both entries

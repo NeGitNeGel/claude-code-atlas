@@ -1,0 +1,22 @@
+name: Outdated or broken entry
+description: An install command, verdict or link no longer holds
+labels: [outdated]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Tool id or name
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What changed?
+    validations:
+      required: true
+  - type: input
+    id: proof
+    attributes:
+      label: Link that shows the change
+    validations:
+      required: true

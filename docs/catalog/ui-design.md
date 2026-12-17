@@ -1,0 +1,425 @@
+# UI design and front-end craft
+
+<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-17 · [how verdicts are decided](../decision-framework.md)</sub>
+
+| Tool | Verdict | Kind | Context cost | Writes to |
+| --- | --- | --- | --- | --- |
+| [frontend-design](#frontend-design) | 🔵 recommended | plugin | low | none |
+| [Impeccable](#impeccable) | 🔵 recommended | plugin | medium | project files |
+| [21st MCP (formerly Magic MCP)](#21st-mcp-formerly-magic-mcp) | 🟡 situational | mcp | medium | project files |
+| [AI Website Cloner Template](#ai-website-cloner-template) | 🟡 situational | template | medium | project files |
+| [Archify](#archify) | 🟡 situational | skill | low | own folder |
+| [Diagram Design](#diagram-design) | 🟡 situational | plugin | low | own folder |
+| [Emil Kowalski skills](#emil-kowalski-skills) | 🟡 situational | skill | low | none |
+| [Figma](#figma) | 🟡 situational | plugin | medium | none |
+| [Frontend Slides](#frontend-slides) | 🟡 situational | plugin | low | own folder |
+| [Hallmark](#hallmark) | 🟡 situational | skill | medium | project files |
+| [Magic UI MCP](#magic-ui-mcp) | 🟡 situational | mcp | medium | project files |
+| [React Bits MCP](#react-bits-mcp) | 🟡 situational | mcp | medium | project files |
+| [Refero](#refero) | 🟡 situational | mcp | medium | none |
+| [taste (design DNA extractor)](#taste-design-dna-extractor) | 🟡 situational | skill | low | project files |
+| [UI UX Pro Max](#ui-ux-pro-max) | 🟡 situational | plugin | medium | own folder |
+| [Open Design](#open-design) | 🧺 cherry-pick | collection | high | own folder |
+| [taste-skill](#taste-skill) | 🔴 avoid | skill | medium | none |
+| [unslop-anything](#unslop-anything) | 🔴 avoid | skill | medium | project files |
+
+### frontend-design
+
+🔵 recommended · plugin · Anthropic (Anthropic)
+
+Pushes Claude toward distinctive, production-grade UI instead of generic output.
+
+| | |
+| --- | --- |
+| Use when | A UI project where you want the lightest official option. |
+| Avoid when | Impeccable is installed — it already contains an extended frontend-design. |
+| Context cost | low |
+| Writes to | none |
+| Paid | no |
+| Needs your own machine | no |
+| Conflicts with | impeccable |
+| Source | <https://github.com/anthropics/claude-plugins-official> |
+
+```text
+/plugin install frontend-design@claude-plugins-official
+```
+
+<sub>Evidence: [1](https://designrevision.com/blog/official-claude-code-plugins.md)</sub>
+
+### Impeccable
+
+🔵 recommended · plugin · community (Paul Bakaus) · ★ 121k (2026-12)
+
+Builds on Anthropic's frontend-design with 24 commands (shape, critique, audit, polish…) and anti-pattern detection.
+
+| | |
+| --- | --- |
+| Use when | Any project with a user interface. The default design skill — pick one design skill per project. |
+| Context cost | medium |
+| Writes to | **project files** |
+| Paid | no |
+| Needs your own machine | no |
+| Conflicts with | frontend-design, hallmark, taste-skill, unslop-anything |
+| Notes | `init` writes PRODUCT.md and `document` writes DESIGN.md; the SKILL.md stays in context once loaded. |
+| Source | <https://github.com/pbakaus/impeccable> |
+
+```text
+/plugin marketplace add pbakaus/impeccable
+/plugin install impeccable@impeccable
+```
+
+<sub>Evidence: [1](https://claudemarketplaces.com/plugins/pbakaus-impeccable/impeccable) · [2](https://www.claudepluginhub.com/skills/pbakaus-impeccable-plugin-skills/impeccable)</sub>
+
+### 21st MCP (formerly Magic MCP)
+
+🟡 situational · mcp · official vendor (21st.dev)
+
+Search 12,000+ React/Tailwind components and install them into the project.
+
+| | |
+| --- | --- |
+| Use when | React/Tailwind project that wants ready components. |
+| Context cost | medium |
+| Writes to | **project files** |
+| Paid | yes |
+| Needs your own machine | no |
+| Conflicts with | magic-ui-mcp |
+| Notes | Needs an API key; installs require a membership. |
+| Source | <https://github.com/21st-dev/magic-mcp> |
+
+```text
+npx @21st-dev/cli@latest init --client claude
+```
+
+<sub>Evidence: [1](https://21st.dev/mcp.md) · [2](https://21st.dev/blog/components-for-claude-code)</sub>
+
+### AI Website Cloner Template
+
+🟡 situational · template · community (JCodesMore)
+
+Rebuilds a site from its URL as a Next.js app with `/clone-website`.
+
+| | |
+| --- | --- |
+| Use when | Migrating or rebuilding a site you own. |
+| Avoid when | Copying someone else's site — copyright and trademark risk. |
+| Context cost | medium |
+| Writes to | **project files** |
+| Paid | no |
+| Needs your own machine | no |
+| Source | <https://github.com/JCodesMore/ai-website-cloner-template> |
+
+```text
+# create a repo from the template, then: npm install && claude --chrome
+```
+
+<sub>Evidence: [1](https://raw.githubusercontent.com/JCodesMore/ai-website-cloner-template/master/README.md)</sub>
+
+### Archify
+
+🟡 situational · skill · community (tt-a1i)
+
+Verifiable architecture, workflow and sequence diagrams compiled from a typed JSON spec.
+
+| | |
+| --- | --- |
+| Use when | Documenting a real codebase's architecture. |
+| Context cost | low |
+| Writes to | own folder |
+| Paid | no |
+| Needs your own machine | no |
+| Requires | Node.js |
+| Conflicts with | diagram-design |
+| Source | <https://github.com/tt-a1i/archify> |
+
+```text
+npx skills add tt-a1i/archify -g
+```
+
+<sub>Evidence: [1](https://betterstack.com/community/guides/ai/archify-architecture/)</sub>
+
+### Diagram Design
+
+🟡 situational · plugin · community (Cathryn Lavery)
+
+45 editorial diagram types as self-contained HTML/SVG, matched to your brand.
+
+| | |
+| --- | --- |
+| Use when | Diagrams for docs, posts or slides. |
+| Context cost | low |
+| Writes to | own folder |
+| Paid | no |
+| Needs your own machine | no |
+| Conflicts with | archify |
+| Source | <https://github.com/cathrynlavery/diagram-design> |
+
+```text
+/plugin marketplace add cathrynlavery/diagram-design
+/plugin install diagram-design@diagram-design
+```
+
+<sub>Evidence: [1](https://raw.githubusercontent.com/cathrynlavery/diagram-design/HEAD/README.md)</sub>
+
+### Emil Kowalski skills
+
+🟡 situational · skill · community (Emil Kowalski)
+
+Design-engineering and animation craft — curves, durations, reviews of motion code, Apple design principles.
+
+| | |
+| --- | --- |
+| Use when | Polishing micro-interactions; works alongside Impeccable. |
+| Context cost | low |
+| Writes to | none |
+| Paid | no |
+| Needs your own machine | no |
+| Source | <https://github.com/emilkowalski/skills> |
+
+```text
+npx skills@latest add emilkowalski/skills
+```
+
+<sub>Evidence: [1](https://github.com/emilkowalski/skills) · [2](https://claudeskills.info/skills/emilkowalski/skills/)</sub>
+
+### Figma
+
+🟡 situational · plugin · official vendor (Figma)
+
+Reads Figma designs and turns them into code.
+
+| | |
+| --- | --- |
+| Use when | The design lives in Figma. |
+| Context cost | medium |
+| Writes to | none |
+| Paid | optional |
+| Needs your own machine | no |
+| Source | <https://github.com/anthropics/claude-plugins-official> |
+
+```text
+/plugin install figma@claude-plugins-official
+```
+
+<sub>Evidence: [1](https://designrevision.com/blog/official-claude-code-plugins.md)</sub>
+
+### Frontend Slides
+
+🟡 situational · plugin · community (zarazhangrui)
+
+Single-file animated HTML presentations; converts PPTX.
+
+| | |
+| --- | --- |
+| Use when | A talk that will be published as a web page. |
+| Context cost | low |
+| Writes to | own folder |
+| Paid | no |
+| Needs your own machine | no |
+| Source | <https://github.com/zarazhangrui/frontend-slides> |
+
+```text
+/plugin marketplace add https://github.com/zarazhangrui/frontend-slides
+/plugin install frontend-slides@frontend-slides
+```
+
+<sub>Evidence: [1](https://github.com/zarazhangrui/frontend-slides)</sub>
+
+### Hallmark
+
+🟡 situational · skill · official vendor (Together AI (Nutlope))
+
+Opinionated anti-generic design rules, 22 themes, design DNA from a URL or screenshot, read-only audit, redesign.
+
+| | |
+| --- | --- |
+| Use when | Instead of Impeccable, when you want ready-made themes or to study a reference site. |
+| Context cost | medium |
+| Writes to | **project files** |
+| Paid | no |
+| Needs your own machine | no |
+| Conflicts with | impeccable |
+| Source | <https://github.com/Nutlope/hallmark> |
+
+```text
+npx skills add https://github.com/nutlope/hallmark --skill hallmark
+```
+
+<sub>Evidence: [1](https://github.com/Nutlope/hallmark) · [2](https://mcpservers.org/es/agent-skills/nutlope/hallmark)</sub>
+
+### Magic UI MCP
+
+🟡 situational · mcp · official vendor (Magic UI)
+
+Catalogue of animated Magic UI components.
+
+| | |
+| --- | --- |
+| Use when | React project using Magic UI. |
+| Context cost | medium |
+| Writes to | **project files** |
+| Paid | no |
+| Needs your own machine | no |
+| Conflicts with | twentyfirst-mcp |
+| Source | <https://www.npmjs.com/package/@magicuidesign/mcp> |
+
+```text
+npx @magicuidesign/cli@latest install claude
+```
+
+<sub>Evidence: [1](https://npmjs.com/package/@magicuidesign/mcp)</sub>
+
+### React Bits MCP
+
+🟡 situational · mcp · community (community)
+
+Animations, backgrounds and text effects from React Bits.
+
+| | |
+| --- | --- |
+| Use when | React project that wants React Bits effects. |
+| Context cost | medium |
+| Writes to | **project files** |
+| Paid | no |
+| Needs your own machine | no |
+| Notes | Community-maintained, not by React Bits. |
+| Source | <https://www.npmjs.com/package/reactbits-mcp-server> |
+
+```text
+# add the reactbits-mcp-server npm package as an MCP server
+```
+
+<sub>Evidence: [1](https://www.npmjs.com/package/reactbits-mcp-server)</sub>
+
+### Refero
+
+🟡 situational · mcp · official vendor (Refero)
+
+Research-first design — real product styles, screens and flows as references before building.
+
+| | |
+| --- | --- |
+| Use when | Product UI that should follow proven patterns from shipped apps. |
+| Context cost | medium |
+| Writes to | none |
+| Paid | optional |
+| Needs your own machine | no |
+| Source | <https://github.com/referodesign/refero_skill> |
+
+```text
+claude mcp add --transport http refero https://api.refero.design/mcp --header "Authorization: Bearer <token>"
+```
+
+<sub>Evidence: [1](https://raw.githubusercontent.com/referodesign/refero_skill/master/SKILL.md)</sub>
+
+### taste (design DNA extractor)
+
+🟡 situational · skill · community (senlindesign)
+
+Reverse-engineers a website's design tokens and the reasons behind them.
+
+| | |
+| --- | --- |
+| Use when | Matching the feel of a reference site you are allowed to study. |
+| Context cost | low |
+| Writes to | **project files** |
+| Paid | no |
+| Needs your own machine | no |
+| Requires | Playwright MCP |
+| Notes | Writes a CLAUDE.md section. |
+| Source | <https://github.com/senlindesign/taste-skill> |
+
+```text
+git clone https://github.com/senlindesign/taste-skill ~/.claude/skills/taste
+```
+
+<sub>Evidence: [1](https://raw.githubusercontent.com/senlindesign/taste-skill/main/SKILL.md)</sub>
+
+### UI UX Pro Max
+
+🟡 situational · plugin · community (nextlevelbuilder)
+
+Searchable database of UI styles, palettes, font pairings and chart types; proposes a design system per product type.
+
+| | |
+| --- | --- |
+| Use when | Choosing a design system from scratch; can sit next to Impeccable as a reference source. |
+| Context cost | medium |
+| Writes to | own folder |
+| Paid | no |
+| Needs your own machine | no |
+| Requires | Python 3 |
+| Source | <https://github.com/nextlevelbuilder/ui-ux-pro-max-skill> |
+
+```text
+/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
+/plugin install ui-ux-pro-max@ui-ux-pro-max-skill
+```
+
+<sub>Evidence: [1](https://clawhub.ai/skills-sh/nextlevelbuilder/ui-ux-pro-max-skill/ui-ux-pro-max) · [2](https://x-cmd.com/skill/nextlevelbuilder/ui-ux-pro-max-skill)</sub>
+
+### Open Design
+
+🧺 cherry-pick · collection · community (nexu-io) · ★ 76k (2026-12)
+
+Open-source alternative to Claude Design — desktop app plus 300+ skills and 142 design systems.
+
+| | |
+| --- | --- |
+| Use when | You need one specific skill from it (e.g. apple-hig, threejs, swiftui-design). |
+| Avoid when | Installing the whole set — hundreds of skills land in the project. |
+| Context cost | **high** |
+| Writes to | own folder |
+| Paid | no |
+| Needs your own machine | no |
+| Source | <https://github.com/nexu-io/open-design> |
+
+```text
+npx skills add nexu-io/open-design --skill <name> --agent claude-code
+```
+
+<sub>Evidence: [1](https://claudemarketplaces.com/skills/nexu-io/open-design) · [2](https://hermesatlas.com/projects/nexu-io/open-design)</sub>
+
+### taste-skill
+
+🔴 avoid · skill · community (Leonxlnx)
+
+Anti-generic front-end rules for landing pages and portfolios.
+
+| | |
+| --- | --- |
+| Avoid when | Same job as Impeccable or Hallmark with conflicting rules — install one design skill. |
+| Context cost | medium |
+| Writes to | none |
+| Paid | no |
+| Needs your own machine | no |
+| Conflicts with | impeccable |
+| Source | <https://github.com/Leonxlnx/taste-skill> |
+
+```text
+npx skills add Leonxlnx/taste-skill
+```
+
+<sub>Evidence: [1](https://weihaoqu.github.io/learnAIDoc/wiki/taste-skill-ai-frontend-design/)</sub>
+
+### unslop-anything
+
+🔴 avoid · skill · community (erkamyaman)
+
+Finds and fixes AI-looking UI and UX in web and mobile apps.
+
+| | |
+| --- | --- |
+| Avoid when | Impeccable's audit and polish commands already cover this. |
+| Context cost | medium |
+| Writes to | **project files** |
+| Paid | no |
+| Needs your own machine | no |
+| Conflicts with | impeccable |
+| Source | <https://github.com/erkamyaman/unslop-anything> |
+
+```text
+git clone https://github.com/erkamyaman/unslop-anything
+```
+
+<sub>Evidence: [1](https://skillsllm.com/skill/unslop-anything)</sub>

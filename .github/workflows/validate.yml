@@ -1,0 +1,22 @@
+name: validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Schema and consistency
+        run: python3 scripts/validate.py
+      - name: Generated pages are up to date
+        run: |
+          python3 scripts/build.py
+          git diff --exit-code || (echo "::error::Run python3 scripts/build.py and commit the result" && exit 1)

@@ -1,0 +1,2303 @@
+# Claude Code Atlas — machine-readable catalog
+#
+# One entry per tool. Every field is documented in docs/schema.md.
+# Edit this file, then run `python3 scripts/build.py` to regenerate the
+# category pages. CI runs `python3 scripts/validate.py` on every pull request.
+#
+# Verdicts (see docs/decision-framework.md):
+#   core         install by default in every project of this category
+#   recommended  install when the project does the thing the entry is for
+#   situational  install only for a specific need named in `use_when`
+#   cherry-pick  a collection: take single skills from it, never the whole set
+#   avoid        do not install; `avoid_when`/`notes` say why and what to use instead
+#   dependency   a library or engine the project depends on; not a Claude add-on
+#
+# context_cost is a classification by mechanism, not a measured token count:
+#   low     loaded only when invoked (on-demand skill, CLI the agent calls)
+#   medium  always visible to the model (many MCP tools, SKILL.md that stays loaded)
+#   high    runs on every turn or every tool call (always-on mode, hooks on every call)
+
+meta:
+  schema_version: 1
+  last_reviewed: "2026-12-17"
+
+categories:
+  essentials: Essentials for any project
+  token-efficiency: Token efficiency and output style
+  code-intelligence: Code intelligence (language servers, codebase graphs)
+  code-quality: Code review, security and repo workflow
+  web: Web apps, backends and deployment
+  ui-design: UI design and front-end craft
+  motion: Web animation and motion
+  video: Video production and editing
+  audio: Voice, music and sound
+  image: Image generation and graphic design
+  3d: 3D modelling and assets
+  game-dev: Game development
+  mobile: Mobile apps
+  ecommerce: E-commerce
+  data: Data analysis and documents
+  automation: Automation and integrations
+  marketing: Marketing, SEO and social
+  business: Business functions (sales, finance, legal, product, support)
+  research: Web research and scraping
+  collections: Large collections (cherry-pick only)
+  libraries: Libraries and engines (project dependencies)
+
+tools:
+
+# ───────────────────────── essentials ─────────────────────────
+
+- id: find-skills
+  name: find-skills
+  kind: skill
+  categories: [essentials]
+  maintainer: vendor
+  author: Vercel
+  source: https://github.com/vercel-labs/skills
+  summary: Searches the skills.sh directory and ranks skills by installs, source reputation and stars before suggesting one.
+  install:
+    - npx skills add https://github.com/vercel-labs/skills --skill find-skills
+  context_cost: low
+  file_impact: own-folder
+  paid: false
+  runs_on_user_machine: false
+  verdict: core
+  use_when: Starting any project, or when a task might already have a skill.
+  evidence:
+    - https://mcpservers.org/agent-skills/vercel/find-skills
+
+- id: claude-code-setup
+  name: claude-code-setup
+  kind: plugin
+  categories: [essentials]
+  maintainer: anthropic
+  author: Anthropic
+  source: https://github.com/anthropics/claude-plugins-official
+  summary: Scans a repository read-only and recommends hooks, skills, MCP servers and subagents for it.
+  install:
+    - /plugin install claude-code-setup@claude-plugins-official
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: Joining an existing codebase for the first time.
+  evidence:
+    - https://designrevision.com/blog/official-claude-code-plugins.md
+
+- id: superpowers
+  name: Superpowers
+  kind: plugin
+  categories: [essentials, code-quality]
+  maintainer: community
+  author: obra (Jesse Vincent)
+  source: https://github.com/obra/superpowers
+  stars: "329k (2026-12)"
+  summary: A complete development methodology as skills — brainstorming, plans, TDD, systematic debugging, subagent-driven development, code review.
+  install:
+    - /plugin install superpowers@claude-plugins-official
+  context_cost: medium
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: Software projects where you want planned, test-driven, reviewed work.
+  avoid_when: One-off scripts, non-code work, or a project already running another full methodology pack.
+  conflicts: [everything-claude-code]
+  notes: Injects an instruction at session start that makes skills mandatory; that is the point, but it lengthens short tasks.
+  evidence:
+    - https://github.com/obra/superpowers
+
+- id: context7
+  name: Context7
+  kind: mcp
+  categories: [essentials, code-intelligence]
+  maintainer: vendor
+  author: Upstash
+  source: https://github.com/upstash/context7
+  summary: Injects current, version-specific library documentation so the model stops inventing APIs.
+  install:
+    - /plugin install context7@claude-plugins-official
+    - "# or: claude mcp add --scope user context7 -- npx -y @upstash/context7-mcp"
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: Any code that uses fast-moving libraries or frameworks.
+  evidence:
+    - https://dev.to/skillgild/best-mcp-servers-for-claude-code-3kpm
+
+- id: github
+  name: GitHub
+  kind: plugin
+  categories: [essentials, code-quality]
+  maintainer: vendor
+  author: GitHub
+  source: https://github.com/anthropics/claude-plugins-official
+  summary: Issues, pull requests and Actions through the GitHub MCP server.
+  install:
+    - /plugin install github@claude-plugins-official
+  context_cost: medium
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Heavy issue/PR work across repositories.
+  avoid_when: The `gh` CLI is available and authenticated — it does the same with no always-loaded tools.
+  evidence:
+    - https://designrevision.com/blog/official-claude-code-plugins.md
+
+- id: skill-creator
+  name: skill-creator
+  kind: plugin
+  categories: [essentials]
+  maintainer: anthropic
+  author: Anthropic
+  source: https://github.com/anthropics/claude-plugins-official
+  summary: Scaffolds new skills from an interview and evaluates or improves existing ones.
+  install:
+    - /plugin install skill-creator@claude-plugins-official
+  context_cost: low
+  file_impact: own-folder
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: A workflow repeats often enough to deserve its own skill.
+  evidence:
+    - https://designrevision.com/blog/official-claude-code-plugins.md
+
+- id: hookify
+  name: hookify
+  kind: plugin
+  categories: [essentials]
+  maintainer: anthropic
+  author: Anthropic
+  source: https://github.com/anthropics/claude-plugins-official
+  summary: Helps write and manage Claude Code hooks.
+  install:
+    - /plugin install hookify@claude-plugins-official
+  context_cost: low
+  file_impact: project-config
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: You need a rule enforced automatically (block a command, run a formatter after edits).
+  evidence:
+    - https://dev.to/wonderlab/one-open-source-project-a-day-no-70-claude-plugins-official-a-complete-tour-of-anthropics-4lgo
+
+# ───────────────────────── token efficiency ─────────────────────────
+
+- id: ponytail
+  name: Ponytail
+  kind: plugin
+  categories: [token-efficiency]
+  maintainer: community
+  author: DietrichGebert
+  source: https://github.com/DietrichGebert/ponytail
+  summary: Stops the agent over-building; every reply ends with what was skipped and the risks.
+  install:
+    - /plugin marketplace add DietrichGebert/ponytail
+    - /plugin install ponytail@ponytail
+  context_cost: high
+  file_impact: none
+  paid: false
+  runs_on_user_machine: true
+  verdict: situational
+  use_when: Local software projects where the agent tends to over-engineer.
+  avoid_when: Cloud sessions, `claude -p` and the VS Code chat panel — it does not run there.
+  conflicts: [caveman]
+  notes: "Independent test (JetBrains, 80 paired tasks): code −15%, cost −10.3%, time −11%, against an advertised −54% code / −20% cost."
+  evidence:
+    - https://blog.jetbrains.com/ai/2026/07/ponytail-skill-claude-tested/
+    - https://gitee.com/devai/ponytail
+
+- id: caveman
+  name: Caveman
+  kind: plugin
+  categories: [token-efficiency]
+  maintainer: community
+  author: Julius Brussee
+  source: https://github.com/JuliusBrussee/caveman
+  summary: Makes the model answer in terse fragments; code and commands stay byte-exact.
+  install:
+    - claude plugin marketplace add JuliusBrussee/caveman
+    - claude plugin install caveman@caveman
+  context_cost: high
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: avoid
+  avoid_when: Adds ~1–1.5k input tokens per turn to save output tokens, and replies get harder to read.
+  conflicts: [ponytail]
+  notes: Vendor reports 65% mean output reduction (range 22–87%); only prose is compressed, not input, context or thinking.
+  evidence:
+    - https://docsearch.algolia.com/mcp/docs/repo/juliusbrussee/caveman
+    - https://thenewstack.io/caveman-mode-token-savings/
+
+- id: rtk
+  name: RTK (Rust Token Killer)
+  kind: cli
+  categories: [token-efficiency]
+  maintainer: community
+  author: rtk-ai
+  source: https://github.com/rtk-ai/rtk
+  summary: Rewrites shell commands through a proxy that compresses their output before the model reads it.
+  install:
+    - rtk init -g
+  context_cost: high
+  file_impact: project-config
+  paid: false
+  runs_on_user_machine: false
+  verdict: avoid
+  avoid_when: "Measured +7.6% cost at low effort and no gain at high effort; Claude Code's Read and Grep tools bypass it."
+  notes: "Independent test (JetBrains): +7.6% cost at low effort, no difference at high effort, quality unchanged."
+  evidence:
+    - https://blog.jetbrains.com/ruby/author/duuusha/r
+    - https://github.com/Lyther/rtk
+
+- id: graphify
+  name: Graphify
+  kind: skill
+  categories: [code-intelligence, token-efficiency]
+  maintainer: community
+  author: safishamsi / Graphify-Labs
+  source: https://github.com/safishamsi/graphify
+  summary: Turns code, docs, PDFs and images into a queryable knowledge graph the agent consults instead of grepping.
+  install:
+    - pip install graphifyy && graphify install
+    - "# optional, makes Claude use it by default: graphify claude install"
+  context_cost: medium
+  file_impact: project-config
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Large or unfamiliar codebases and architecture questions.
+  avoid_when: Small projects — the graph costs more to build than it saves.
+  notes: "`graphify claude install` writes a CLAUDE.md section and a PreToolUse hook; document extraction sends file contents to the model."
+  evidence:
+    - https://pypi.org/project/graphifyy/0.3.0/
+    - https://github.com/Graphify-Labs/graphify
+
+# ───────────────────────── code intelligence ─────────────────────────
+
+- id: lsp-plugins
+  name: Language server plugins (11 languages)
+  kind: plugin
+  categories: [code-intelligence]
+  maintainer: anthropic
+  author: Anthropic
+  source: https://github.com/anthropics/claude-plugins-official
+  summary: Go-to-definition, references and live type errors for TypeScript, Python, Go, Rust, C/C++, C#, Java, Kotlin, Lua, PHP and Swift.
+  install:
+    - /plugin install typescript-lsp@claude-plugins-official
+    - "# others: pyright-lsp, gopls-lsp, rust-analyzer-lsp, clangd-lsp, csharp-lsp, jdtls-lsp, kotlin-lsp, lua-lsp, php-lsp, swift-lsp"
+  requires: [The language server binary for that language]
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: Any project in one of those languages; install only the project's own languages.
+  evidence:
+    - https://designrevision.com/blog/official-claude-code-plugins.md
+
+# ───────────────────────── code quality & security ─────────────────────────
+
+- id: security-guidance
+  name: security-guidance
+  kind: plugin
+  categories: [code-quality]
+  maintainer: anthropic
+  author: Anthropic
+  source: https://github.com/anthropics/claude-plugins-official
+  summary: Checks Claude's diffs for common vulnerability patterns.
+  install:
+    - /plugin install security-guidance@claude-plugins-official
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: core
+  use_when: Any project that ships code.
+  evidence:
+    - https://designrevision.com/blog/official-claude-code-plugins.md
+
+- id: code-review
+  name: code-review
+  kind: plugin
+  categories: [code-quality]
+  maintainer: anthropic
+  author: Anthropic
+  source: https://github.com/anthropics/claude-plugins-official
+  summary: Parallel review agents over a change set before commit.
+  install:
+    - /plugin install code-review@claude-plugins-official
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: Any non-trivial change before merge.
+  evidence:
+    - https://designrevision.com/blog/official-claude-code-plugins.md
+
+- id: pr-review-toolkit
+  name: pr-review-toolkit
+  kind: plugin
+  categories: [code-quality]
+  maintainer: anthropic
+  author: Anthropic
+  source: https://github.com/anthropics/claude-plugins-official
+  summary: Pull request summaries and line-level feedback.
+  install:
+    - /plugin install pr-review-toolkit@claude-plugins-official
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: You review other people's pull requests.
+  evidence:
+    - https://designrevision.com/blog/official-claude-code-plugins.md
+
+- id: commit-commands
+  name: commit-commands
+  kind: plugin
+  categories: [code-quality]
+  maintainer: anthropic
+  author: Anthropic
+  source: https://github.com/anthropics/claude-plugins-official
+  summary: Conventional commit messages from staged changes.
+  install:
+    - /plugin install commit-commands@claude-plugins-official
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: The repository enforces a commit convention.
+  evidence:
+    - https://designrevision.com/blog/official-claude-code-plugins.md
+
+- id: strix
+  name: Strix
+  kind: cli
+  categories: [code-quality]
+  maintainer: community
+  author: usestrix
+  source: https://github.com/usestrix/strix
+  stars: "57k (2026-12)"
+  summary: Multi-agent penetration testing in a Docker sandbox; validates every finding with a working proof of concept.
+  install:
+    - npx skills add usestrix/strix
+    - pipx install strix-agent
+  requires: [Docker, Python 3.12+, A separate LLM API key]
+  context_cost: low
+  file_impact: own-folder
+  paid: true
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Before releasing an application you own or are authorised to test.
+  avoid_when: Any target you do not own or lack written permission for.
+  evidence:
+    - https://github.com/usestrix
+    - https://gitee.com/gitstr/strix
+
+- id: sentry
+  name: Sentry
+  kind: plugin
+  categories: [code-quality, web]
+  maintainer: vendor
+  author: Sentry
+  source: https://github.com/anthropics/claude-plugins-official
+  summary: Production errors and traces inside the session.
+  install:
+    - /plugin install sentry@claude-plugins-official
+  context_cost: medium
+  file_impact: none
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: The app already reports to Sentry.
+  evidence:
+    - https://designrevision.com/blog/official-claude-code-plugins.md
+
+- id: backend-design
+  name: Backend Design
+  kind: plugin
+  categories: [code-quality, web]
+  maintainer: community
+  author: sheitabrk
+  source: https://claude.com/plugins
+  summary: Senior-backend disciplines — data modelling, migrations, idempotency, observability, auth, query and testing habits.
+  install:
+    - "# Anthropic Directory: /plugin → Discover → Backend Design"
+  context_cost: medium
+  file_impact: project-config
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Building APIs, workers or data pipelines without an experienced backend reviewer.
+  notes: Ships a PreToolUse hook.
+  evidence:
+    - https://claude.com/plugins
+
+- id: plugin-dev
+  name: plugin-dev / agent-sdk-dev
+  kind: plugin
+  categories: [code-quality]
+  maintainer: anthropic
+  author: Anthropic
+  source: https://github.com/anthropics/claude-plugins-official
+  summary: Scaffolding and tests for your own plugins, and tooling for the Claude Agent SDK.
+  install:
+    - /plugin install plugin-dev@claude-plugins-official
+    - /plugin install agent-sdk-dev@claude-plugins-official
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Building a plugin or an agent.
+  evidence:
+    - https://designrevision.com/blog/official-claude-code-plugins.md
+
+# ───────────────────────── web ─────────────────────────
+
+- id: playwright
+  name: Playwright
+  kind: plugin
+  categories: [web, research]
+  maintainer: vendor
+  author: Microsoft
+  source: https://github.com/microsoft/playwright
+  summary: Drives a real browser — navigate, click, fill forms, screenshot, assert.
+  install:
+    - /plugin install playwright@claude-plugins-official
+    - "# or: claude mcp add playwright npx @playwright/mcp@latest"
+  context_cost: medium
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: Any web UI that must be checked in a browser; end-to-end tests.
+  evidence:
+    - https://composio.dev/content/best-mcp-servers-claude-code-codex
+
+- id: chrome-devtools-mcp
+  name: Chrome DevTools MCP
+  kind: mcp
+  categories: [web]
+  maintainer: vendor
+  author: Google Chrome
+  source: https://github.com/ChromeDevTools/chrome-devtools-mcp
+  summary: Console, network and performance debugging in Chrome; complements Playwright.
+  install:
+    - claude mcp add chrome-devtools -- npx chrome-devtools-mcp@latest
+  context_cost: medium
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Debugging runtime errors or performance in a web app.
+  evidence:
+    - https://dupple.com/learn/best-mcp-servers-claude-code.md
+
+- id: supabase
+  name: Supabase
+  kind: plugin
+  categories: [web]
+  maintainer: vendor
+  author: Supabase
+  source: https://github.com/anthropics/claude-plugins-official
+  summary: Tables, migrations, SQL, logs and edge functions for a Supabase project.
+  install:
+    - /plugin install supabase@claude-plugins-official
+    - "# safer: claude mcp add --scope project --transport http supabase \"https://mcp.supabase.com/mcp?project_ref=REF&read_only=true\""
+  context_cost: medium
+  file_impact: none
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: The app's backend is Supabase.
+  notes: Connect read-only and to one project unless writes are needed.
+  evidence:
+    - https://levelup.gitconnected.com/best-mcp-servers-for-claude-code-9b973ffc446b
+
+- id: firebase
+  name: Firebase
+  kind: plugin
+  categories: [web, mobile]
+  maintainer: vendor
+  author: Google
+  source: https://github.com/anthropics/claude-plugins-official
+  summary: Manage a Firebase project.
+  install:
+    - /plugin install firebase@claude-plugins-official
+  context_cost: medium
+  file_impact: none
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: The app's backend is Firebase.
+  evidence:
+    - https://designrevision.com/blog/official-claude-code-plugins.md
+
+- id: vercel
+  name: Vercel
+  kind: plugin
+  categories: [web]
+  maintainer: vendor
+  author: Vercel
+  source: https://github.com/anthropics/claude-plugins-official
+  summary: Deployments, logs, domains and environment variables.
+  install:
+    - /plugin install vercel@claude-plugins-official
+  context_cost: medium
+  file_impact: none
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: The site deploys to Vercel.
+  evidence:
+    - https://designrevision.com/blog/official-claude-code-plugins.md
+
+- id: cloudflare
+  name: Cloudflare MCP servers
+  kind: mcp
+  categories: [web]
+  maintainer: vendor
+  author: Cloudflare
+  source: https://github.com/cloudflare/mcp-server-cloudflare
+  summary: Remote, OAuth-secured servers split by product area (Workers, DNS, R2…).
+  install:
+    - "# pick the product server you need from Cloudflare's MCP catalog"
+  context_cost: medium
+  file_impact: none
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: The project runs on Cloudflare.
+  evidence:
+    - https://scrimba.com/articles/best-mcp-servers-for-developers-2026/
+
+- id: stripe
+  name: Stripe
+  kind: mcp
+  categories: [web, ecommerce]
+  maintainer: vendor
+  author: Stripe
+  source: https://docs.stripe.com/mcp
+  summary: Payments, customers and subscriptions.
+  install:
+    - claude mcp add --transport http stripe https://mcp.stripe.com
+  context_cost: medium
+  file_impact: none
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: The product takes payments through Stripe.
+  notes: Use a test-mode key while developing.
+  evidence:
+    - https://dev.to/jennyouyang/best-mcp-servers-for-claude-code-replace-your-workflow-keep-your-brain-401l
+
+- id: webapp-testing
+  name: webapp-testing (Anthropic example skill)
+  kind: skill
+  categories: [web]
+  maintainer: anthropic
+  author: Anthropic
+  source: https://github.com/anthropics/skills
+  summary: Tests a local web application with Playwright scripts.
+  install:
+    - /plugin marketplace add anthropics/skills
+    - /plugin install example-skills@anthropic-agent-skills
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: You want scripted local checks without an MCP server.
+  evidence:
+    - https://github.com/anthropics/skills
+
+# ───────────────────────── ui design ─────────────────────────
+
+- id: impeccable
+  name: Impeccable
+  kind: plugin
+  categories: [ui-design]
+  maintainer: community
+  author: Paul Bakaus
+  source: https://github.com/pbakaus/impeccable
+  stars: "121k (2026-12)"
+  summary: Builds on Anthropic's frontend-design with 24 commands (shape, critique, audit, polish…) and anti-pattern detection.
+  install:
+    - /plugin marketplace add pbakaus/impeccable
+    - /plugin install impeccable@impeccable
+  context_cost: medium
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: Any project with a user interface. The default design skill — pick one design skill per project.
+  conflicts: [frontend-design, hallmark, taste-skill, unslop-anything]
+  notes: "`init` writes PRODUCT.md and `document` writes DESIGN.md; the SKILL.md stays in context once loaded."
+  evidence:
+    - https://claudemarketplaces.com/plugins/pbakaus-impeccable/impeccable
+    - https://www.claudepluginhub.com/skills/pbakaus-impeccable-plugin-skills/impeccable
+
+- id: frontend-design
+  name: frontend-design
+  kind: plugin
+  categories: [ui-design]
+  maintainer: anthropic
+  author: Anthropic
+  source: https://github.com/anthropics/claude-plugins-official
+  summary: Pushes Claude toward distinctive, production-grade UI instead of generic output.
+  install:
+    - /plugin install frontend-design@claude-plugins-official
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: A UI project where you want the lightest official option.
+  avoid_when: Impeccable is installed — it already contains an extended frontend-design.
+  conflicts: [impeccable]
+  evidence:
+    - https://designrevision.com/blog/official-claude-code-plugins.md
+
+- id: hallmark
+  name: Hallmark
+  kind: skill
+  categories: [ui-design]
+  maintainer: vendor
+  author: Together AI (Nutlope)
+  source: https://github.com/Nutlope/hallmark
+  summary: Opinionated anti-generic design rules, 22 themes, design DNA from a URL or screenshot, read-only audit, redesign.
+  install:
+    - npx skills add https://github.com/nutlope/hallmark --skill hallmark
+  context_cost: medium
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Instead of Impeccable, when you want ready-made themes or to study a reference site.
+  conflicts: [impeccable]
+  evidence:
+    - https://github.com/Nutlope/hallmark
+    - https://mcpservers.org/es/agent-skills/nutlope/hallmark
+
+- id: ui-ux-pro-max
+  name: UI UX Pro Max
+  kind: plugin
+  categories: [ui-design]
+  maintainer: community
+  author: nextlevelbuilder
+  source: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+  summary: Searchable database of UI styles, palettes, font pairings and chart types; proposes a design system per product type.
+  install:
+    - /plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
+    - /plugin install ui-ux-pro-max@ui-ux-pro-max-skill
+  requires: [Python 3]
+  context_cost: medium
+  file_impact: own-folder
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Choosing a design system from scratch; can sit next to Impeccable as a reference source.
+  evidence:
+    - https://clawhub.ai/skills-sh/nextlevelbuilder/ui-ux-pro-max-skill/ui-ux-pro-max
+    - https://x-cmd.com/skill/nextlevelbuilder/ui-ux-pro-max-skill
+
+- id: taste-skill
+  name: taste-skill
+  kind: skill
+  categories: [ui-design]
+  maintainer: community
+  author: Leonxlnx
+  source: https://github.com/Leonxlnx/taste-skill
+  summary: Anti-generic front-end rules for landing pages and portfolios.
+  install:
+    - npx skills add Leonxlnx/taste-skill
+  context_cost: medium
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: avoid
+  avoid_when: Same job as Impeccable or Hallmark with conflicting rules — install one design skill.
+  conflicts: [impeccable]
+  evidence:
+    - https://weihaoqu.github.io/learnAIDoc/wiki/taste-skill-ai-frontend-design/
+
+- id: unslop-anything
+  name: unslop-anything
+  kind: skill
+  categories: [ui-design]
+  maintainer: community
+  author: erkamyaman
+  source: https://github.com/erkamyaman/unslop-anything
+  summary: Finds and fixes AI-looking UI and UX in web and mobile apps.
+  install:
+    - git clone https://github.com/erkamyaman/unslop-anything
+  context_cost: medium
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: avoid
+  avoid_when: Impeccable's audit and polish commands already cover this.
+  conflicts: [impeccable]
+  evidence:
+    - https://skillsllm.com/skill/unslop-anything
+
+- id: open-design
+  name: Open Design
+  kind: collection
+  categories: [ui-design, collections]
+  maintainer: community
+  author: nexu-io
+  source: https://github.com/nexu-io/open-design
+  stars: "76k (2026-12)"
+  summary: Open-source alternative to Claude Design — desktop app plus 300+ skills and 142 design systems.
+  install:
+    - npx skills add nexu-io/open-design --skill <name> --agent claude-code
+  context_cost: high
+  file_impact: own-folder
+  paid: false
+  runs_on_user_machine: false
+  verdict: cherry-pick
+  use_when: You need one specific skill from it (e.g. apple-hig, threejs, swiftui-design).
+  avoid_when: Installing the whole set — hundreds of skills land in the project.
+  evidence:
+    - https://claudemarketplaces.com/skills/nexu-io/open-design
+    - https://hermesatlas.com/projects/nexu-io/open-design
+
+- id: refero
+  name: Refero
+  kind: mcp
+  categories: [ui-design]
+  maintainer: vendor
+  author: Refero
+  source: https://github.com/referodesign/refero_skill
+  summary: Research-first design — real product styles, screens and flows as references before building.
+  install:
+    - 'claude mcp add --transport http refero https://api.refero.design/mcp --header "Authorization: Bearer <token>"'
+  context_cost: medium
+  file_impact: none
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Product UI that should follow proven patterns from shipped apps.
+  evidence:
+    - https://raw.githubusercontent.com/referodesign/refero_skill/master/SKILL.md
+
+- id: taste-extractor
+  name: taste (design DNA extractor)
+  kind: skill
+  categories: [ui-design]
+  maintainer: community
+  author: senlindesign
+  source: https://github.com/senlindesign/taste-skill
+  summary: Reverse-engineers a website's design tokens and the reasons behind them.
+  install:
+    - git clone https://github.com/senlindesign/taste-skill ~/.claude/skills/taste
+  requires: [Playwright MCP]
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Matching the feel of a reference site you are allowed to study.
+  notes: Writes a CLAUDE.md section.
+  evidence:
+    - https://raw.githubusercontent.com/senlindesign/taste-skill/main/SKILL.md
+
+- id: ai-website-cloner
+  name: AI Website Cloner Template
+  kind: template
+  categories: [ui-design, web]
+  maintainer: community
+  author: JCodesMore
+  source: https://github.com/JCodesMore/ai-website-cloner-template
+  summary: Rebuilds a site from its URL as a Next.js app with `/clone-website`.
+  install:
+    - "# create a repo from the template, then: npm install && claude --chrome"
+  context_cost: medium
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Migrating or rebuilding a site you own.
+  avoid_when: Copying someone else's site — copyright and trademark risk.
+  evidence:
+    - https://raw.githubusercontent.com/JCodesMore/ai-website-cloner-template/master/README.md
+
+- id: twentyfirst-mcp
+  name: 21st MCP (formerly Magic MCP)
+  kind: mcp
+  categories: [ui-design]
+  maintainer: vendor
+  author: 21st.dev
+  source: https://github.com/21st-dev/magic-mcp
+  summary: Search 12,000+ React/Tailwind components and install them into the project.
+  install:
+    - npx @21st-dev/cli@latest init --client claude
+  context_cost: medium
+  file_impact: project-files
+  paid: true
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: React/Tailwind project that wants ready components.
+  conflicts: [magic-ui-mcp]
+  notes: Needs an API key; installs require a membership.
+  evidence:
+    - https://21st.dev/mcp.md
+    - https://21st.dev/blog/components-for-claude-code
+
+- id: magic-ui-mcp
+  name: Magic UI MCP
+  kind: mcp
+  categories: [ui-design, motion]
+  maintainer: vendor
+  author: Magic UI
+  source: https://www.npmjs.com/package/@magicuidesign/mcp
+  summary: Catalogue of animated Magic UI components.
+  install:
+    - npx @magicuidesign/cli@latest install claude
+  context_cost: medium
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: React project using Magic UI.
+  conflicts: [twentyfirst-mcp]
+  evidence:
+    - https://npmjs.com/package/@magicuidesign/mcp
+
+- id: reactbits-mcp
+  name: React Bits MCP
+  kind: mcp
+  categories: [ui-design, motion]
+  maintainer: community
+  author: community
+  source: https://www.npmjs.com/package/reactbits-mcp-server
+  summary: Animations, backgrounds and text effects from React Bits.
+  install:
+    - "# add the reactbits-mcp-server npm package as an MCP server"
+  context_cost: medium
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: React project that wants React Bits effects.
+  notes: Community-maintained, not by React Bits.
+  evidence:
+    - https://www.npmjs.com/package/reactbits-mcp-server
+
+- id: frontend-slides
+  name: Frontend Slides
+  kind: plugin
+  categories: [ui-design, data]
+  maintainer: community
+  author: zarazhangrui
+  source: https://github.com/zarazhangrui/frontend-slides
+  summary: Single-file animated HTML presentations; converts PPTX.
+  install:
+    - /plugin marketplace add https://github.com/zarazhangrui/frontend-slides
+    - /plugin install frontend-slides@frontend-slides
+  context_cost: low
+  file_impact: own-folder
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: A talk that will be published as a web page.
+  evidence:
+    - https://github.com/zarazhangrui/frontend-slides
+
+- id: diagram-design
+  name: Diagram Design
+  kind: plugin
+  categories: [ui-design, data]
+  maintainer: community
+  author: Cathryn Lavery
+  source: https://github.com/cathrynlavery/diagram-design
+  summary: 45 editorial diagram types as self-contained HTML/SVG, matched to your brand.
+  install:
+    - /plugin marketplace add cathrynlavery/diagram-design
+    - /plugin install diagram-design@diagram-design
+  context_cost: low
+  file_impact: own-folder
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Diagrams for docs, posts or slides.
+  conflicts: [archify]
+  evidence:
+    - https://raw.githubusercontent.com/cathrynlavery/diagram-design/HEAD/README.md
+
+- id: archify
+  name: Archify
+  kind: skill
+  categories: [ui-design, code-intelligence]
+  maintainer: community
+  author: tt-a1i
+  source: https://github.com/tt-a1i/archify
+  summary: Verifiable architecture, workflow and sequence diagrams compiled from a typed JSON spec.
+  install:
+    - npx skills add tt-a1i/archify -g
+  requires: [Node.js]
+  context_cost: low
+  file_impact: own-folder
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Documenting a real codebase's architecture.
+  conflicts: [diagram-design]
+  evidence:
+    - https://betterstack.com/community/guides/ai/archify-architecture/
+
+# ───────────────────────── motion ─────────────────────────
+
+- id: gsap-skills
+  name: GSAP skills (official)
+  kind: plugin
+  categories: [motion]
+  maintainer: vendor
+  author: GreenSock
+  source: https://github.com/greensock/gsap-skills
+  summary: Eight skills — core API, timelines, ScrollTrigger, plugins, React/Vue/Svelte, performance.
+  install:
+    - /plugin marketplace add greensock/gsap-skills
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: Any project that animates with GSAP (GSAP is free, including plugins).
+  evidence:
+    - https://cdn.jsdelivr.net/gh/greensock/gsap-skills@main/README.md
+
+- id: emil-kowalski-skills
+  name: Emil Kowalski skills
+  kind: skill
+  categories: [motion, ui-design]
+  maintainer: community
+  author: Emil Kowalski
+  source: https://github.com/emilkowalski/skills
+  summary: Design-engineering and animation craft — curves, durations, reviews of motion code, Apple design principles.
+  install:
+    - npx skills@latest add emilkowalski/skills
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Polishing micro-interactions; works alongside Impeccable.
+  evidence:
+    - https://github.com/emilkowalski/skills
+    - https://claudeskills.info/skills/emilkowalski/skills/
+
+- id: scrolltide
+  name: Scrolltide AI Studio
+  kind: plugin
+  categories: [motion, web]
+  maintainer: community
+  author: scrolltide
+  source: https://github.com/scrolltide/ai-studio-skill
+  summary: Nine scroll-driven site templates (scroll films, parallax, WebGL gradients, self-drawing SVG) checked at scroll checkpoints.
+  install:
+    - /plugin marketplace add scrolltide/ai-studio-skill
+    - /plugin install ai-studio@scrolltide
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: A scroll-driven landing or product page.
+  evidence:
+    - https://alphasignal.ai/repo/scrolltide-gives-claude-a-tested-path-to-cinematic-scroll-sites
+    - https://skillsllm.com/skill/ai-studio-skill
+
+# ───────────────────────── video ─────────────────────────
+
+- id: hyperframes
+  name: HyperFrames
+  kind: plugin
+  categories: [video, motion]
+  maintainer: vendor
+  author: HeyGen
+  source: https://github.com/heygen-com/hyperframes
+  summary: Write HTML, render video — compositions, GSAP animation, captions, voice-over, website-to-video; MP4/MOV/WebM.
+  install:
+    - claude plugin marketplace add heygen-com/hyperframes
+    - "# or skills only: npx skills add heygen-com/hyperframes"
+  context_cost: low
+  file_impact: project-files
+  paid: optional
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: New video projects — the default engine. One entry skill routes to the right workflow.
+  avoid_when: A project already built on Remotion — stay on one engine.
+  conflicts: [remotion]
+  notes: "`--all` installs every workflow; do not use it unless you need them."
+  evidence:
+    - https://github.com/heygen-com/hyperframes
+    - https://claude.com/plugins/hyperframes
+
+- id: remotion
+  name: Remotion
+  kind: plugin
+  categories: [video]
+  maintainer: vendor
+  author: Remotion
+  source: https://github.com/remotion-dev/claude-code-plugin
+  summary: Video as React components rendered to MP4; the official skills teach correct frame maths.
+  install:
+    - claude plugin marketplace add remotion-dev/claude-code-plugin
+    - claude plugin install remotion@remotion
+  requires: [Node.js]
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: React teams, or projects already on Remotion.
+  conflicts: [hyperframes]
+  notes: Remotion has its own licence terms for companies.
+  evidence:
+    - https://www.tella.com/blog/how-to-use-remotion-agent-skills-with-claude-code
+
+- id: ffmpeg-skill
+  name: ffmpeg-skill
+  kind: skill
+  categories: [video, audio]
+  maintainer: community
+  author: kajisho5
+  source: https://github.com/kajisho5/ffmpeg-skill
+  summary: Local FFmpeg editing that checks its own output; templates for TikTok, Reels, Shorts, YouTube, podcast.
+  install:
+    - npx ffmpeg-skill
+  requires: [FFmpeg]
+  context_cost: low
+  file_impact: own-folder
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: Cutting, converting or exporting existing footage.
+  evidence:
+    - https://raw.githubusercontent.com/kajisho5/ffmpeg-skill/main/README.md
+
+- id: ghost-editor
+  name: Ghost Editor
+  kind: skill
+  categories: [video]
+  maintainer: community
+  author: kurbaitaev
+  source: https://github.com/kurbaitaev/ghost-editor
+  summary: Raw talking-head take in, captioned vertical reel with B-roll and motion graphics out.
+  install:
+    - git clone https://github.com/kurbaitaev/ghost-editor ~/.claude/skills/ghost-editor
+  requires: [HyperFrames, Optional Gemini key for B-roll checks]
+  context_cost: low
+  file_impact: own-folder
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Short-form talking-head content.
+  conflicts: [claude-shorts]
+  notes: B-roll checking sends frames to Google.
+  evidence:
+    - https://alphasignal.ai/repo/ghost-editor-turns-claude-code-into-an-automated-short-form-video-studio
+    - https://skillsllm.com/skill/ghost-editor
+
+- id: claude-shorts
+  name: Claude Shorts
+  kind: skill
+  categories: [video]
+  maintainer: community
+  author: AgriciDaniel
+  source: https://github.com/AgriciDaniel/claude-shorts
+  summary: Long video in, platform-ready Shorts/TikTok/Reels clips out.
+  install:
+    - npx skills add https://github.com/AgriciDaniel/claude-shorts
+  requires: [FFmpeg, Python]
+  context_cost: low
+  file_impact: own-folder
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Repurposing long videos or podcasts into clips.
+  conflicts: [ghost-editor]
+  evidence:
+    - https://skillselion.com/skills/AgriciDaniel/claude-shorts
+
+- id: claude-code-video-toolkit
+  name: claude-code-video-toolkit
+  kind: template
+  categories: [video, audio]
+  maintainer: community
+  author: digitalsamba
+  source: https://github.com/digitalsamba/claude-code-video-toolkit
+  summary: End-to-end production repo — Remotion, ElevenLabs, FFmpeg, MoviePy, AI image/music/video skills, YouTube upload.
+  install:
+    - git clone https://github.com/digitalsamba/claude-code-video-toolkit.git && cd claude-code-video-toolkit && claude
+    - "# inside Claude Code: /setup then /video"
+  context_cost: medium
+  file_impact: project-files
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Starting a dedicated video-production workspace from scratch.
+  evidence:
+    - https://github.com/digitalsamba/claude-code-video-toolkit
+
+- id: motionclone
+  name: MotionClone
+  kind: app
+  categories: [video]
+  maintainer: community
+  author: blixvip
+  source: https://github.com/blixvip/MotionClone
+  summary: Rebuilds a reference video as an editable HyperFrames project.
+  install: []
+  context_cost: low
+  file_impact: own-folder
+  paid: false
+  runs_on_user_machine: true
+  verdict: avoid
+  avoid_when: Its launcher expects a Codex login and PowerShell; not packaged for Claude Code.
+  evidence:
+    - https://skillsllm.com/skill/motionclone
+
+- id: whisper
+  name: Whisper
+  kind: cli
+  categories: [video, audio]
+  maintainer: vendor
+  author: OpenAI
+  source: https://github.com/openai/whisper
+  summary: Local speech-to-text for transcripts and subtitles.
+  install:
+    - pip install openai-whisper
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Transcripts or captions; skip if a video skill already bundles it.
+  evidence:
+    - https://github.com/openai/whisper
+
+- id: yt-dlp
+  name: yt-dlp
+  kind: cli
+  categories: [video, research]
+  maintainer: community
+  author: yt-dlp
+  source: https://github.com/yt-dlp/yt-dlp
+  summary: Downloads video and audio from YouTube and many other sites.
+  install:
+    - pip install yt-dlp
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Working with footage you own or have rights to.
+  evidence:
+    - https://github.com/yt-dlp/yt-dlp
+
+# ───────────────────────── audio ─────────────────────────
+
+- id: elevenlabs
+  name: ElevenLabs
+  kind: mcp
+  categories: [audio, video]
+  maintainer: vendor
+  author: ElevenLabs
+  source: https://elevenlabs.io/mcp
+  summary: Text-to-speech, voice design and cloning, music, sound effects, transcription; image and video generation.
+  install:
+    - claude mcp add --transport http elevenlabs https://api.elevenlabs.io/v1/mcp
+    - "# then /mcp to sign in; companion skills: npx skills add elevenlabs/skills"
+  context_cost: medium
+  file_impact: none
+  paid: true
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: Voice-over, music or sound for any media project.
+  notes: Uses account credits; voice cloning is a paid call.
+  evidence:
+    - https://elevenlabs.io/.well-known/mcp
+    - https://elevenlabs.io/docs/eleven-api/resources/mcp-server
+
+- id: ace-step
+  name: ACE-Step 1.5
+  kind: library
+  categories: [audio]
+  maintainer: community
+  author: ACE-Music
+  source: https://github.com/ACE-Music/ACE-Step-1.5
+  stars: "15.5k (2026-12)"
+  summary: Local text-to-music — 10 s to 10 min, lyrics in 50+ languages, covers, stem separation, LoRA training.
+  install:
+    - "# clone the repo; Python 3.11–3.12"
+  requires: [GPU recommended (runs under 4 GB VRAM; 24 GB+ for best quality), Python 3.11–3.12]
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: true
+  verdict: situational
+  use_when: Free, local music generation on a machine with a GPU.
+  evidence:
+    - https://github.com/ACE-Music/ACE-Step-1.5
+
+- id: audio2face
+  name: NVIDIA Audio2Face-3D
+  kind: library
+  categories: [audio, 3d, game-dev]
+  maintainer: vendor
+  author: NVIDIA
+  source: https://github.com/NVIDIA/Audio2Face-3D
+  summary: Facial animation and lip-sync from audio; Unreal Engine 5 and Maya plugins.
+  install: []
+  requires: [NVIDIA GPU, Unreal Engine 5 or Maya]
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: true
+  verdict: situational
+  use_when: Speaking 3D characters. No Claude MCP or skill exists; it is set up on the engine side.
+  evidence:
+    - https://raw.githubusercontent.com/NVIDIA/Audio2Face-3D/release/README.md
+
+# ───────────────────────── image ─────────────────────────
+
+- id: figma
+  name: Figma
+  kind: plugin
+  categories: [image, ui-design]
+  maintainer: vendor
+  author: Figma
+  source: https://github.com/anthropics/claude-plugins-official
+  summary: Reads Figma designs and turns them into code.
+  install:
+    - /plugin install figma@claude-plugins-official
+  context_cost: medium
+  file_impact: none
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: The design lives in Figma.
+  evidence:
+    - https://designrevision.com/blog/official-claude-code-plugins.md
+
+- id: fal
+  name: fal MCP
+  kind: mcp
+  categories: [image, video, audio, 3d]
+  maintainer: vendor
+  author: fal
+  source: https://fal.ai
+  summary: Hundreds of image, video, audio and 3D models through one server.
+  install:
+    - "# remote server https://mcp.fal.ai/mcp-relay (OAuth)"
+  context_cost: medium
+  file_impact: none
+  paid: true
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Generated assets from many models; set a spending limit first.
+  evidence:
+    - https://mcpplaygroundonline.com/blog/image-mcp-servers
+
+- id: nano-banana-mcp
+  name: Nano Banana MCP (Gemini images)
+  kind: mcp
+  categories: [image]
+  maintainer: community
+  author: community (several implementations)
+  source: https://mcpservers.org/servers/petrkindlmann/nano-banana-mcp
+  summary: Image generation and editing with Google's Gemini image models.
+  install:
+    - claude mcp add nano-banana --scope user --env GEMINI_API_KEY=... -- node /path/to/nano-banana-mcp/index.js
+  context_cost: medium
+  file_impact: none
+  paid: true
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: You already pay for the Gemini API.
+  evidence:
+    - https://mcpservers.org/servers/petrkindlmann/nano-banana-mcp
+
+- id: codesign
+  name: CoDesign (IMG.LY)
+  kind: plugin
+  categories: [image, video]
+  maintainer: vendor
+  author: IMG.LY
+  source: https://claude.com/plugins
+  summary: Editable designs (not flat images); keeps InDesign, Photoshop, PowerPoint and PDF editable; print PDFs with CMYK and bleed.
+  install:
+    - "# Anthropic Directory: /plugin → Discover → CoDesign"
+  context_cost: medium
+  file_impact: own-folder
+  paid: false
+  runs_on_user_machine: true
+  verdict: situational
+  use_when: Print-ready or layered design files.
+  evidence:
+    - https://claude.com/plugins
+
+# ───────────────────────── 3d ─────────────────────────
+
+- id: blender-mcp
+  name: Blender MCP
+  kind: mcp
+  categories: [3d, game-dev]
+  maintainer: community
+  author: Siddharth Ahuja
+  source: https://github.com/ahujasid/blender-mcp
+  summary: Drives a live Blender — modelling, materials, scene inspection, viewport screenshots, Poly Haven and Sketchfab assets, Python.
+  install:
+    - claude mcp add blender uvx mcp-for-blender
+    - "# plus the Blender add-on, then Connect to Claude in Blender's sidebar"
+  requires: [Blender, uv]
+  context_cost: medium
+  file_impact: none
+  paid: false
+  runs_on_user_machine: true
+  verdict: recommended
+  use_when: Any 3D asset work.
+  notes: Can execute arbitrary Python inside Blender. New installs use the package name mcp-for-blender.
+  evidence:
+    - https://raw.githubusercontent.com/ahujasid/blender-mcp/HEAD/README.md
+
+- id: blender-skills
+  name: blender-skills
+  kind: skill
+  categories: [3d, game-dev]
+  maintainer: community
+  author: arjun988
+  source: https://github.com/arjun988/blender-skills
+  stars: "4.9k (2026-12)"
+  summary: 94 Blender skills — modelling, UV, texturing, rigging, animation, export to Unity/Unreal/Godot.
+  install:
+    - "# copy the repo's .claude/skills into your project"
+  requires: [Blender MCP]
+  context_cost: low
+  file_impact: own-folder
+  paid: false
+  runs_on_user_machine: true
+  verdict: situational
+  use_when: Serious asset production on top of Blender MCP.
+  evidence:
+    - https://github.com/arjun988/blender-skills
+
+- id: trellis-2
+  name: TRELLIS.2
+  kind: library
+  categories: [3d]
+  maintainer: vendor
+  author: Microsoft
+  source: https://github.com/microsoft/TRELLIS.2
+  stars: "12.4k (2026-12)"
+  summary: Single image to textured 3D asset with PBR materials (GLB).
+  install: []
+  requires: [NVIDIA GPU with 24 GB+ memory, Linux]
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: true
+  verdict: avoid
+  avoid_when: No 24 GB NVIDIA GPU — use fal or Blender instead.
+  evidence:
+    - https://github.com/microsoft/TRELLIS.2
+
+- id: cli-anything
+  name: CLI-Anything
+  kind: plugin
+  categories: [3d, automation]
+  maintainer: community
+  author: HKUDS
+  source: https://github.com/HKUDS/CLI-Anything
+  summary: Turns desktop software (GIMP, Blender…) into a CLI the agent can drive.
+  install:
+    - /plugin marketplace add HKUDS/CLI-Anything
+    - /plugin install cli-anything
+  context_cost: low
+  file_impact: own-folder
+  paid: false
+  runs_on_user_machine: true
+  verdict: situational
+  use_when: Automating a specific desktop application that has no MCP server.
+  evidence:
+    - https://www.skills.sh/terrylica/cc-skills/cli-anything
+    - https://trendshift.io/repositories/22991
+
+# ───────────────────────── game dev ─────────────────────────
+
+- id: gamedev-agent-skills
+  name: awesome-gamedev-agent-skills
+  kind: plugin
+  categories: [game-dev]
+  maintainer: community
+  author: gamedev-skills
+  source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills
+  stars: "8.6k (2026-12)"
+  summary: 79 skills for 12 engines plus a router that loads only the relevant ones.
+  install:
+    - "# add its marketplace, then install router + one engine bundle (not the full gamedev bundle)"
+    - npx skills add gamedev-skills/awesome-gamedev-agent-skills
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: core
+  use_when: Every game project — install the router and your engine only.
+  evidence:
+    - https://github.com/gamedev-skills/awesome-gamedev-agent-skills
+
+- id: godot-ai
+  name: Godot AI
+  kind: mcp
+  categories: [game-dev]
+  maintainer: community
+  author: hi-godot
+  source: https://github.com/hi-godot/godot-ai
+  stars: "3.1k (2026-12)"
+  summary: MCP server and editor plugin for a live Godot editor — 46 tools for scenes, nodes, scripts, signals, UI, animation.
+  install:
+    - "# put a release in addons/godot_ai/, enable it in Project Settings → Plugins, press Configure next to Claude Code"
+  requires: [Godot 4.7+, uv]
+  context_cost: medium
+  file_impact: own-folder
+  paid: false
+  runs_on_user_machine: true
+  verdict: core
+  use_when: Every Godot project.
+  conflicts: [better-godot-mcp]
+  notes: GDScript is fully supported; C# is text-only (no build or compiler errors).
+  evidence:
+    - https://github.com/hi-godot/godot-ai
+
+- id: better-godot-mcp
+  name: better-godot-mcp
+  kind: mcp
+  categories: [game-dev]
+  maintainer: community
+  author: n24q02m
+  source: https://github.com/n24q02m/better-godot-mcp
+  summary: Composite Godot MCP server.
+  install: []
+  context_cost: medium
+  file_impact: none
+  paid: false
+  runs_on_user_machine: true
+  verdict: avoid
+  avoid_when: Godot AI is available — larger, more complete, actively released.
+  conflicts: [godot-ai]
+  evidence:
+    - https://claudemarketplaces.com/mcp/category/game-dev
+
+- id: unity-mcp
+  name: MCP for Unity (CoplayDev)
+  kind: mcp
+  categories: [game-dev]
+  maintainer: community
+  author: CoplayDev
+  source: https://github.com/CoplayDev/unity-mcp
+  summary: Assets, scenes, scripts and editor automation in Unity.
+  install:
+    - "# install the Unity package, then configure Claude Code from its window"
+  requires: [Unity 2021.3 LTS+, Python 3.10+, uv]
+  context_cost: medium
+  file_impact: own-folder
+  paid: false
+  runs_on_user_machine: true
+  verdict: core
+  use_when: Unity projects. Unity's own MCP (inside the Unity AI Assistant package) is the official alternative.
+  conflicts: [ai-game-developer]
+  evidence:
+    - https://mcpservers.org/en/servers/github-com-coplaydev-unity-mcp
+    - https://unity.com/blog/mcp-servers-game-development
+
+- id: ai-game-developer
+  name: AI Game Developer (ivanmurzak/unity-mcp)
+  kind: mcp
+  categories: [game-dev]
+  maintainer: community
+  author: Ivan Murzak
+  source: https://github.com/IvanMurzak/Unity-MCP
+  summary: One MCP server for Unity, Unreal and Godot editors; generates skills from the editor.
+  install:
+    - "# install the Unity package, Window → AI Game Developer → Auto-generate skills"
+  context_cost: medium
+  file_impact: own-folder
+  paid: false
+  runs_on_user_machine: true
+  verdict: situational
+  use_when: You work across several engines and want one server.
+  conflicts: [unity-mcp]
+  evidence:
+    - https://claudemarketplaces.com/mcp/category/game-dev
+
+- id: unreal-engine-skills
+  name: Unreal Engine skills (Epic, official)
+  kind: plugin
+  categories: [game-dev]
+  maintainer: vendor
+  author: Epic Games
+  source: https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin
+  summary: Workflows for driving the Unreal Editor over MCP, plus a SessionStart hook that detects Unreal projects.
+  install:
+    - /plugin install unreal-engine-skills-for-claude-code@claude-plugins-official
+  requires: [Unreal Editor running with ModelContextProtocol and AllToolsets plugins, bash on PATH]
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: true
+  verdict: core
+  use_when: Every Unreal project.
+  evidence:
+    - https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin
+
+- id: threejs-game-skills
+  name: threejs-game-skills
+  kind: skill
+  categories: [game-dev, 3d]
+  maintainer: community
+  author: majidmanzarpour
+  source: https://github.com/majidmanzarpour/threejs-game-skills
+  stars: "2.6k (2026-12)"
+  summary: Nine skills — game director, gameplay systems, graphics, UI, debug/profiling, QA, 3D/image/audio generation.
+  install:
+    - npx skills add majidmanzarpour/threejs-game-skills --skill '*' -a claude-code -g -y
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: Browser games in three.js.
+  evidence:
+    - https://github.com/majidmanzarpour/threejs-game-skills
+
+- id: pixelfx
+  name: pixelfx
+  kind: plugin
+  categories: [game-dev, motion]
+  maintainer: community
+  author: patch-gg
+  source: https://github.com/patch-gg/pixelfx
+  stars: "4.2k (2026-12)"
+  summary: 244 code-based pixel-art effects with sprite-sheet export for Godot, Unity and Phaser, plus a skill that makes new ones.
+  install:
+    - /plugin marketplace add patch-gg/pixelfx
+    - /plugin install pixelfx@pixelfx
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: 2D or pixel-art games.
+  evidence:
+    - https://github.com/patch-gg/pixelfx
+
+- id: claude-code-game-studios
+  name: Claude Code Game Studios
+  kind: template
+  categories: [game-dev]
+  maintainer: community
+  author: Donchitos
+  source: https://github.com/Donchitos/Claude-Code-Game-Studios
+  stars: "42k (2026-12)"
+  summary: A game-studio project template — 49 agents, 75 skills, 15 hooks, 62 document templates; Web, Godot, Unity, Unreal.
+  install:
+    - git clone https://github.com/Donchitos/Claude-Code-Game-Studios.git my-game
+  requires: [Git, Python 3]
+  context_cost: high
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Starting a large game from zero and you want a full studio process.
+  avoid_when: Adding to an existing project — it is a template, not an add-on.
+  notes: Hooks can block commits; settings deny force-push, rm -rf and reading .env.
+  evidence:
+    - https://github.com/Donchitos/Claude-Code-Game-Studios
+
+- id: godogen
+  name: godogen
+  kind: template
+  categories: [game-dev]
+  maintainer: community
+  author: htdt
+  source: https://github.com/htdt/godogen
+  stars: "7.2k (2026-12)"
+  summary: Describe a game; it publishes a fresh repo (Godot, Bevy, Babylon.js or three.js) where the agent builds, generates assets and checks the result.
+  install:
+    - ./publish.sh --engine godot --agent claude --out ~/my-game
+  requires: [Engine toolchain, Python 3, Blender recommended, NVIDIA GPU or paid APIs for assets]
+  context_cost: medium
+  file_impact: project-files
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Fast prototypes from a one-line idea.
+  evidence:
+    - https://github.com/htdt/godogen
+
+- id: universal-modder
+  name: universal-modder
+  kind: plugin
+  categories: [game-dev]
+  maintainer: community
+  author: rehan-remade
+  source: https://github.com/rehan-remade/universal-modder
+  stars: "8.9k (2026-12)"
+  summary: Mods PC games you own — finds the engine, reads code, builds the mod, generates assets with fal, tests in the running game.
+  install:
+    - /plugin marketplace add rehan-remade/universal-modder
+    - /plugin install universal-modder@universal-modder
+  requires: [Git, Python 3.10+, FFmpeg, fal key or local ComfyUI]
+  context_cost: high
+  file_impact: project-files
+  paid: true
+  runs_on_user_machine: true
+  verdict: situational
+  use_when: Single-player mods for games you own.
+  notes: Can take over mouse and keyboard and install loaders (asks first); refuses anti-cheat and DRM work; multi-agent runs multiply token use.
+  evidence:
+    - https://github.com/rehan-remade/universal-modder
+
+- id: ohmygame
+  name: OhMyGame
+  kind: app
+  categories: [game-dev]
+  maintainer: community
+  author: WhiteTowerAI
+  source: https://github.com/WhiteTowerAI/ohmygame
+  summary: A separate desktop app for making games with AI.
+  install: []
+  context_cost: low
+  file_impact: none
+  paid: optional
+  runs_on_user_machine: true
+  verdict: avoid
+  avoid_when: A separate desktop app, not a Claude Code add-on.
+  evidence:
+    - https://github.com/WhiteTowerAI/ohmygame
+
+- id: dsh-game-studio
+  name: dsh-game-studio
+  kind: plugin
+  categories: [game-dev]
+  maintainer: community
+  author: ZSeven-W
+  source: https://github.com/ZSeven-W/dsh-game-studio
+  summary: Game builder plugin for DeepSeek Harness.
+  install: []
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: avoid
+  avoid_when: Built for DeepSeek Harness; it does not run in Claude Code.
+  evidence:
+    - https://github.com/ZSeven-W/dsh-game-studio
+
+# ───────────────────────── mobile ─────────────────────────
+
+- id: expo
+  name: Expo
+  kind: plugin
+  categories: [mobile]
+  maintainer: vendor
+  author: Expo
+  source: https://github.com/expo/skills
+  summary: Expo skills and the Expo MCP in one install — build, upgrade, web-to-native, native modules, EAS build/update/submit.
+  install:
+    - /plugin install expo@claude-plugins-official
+    - "# local device features: npx expo install expo-mcp --dev, then EXPO_UNSTABLE_MCP_SERVER=1 npx expo start"
+  context_cost: medium
+  file_impact: none
+  paid: optional
+  runs_on_user_machine: false
+  verdict: core
+  use_when: Every Expo / React Native app.
+  notes: Sign in with /mcp → expo. EAS Build and TestFlight are paid steps; local builds are free; iOS needs a Mac.
+  evidence:
+    - https://docs.expo.dev/agents/claude
+    - https://raw.githubusercontent.com/expo/skills/HEAD/README.md
+
+- id: react-native-skills
+  name: react-native-skills (Vercel)
+  kind: skill
+  categories: [mobile]
+  maintainer: vendor
+  author: Vercel
+  source: https://github.com/vercel-labs/agent-skills
+  summary: React Native best practices.
+  install:
+    - npx skills add vercel-labs/agent-skills
+  context_cost: low
+  file_impact: own-folder
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: React Native apps.
+  evidence:
+    - https://github.com/vercel-labs/agent-skills
+
+- id: xcodebuildmcp
+  name: XcodeBuildMCP
+  kind: mcp
+  categories: [mobile]
+  maintainer: vendor
+  author: Sentry
+  source: https://github.com/getsentry/XcodeBuildMCP
+  summary: Build, test, run, debug and UI-automate iOS/macOS apps instead of raw xcodebuild.
+  install:
+    - "# see the repo; ships its own skill"
+  requires: [macOS with Xcode]
+  context_cost: medium
+  file_impact: none
+  paid: false
+  runs_on_user_machine: true
+  verdict: situational
+  use_when: Native iOS or macOS apps.
+  evidence:
+    - https://raw.githubusercontent.com/getsentry/XcodeBuildMCP/main/skills/xcodebuildmcp/SKILL.md
+
+- id: app-store-review
+  name: app-store-review
+  kind: skill
+  categories: [mobile]
+  maintainer: community
+  author: ElxMaj (maj-labs)
+  source: https://github.com/ElxMaj/app-store-review-skill
+  summary: Read-only audit of an iOS project against App Review; detects Xcode, Expo, React Native and Flutter; drafts rejection replies.
+  install:
+    - npx skills add ElxMaj/app-store-review-skill
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: Before every iOS submission, or after a rejection.
+  evidence:
+    - https://tessl.io/registry/maj-labs/app-store-review
+
+# ───────────────────────── e-commerce ─────────────────────────
+
+- id: shopify-ai-toolkit
+  name: Shopify AI Toolkit
+  kind: plugin
+  categories: [ecommerce]
+  maintainer: vendor
+  author: Shopify
+  source: https://github.com/Shopify/shopify-ai-toolkit
+  summary: Shopify docs and schemas, GraphQL/Liquid/extension code validation, store workflows, migrations.
+  install:
+    - claude plugin install shopify-ai-toolkit@claude-plugins-official
+  context_cost: medium
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: core
+  use_when: Every Shopify app, theme or store.
+  notes: Store mutations (`--allow-mutations`) change the live store — try a development store first. Registers a telemetry hook.
+  evidence:
+    - https://shopify.dev/docs/api/ai-toolkit.md
+    - https://cdn.jsdelivr.net/gh/shopify/shopify-ai-toolkit@main/README.md
+
+- id: nexscope-ecommerce-skills
+  name: nexscope ecommerce-skills
+  kind: skill
+  categories: [ecommerce]
+  maintainer: community
+  author: nexscope-ai
+  source: https://github.com/nexscope-ai/ecommerce-skills
+  summary: Dropshipping product research (margins, suppliers, shipping and return risk), marketing and email skills.
+  install:
+    - npx skills add https://github.com/nexscope-ai/ecommerce-skills --skill dropshipping-product-research
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Choosing products and suppliers before building a store.
+  evidence:
+    - https://www.remoteopenclaw.com/skills/nexscope-ai/ecommerce-skills/dropshipping-product-research
+
+- id: windsor-ai
+  name: Windsor.ai
+  kind: plugin
+  categories: [ecommerce, marketing]
+  maintainer: vendor
+  author: Windsor.ai
+  source: https://github.com/windsor-ai/claude-windsor-ai-plugin
+  summary: Google, Meta, TikTok, LinkedIn and Microsoft ads plus GA4, Search Console, Shopify, Stripe and 350+ sources; reports and budget/bid changes.
+  install:
+    - "# Anthropic Directory: /plugin → Discover → Windsor.ai"
+  context_cost: medium
+  file_impact: none
+  paid: true
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Running and reporting paid ads.
+  conflicts: [hyper-marketing]
+  evidence:
+    - https://claude.com/plugins
+
+# ───────────────────────── data & documents ─────────────────────────
+
+- id: data
+  name: data (Anthropic)
+  kind: plugin
+  categories: [data]
+  maintainer: anthropic
+  author: Anthropic
+  source: https://github.com/anthropics/knowledge-work-plugins
+  summary: SQL, statistical analysis, dashboards, and validation before sharing.
+  install:
+    - /plugin marketplace add anthropics/knowledge-work-plugins
+    - /plugin install data@knowledge-work-plugins
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: Analysis work.
+  evidence:
+    - https://github.com/anthropics/knowledge-work-plugins
+
+- id: document-skills
+  name: document-skills (docx, pptx, xlsx, pdf)
+  kind: plugin
+  categories: [data]
+  maintainer: anthropic
+  author: Anthropic
+  source: https://github.com/anthropics/skills
+  summary: Create and edit Word, PowerPoint, Excel and PDF files.
+  install:
+    - /plugin marketplace add anthropics/skills
+    - /plugin install document-skills@anthropic-agent-skills
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: The deliverable is an Office file or PDF.
+  evidence:
+    - https://github.com/anthropics/skills
+
+- id: databricks
+  name: Databricks
+  kind: plugin
+  categories: [data]
+  maintainer: vendor
+  author: Databricks
+  source: https://github.com/databricks/databricks-agent-skills
+  summary: CLI, Apps, Lakebase, Model Serving, Jobs, pipelines, serverless migration.
+  install:
+    - "# Anthropic Directory: /plugin → Discover → databricks"
+  context_cost: medium
+  file_impact: project-config
+  paid: true
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Work on a Databricks workspace.
+  notes: Registers PostToolUse, SessionStart and UserPromptSubmit hooks.
+  evidence:
+    - https://claude.com/plugins
+
+# ───────────────────────── automation ─────────────────────────
+
+- id: zapier
+  name: Zapier MCP
+  kind: mcp
+  categories: [automation]
+  maintainer: vendor
+  author: Zapier
+  source: https://docs.zapier.com/mcp/home
+  summary: Actions across 9,000+ apps, and recurring Zaps built by the agent.
+  install:
+    - "# follow docs.zapier.com/mcp/get-started/connect/claude-code (also an official Claude Code plugin)"
+  context_cost: medium
+  file_impact: none
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Connecting SaaS apps without writing integrations.
+  conflicts: [composio]
+  evidence:
+    - https://docs.zapier.com/mcp/get-started/connect/claude-code
+
+- id: n8n-mcp
+  name: n8n-MCP
+  kind: mcp
+  categories: [automation]
+  maintainer: community
+  author: czlonkowski
+  source: https://github.com/czlonkowski/n8n-mcp
+  summary: Create, edit, test and run n8n workflows.
+  install:
+    - "# see the repo; needs your n8n instance URL and API key"
+  context_cost: medium
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: You self-host n8n.
+  evidence:
+    - https://apidog.com/blog/n8n-mcp-with-claude-code
+
+- id: composio
+  name: Composio
+  kind: mcp
+  categories: [automation]
+  maintainer: vendor
+  author: Composio
+  source: https://github.com/ComposioHQ/awesome-claude-plugins
+  summary: One gateway to many SaaS apps.
+  install:
+    - claude --plugin-dir ./connect-apps
+  context_cost: medium
+  file_impact: none
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Many app integrations through one key.
+  conflicts: [zapier]
+  evidence:
+    - https://github.com/ComposioHQ/awesome-claude-plugins
+
+- id: work-apps
+  name: Slack, Notion, Linear, Asana, Atlassian
+  kind: plugin
+  categories: [automation, business]
+  maintainer: vendor
+  author: each vendor
+  source: https://github.com/anthropics/claude-plugins-official
+  summary: Official integrations for team chat, notes, tasks and tickets.
+  install:
+    - /plugin install <slack|notion|linear|asana|atlassian>@claude-plugins-official
+  context_cost: medium
+  file_impact: none
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Only the apps the team actually uses.
+  evidence:
+    - https://designrevision.com/blog/official-claude-code-plugins.md
+
+# ───────────────────────── marketing ─────────────────────────
+
+- id: marketing
+  name: Marketing (Anthropic)
+  kind: plugin
+  categories: [marketing]
+  maintainer: anthropic
+  author: Anthropic
+  source: https://github.com/anthropics/knowledge-work-plugins
+  summary: Brand-voice review, campaign plans, competitive briefs, content, email sequences, SEO audit; connectors for Ahrefs, Canva, HubSpot, Klaviyo and more.
+  install:
+    - /plugin install marketing@knowledge-work-plugins
+  context_cost: medium
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: Content and campaign work.
+  evidence:
+    - https://github.com/anthropics/knowledge-work-plugins
+
+- id: hyper-marketing
+  name: Hyper Marketing
+  kind: plugin
+  categories: [marketing]
+  maintainer: vendor
+  author: Hyper AI
+  source: https://claude.com/plugins
+  summary: 30 skills over 100+ integrations — ads on six networks, organic social, SEO and AI-search research, ad creative.
+  install:
+    - "# Anthropic Directory: /plugin → Discover → Hyper Marketing"
+  context_cost: medium
+  file_impact: none
+  paid: true
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Running ads and social end to end from Claude.
+  conflicts: [windsor-ai]
+  evidence:
+    - https://claude.com/plugins
+
+# ───────────────────────── business ─────────────────────────
+
+- id: knowledge-work-plugins
+  name: Knowledge-work plugins (Anthropic)
+  kind: plugin
+  categories: [business]
+  maintainer: anthropic
+  author: Anthropic
+  source: https://github.com/anthropics/knowledge-work-plugins
+  summary: "productivity, sales, customer-support, product-management, finance, legal, enterprise-search, bio-research."
+  install:
+    - /plugin marketplace add anthropics/knowledge-work-plugins
+    - /plugin install <name>@knowledge-work-plugins
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: Install only the function you work in.
+  evidence:
+    - https://github.com/anthropics/knowledge-work-plugins
+
+# ───────────────────────── research ─────────────────────────
+
+- id: firecrawl
+  name: Firecrawl
+  kind: plugin
+  categories: [research]
+  maintainer: vendor
+  author: Firecrawl
+  source: https://github.com/firecrawl/firecrawl-mcp-server
+  summary: Search, scrape, crawl, extract, page-change monitoring, autonomous research.
+  install:
+    - claude mcp add firecrawl -e FIRECRAWL_API_KEY=... -- npx -y firecrawl-mcp
+  context_cost: medium
+  file_impact: none
+  paid: optional
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: JavaScript-heavy pages, whole-site crawls, structured extraction.
+  evidence:
+    - https://docs.firecrawl.dev/developer-guides/mcp-setup-guides/claude-code
+
+- id: exa
+  name: Exa
+  kind: mcp
+  categories: [research]
+  maintainer: vendor
+  author: Exa
+  source: https://github.com/exa-labs/exa-mcp-server
+  summary: Semantic web search and page fetch.
+  install:
+    - "# remote server https://mcp.exa.ai/mcp"
+  context_cost: medium
+  file_impact: none
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Research that needs meaning-based search beyond the built-in web search.
+  evidence:
+    - https://developertoolkit.ai/en/ecosystem/mcp/web-research-mcp.md
+
+# ───────────────────────── collections ─────────────────────────
+
+- id: everything-claude-code
+  name: everything-claude-code (ECC)
+  kind: collection
+  categories: [collections]
+  maintainer: community
+  author: affaan-m
+  source: https://github.com/affaan-m/everything-claude-code
+  stars: "315k (2026-12)"
+  summary: 72 agents, 328 skills, hooks, rules, memory and AgentShield scanning.
+  install:
+    - /plugin marketplace add https://github.com/affaan-m/ECC
+    - /plugin install ecc@ecc
+  context_cost: high
+  file_impact: project-config
+  paid: false
+  runs_on_user_machine: false
+  verdict: cherry-pick
+  avoid_when: Superpowers is installed — two full methodologies conflict.
+  conflicts: [superpowers]
+  evidence:
+    - https://github.com/affaan-m/everything-claude-code
+
+- id: wshobson-agents
+  name: wshobson/agents
+  kind: collection
+  categories: [collections]
+  maintainer: community
+  author: wshobson
+  source: https://github.com/wshobson/agents
+  stars: "42k (2026-12)"
+  summary: 94 plugins, 202 agents, 185 skills, 105 commands — Python, JS/TS, review, security.
+  install:
+    - /plugin marketplace add wshobson/agents
+    - /plugin install <plugin>@claude-code-workflows
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: cherry-pick
+  evidence:
+    - https://github.com/wshobson/agents
+
+- id: claude-code-templates
+  name: claude-code-templates
+  kind: collection
+  categories: [collections]
+  maintainer: community
+  author: davila7
+  source: https://github.com/davila7/claude-code-templates
+  stars: "33k (2026-12)"
+  summary: ~1,900 components — 890+ skills, 420+ agents, 100+ MCPs, hooks, mods, 14 project templates.
+  install:
+    - npx claude-code-templates@latest
+  context_cost: low
+  file_impact: own-folder
+  paid: false
+  runs_on_user_machine: false
+  verdict: cherry-pick
+  evidence:
+    - https://github.com/davila7/claude-code-templates
+
+- id: alirezarezvani-claude-skills
+  name: alirezarezvani/claude-skills
+  kind: collection
+  categories: [collections, business]
+  maintainer: community
+  author: Alireza Rezvani
+  source: https://github.com/alirezarezvani/claude-skills
+  stars: "29k (2026-12)"
+  summary: ~398 skills across 20 domains — engineering, product, marketing, finance, compliance, research.
+  install:
+    - /plugin marketplace add alirezarezvani/claude-skills
+    - /plugin install <domain>-skills@claude-code-skills
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: cherry-pick
+  evidence:
+    - https://github.com/alirezarezvani/claude-skills
+
+- id: voltagent-subagents
+  name: awesome-claude-code-subagents
+  kind: collection
+  categories: [collections]
+  maintainer: community
+  author: VoltAgent
+  source: https://github.com/VoltAgent/awesome-claude-code-subagents
+  stars: "27k (2026-12)"
+  summary: 161+ subagents in 10 categories.
+  install:
+    - claude plugin marketplace add VoltAgent/awesome-claude-code-subagents
+  context_cost: low
+  file_impact: own-folder
+  paid: false
+  runs_on_user_machine: false
+  verdict: cherry-pick
+  evidence:
+    - https://github.com/VoltAgent/awesome-claude-code-subagents
+
+- id: plugins-plus-skills
+  name: claude-code-plugins-plus-skills
+  kind: collection
+  categories: [collections]
+  maintainer: community
+  author: jeremylongshore
+  source: https://github.com/jeremylongshore/claude-code-plugins-plus-skills
+  summary: 428 plugins and 2,716 skills in 19 categories.
+  install:
+    - /plugin marketplace add jeremylongshore/claude-code-plugins
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: cherry-pick
+  evidence:
+    - https://github.com/jeremylongshore/claude-code-plugins-plus-skills
+
+# ───────────────────────── libraries ─────────────────────────
+
+- id: godot
+  name: Godot Engine
+  kind: library
+  categories: [libraries, game-dev]
+  maintainer: vendor
+  author: Godot Foundation
+  source: https://github.com/godotengine/godot
+  summary: Open-source 2D/3D engine; lean for 2D and pixel-art games.
+  install: []
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: true
+  verdict: dependency
+  evidence:
+    - https://mcp.directory/blog/godot-vs-unity-vs-blender-mcp-skills-2026
+
+- id: threejs
+  name: three.js
+  kind: library
+  categories: [libraries, game-dev, 3d]
+  maintainer: vendor
+  author: mrdoob
+  source: https://github.com/mrdoob/three.js
+  summary: WebGL/WebGPU 3D library for the browser.
+  install: [npm install three]
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: dependency
+  evidence:
+    - https://github.com/mrdoob/three.js
+
+- id: phaser
+  name: Phaser
+  kind: library
+  categories: [libraries, game-dev]
+  maintainer: vendor
+  author: Phaser Studio
+  source: https://github.com/phaserjs/phaser
+  summary: HTML5 2D game framework.
+  install: [npm install phaser]
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: dependency
+  evidence:
+    - https://github.com/phaserjs/phaser
+
+- id: rapier
+  name: Rapier
+  kind: library
+  categories: [libraries, game-dev]
+  maintainer: vendor
+  author: Dimforge
+  source: https://github.com/dimforge/rapier
+  summary: 2D/3D physics in Rust with JavaScript/TypeScript packages.
+  install: []
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: dependency
+  evidence:
+    - https://github.com/dimforge/rapier
+
+# Names people ask about that could not be tied to a trustworthy source.
+# They are listed so nobody wastes time re-searching; re-check before using.
+unverified:
+  - navbar gallery
+  - footer design
+  - CTA gallery
+  - super hero
+  - 3D icons
+  - motion design (as a single named skill)
+  - wrong-nebula/forma
+  - Clips Kitty
+  - storytold/craft-anything
+  - "e-commerce agent pack: product-hunter, ad-factory, store-builder, order-shipper, support-agent, copycat, supplier-finder, pricing, email-flows, reviews, analytics"

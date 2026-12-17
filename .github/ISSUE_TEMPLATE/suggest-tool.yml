@@ -1,0 +1,32 @@
+name: Suggest a tool
+description: Propose a plugin, skill or MCP server for the catalog
+labels: [new-tool]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Tool name
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source repository or official page
+    validations:
+      required: true
+  - type: textarea
+    id: job
+    attributes:
+      label: Which project job does it do better than what the atlas already lists?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Independent tests, vendor docs, install counts. Links you actually opened.
+  - type: dropdown
+    id: cost
+    attributes:
+      label: Context cost (by mechanism)
+      options: [low, medium, high, not sure]

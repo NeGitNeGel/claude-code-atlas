@@ -1,0 +1,12 @@
+{
+  "name": "atlas",
+  "version": "1.0.0",
+  "description": "Pick, justify and audit the plugins, skills and MCP servers a project needs, using the Claude Code Atlas catalog and decision framework.",
+  "author": {
+    "name": "NeGitNeGel"
+  },
+  "homepage": "https://github.com/NeGitNeGel/claude-code-atlas",
+  "repository": "https://github.com/NeGitNeGel/claude-code-atlas",
+  "license": "MIT",
+  "keywords": ["plugins", "skills", "mcp", "setup", "token-efficiency"]
+}
