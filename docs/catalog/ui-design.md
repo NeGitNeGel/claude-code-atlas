@@ -18,6 +18,8 @@
 | [React Bits MCP](#react-bits-mcp) | 🟡 situational | mcp | medium | project files |
 | [Refero](#refero) | 🟡 situational | mcp | medium | none |
 | [taste (design DNA extractor)](#taste-design-dna-extractor) | 🟡 situational | skill | low | project files |
+| [theme-factory (Anthropic example skill)](#theme-factory-anthropic-example-skill) | 🟡 situational | skill | low | none |
+| [UI Craft](#ui-craft) | 🟡 situational | plugin | medium | own folder |
 | [UI UX Pro Max](#ui-ux-pro-max) | 🟡 situational | plugin | medium | own folder |
 | [Open Design](#open-design) | 🧺 cherry-pick | collection | high | own folder |
 | [taste-skill](#taste-skill) | 🔴 avoid | skill | medium | none |
@@ -37,7 +39,7 @@ Pushes Claude toward distinctive, production-grade UI instead of generic output.
 | Writes to | none |
 | Paid | no |
 | Needs your own machine | no |
-| Conflicts with | impeccable |
+| Conflicts with | ui-craft |
 | Source | <https://github.com/anthropics/claude-plugins-official> |
 
 ```text
@@ -59,7 +61,7 @@ Builds on Anthropic's frontend-design with 24 commands (shape, critique, audit, 
 | Writes to | **project files** |
 | Paid | no |
 | Needs your own machine | no |
-| Conflicts with | frontend-design, hallmark, taste-skill, unslop-anything |
+| Conflicts with | ui-craft |
 | Notes | `init` writes PRODUCT.md and `document` writes DESIGN.md; the SKILL.md stays in context once loaded. |
 | Source | <https://github.com/pbakaus/impeccable> |
 
@@ -238,7 +240,7 @@ Opinionated anti-generic design rules, 22 themes, design DNA from a URL or scree
 | Writes to | **project files** |
 | Paid | no |
 | Needs your own machine | no |
-| Conflicts with | impeccable |
+| Conflicts with | ui-craft |
 | Source | <https://github.com/Nutlope/hallmark> |
 
 ```text
@@ -335,6 +337,55 @@ git clone https://github.com/senlindesign/taste-skill ~/.claude/skills/taste
 
 <sub>Evidence: [1](https://raw.githubusercontent.com/senlindesign/taste-skill/main/SKILL.md)</sub>
 
+### theme-factory (Anthropic example skill)
+
+🟡 situational · skill · Anthropic (Anthropic)
+
+Applies one of 10 preset colour-and-font themes, or a newly generated one, to slides, documents, reports and HTML pages.
+
+| | |
+| --- | --- |
+| Use when | Quickly giving a deck, report or one-off page a consistent look when there is no brand system. |
+| Avoid when | The project already has a design system or brand guidelines — use those instead. |
+| Context cost | low |
+| Writes to | none |
+| Paid | no |
+| Needs your own machine | no |
+| Notes | Ships inside the example-skills plugin, which installs 12 skills at once; on-demand skills cost little until used. Apache 2.0. |
+| Source | <https://github.com/anthropics/skills/tree/main/skills/theme-factory> |
+
+```text
+/plugin marketplace add anthropics/skills
+/plugin install example-skills@anthropic-agent-skills
+```
+
+<sub>Evidence: [1](https://github.com/anthropics/skills/blob/main/skills/theme-factory/SKILL.md)</sub>
+
+### UI Craft
+
+🟡 situational · plugin · community (educlopez) · ★ 650 (2026-12)
+
+Design-engineering skill with anti-slop rules, a craft checklist, 25 slash commands (build, animate, review, polish, audit), two review agents and an MCP quality-gate server.
+
+| | |
+| --- | --- |
+| Use when | You want an approval bar and review agents for UI work, not just generation rules. |
+| Avoid when | Another anti-slop design skill is already installed — the rule sets overlap. |
+| Context cost | medium |
+| Writes to | own folder |
+| Paid | no |
+| Needs your own machine | no |
+| Conflicts with | impeccable, frontend-design, hallmark, taste-skill, unslop-anything |
+| Notes | The plugin also registers an MCP server (check_anti_slop, tokens_lint, acceptance_bar, score_ui) and can keep design memory in a `.ui-craft/` folder. Much smaller user base than Impeccable. |
+| Source | <https://github.com/educlopez/ui-craft> |
+
+```text
+/plugin marketplace add educlopez/ui-craft
+/plugin install ui-craft
+```
+
+<sub>Evidence: [1](https://github.com/educlopez/ui-craft) · [2](https://claudepluginhub.com/plugins/educlopez-ui-craft)</sub>
+
 ### UI UX Pro Max
 
 🟡 situational · plugin · community (nextlevelbuilder)
@@ -393,7 +444,7 @@ Anti-generic front-end rules for landing pages and portfolios.
 | Writes to | none |
 | Paid | no |
 | Needs your own machine | no |
-| Conflicts with | impeccable |
+| Conflicts with | ui-craft |
 | Source | <https://github.com/Leonxlnx/taste-skill> |
 
 ```text
@@ -415,7 +466,7 @@ Finds and fixes AI-looking UI and UX in web and mobile apps.
 | Writes to | **project files** |
 | Paid | no |
 | Needs your own machine | no |
-| Conflicts with | impeccable |
+| Conflicts with | ui-craft |
 | Source | <https://github.com/erkamyaman/unslop-anything> |
 
 ```text

@@ -11,6 +11,7 @@
 | [Magic UI MCP](#magic-ui-mcp) | 🟡 situational | mcp | medium | project files |
 | [React Bits MCP](#react-bits-mcp) | 🟡 situational | mcp | medium | project files |
 | [Scrolltide AI Studio](#scrolltide-ai-studio) | 🟡 situational | plugin | low | project files |
+| [UI Craft](#ui-craft) | 🟡 situational | plugin | medium | own folder |
 
 ### GSAP skills (official)
 
@@ -166,3 +167,28 @@ Nine scroll-driven site templates (scroll films, parallax, WebGL gradients, self
 ```
 
 <sub>Evidence: [1](https://alphasignal.ai/repo/scrolltide-gives-claude-a-tested-path-to-cinematic-scroll-sites) · [2](https://skillsllm.com/skill/ai-studio-skill)</sub>
+
+### UI Craft
+
+🟡 situational · plugin · community (educlopez) · ★ 650 (2026-12)
+
+Design-engineering skill with anti-slop rules, a craft checklist, 25 slash commands (build, animate, review, polish, audit), two review agents and an MCP quality-gate server.
+
+| | |
+| --- | --- |
+| Use when | You want an approval bar and review agents for UI work, not just generation rules. |
+| Avoid when | Another anti-slop design skill is already installed — the rule sets overlap. |
+| Context cost | medium |
+| Writes to | own folder |
+| Paid | no |
+| Needs your own machine | no |
+| Conflicts with | impeccable, frontend-design, hallmark, taste-skill, unslop-anything |
+| Notes | The plugin also registers an MCP server (check_anti_slop, tokens_lint, acceptance_bar, score_ui) and can keep design memory in a `.ui-craft/` folder. Much smaller user base than Impeccable. |
+| Source | <https://github.com/educlopez/ui-craft> |
+
+```text
+/plugin marketplace add educlopez/ui-craft
+/plugin install ui-craft
+```
+
+<sub>Evidence: [1](https://github.com/educlopez/ui-craft) · [2](https://claudepluginhub.com/plugins/educlopez-ui-craft)</sub>

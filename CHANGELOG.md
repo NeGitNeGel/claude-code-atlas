@@ -24,7 +24,8 @@
 
 ## Unreleased
 
-- Catalog: added claude-mem (persistent memory), Headroom (context-compression proxy) and task-observer (skill-improvement skill), all `situational`. 112 tools.
+- Catalog: added claude-mem (persistent memory), Headroom (context-compression proxy) and task-observer (skill-improvement skill), all `situational`.
+- Catalog: added UI Craft and theme-factory (UI design), doc-coauthoring (documents) and the marketingskills collection (copywriting, marketing-psychology, schema). UI Craft is listed as a conflict of the other anti-slop design skills. 116 tools.
 
 - `@claude` workflow for the maintainer, and `CLAUDE.md` with repository conventions.
 

@@ -38,7 +38,7 @@ Atlas daha dar bir soruya cevap veriyor: **önündeki proje için hangi araç ma
 ### Ya da kendin seç
 
 - [Başlangıç setleri](docs/starter-kits.md): web uygulaması, tanıtım sayfası, mobil (Expo), Godot, Unity, Unreal ve tarayıcı oyunu, kısa video, tanıtım videosu, Shopify mağazası, veri analizi, otomasyon, mevcut kod tabanı.
-- [Kategoriler](README.md#or-browse-by-category): 21 kategori, 112 araç.
+- [Kategoriler](README.md#or-browse-by-category): 21 kategori, 116 araç.
 
 ## Kanıtlar ne diyor?
 

@@ -8,6 +8,7 @@
 | [document-skills (docx, pptx, xlsx, pdf)](#document-skills-docx-pptx-xlsx-pdf) | 🔵 recommended | plugin | low | none |
 | [Databricks](#databricks) | 🟡 situational | plugin | medium | settings / hooks / CLAUDE.md |
 | [Diagram Design](#diagram-design) | 🟡 situational | plugin | low | own folder |
+| [doc-coauthoring (Anthropic example skill)](#doc-coauthoring-anthropic-example-skill) | 🟡 situational | skill | low | none |
 | [Frontend Slides](#frontend-slides) | 🟡 situational | plugin | low | own folder |
 
 ### data (Anthropic)
@@ -98,6 +99,29 @@ CLI, Apps, Lakebase, Model Serving, Jobs, pipelines, serverless migration.
 ```
 
 <sub>Evidence: [1](https://raw.githubusercontent.com/cathrynlavery/diagram-design/HEAD/README.md)</sub>
+
+### doc-coauthoring (Anthropic example skill)
+
+🟡 situational · skill · Anthropic (Anthropic)
+
+Structured workflow for writing specs, proposals and decision docs with Claude — gathers context, drafts section by section, then tests the doc against a fresh reader.
+
+| | |
+| --- | --- |
+| Use when | Writing technical specs, RFCs, proposals or decision documents that other people must act on. |
+| Context cost | low |
+| Writes to | none |
+| Paid | no |
+| Needs your own machine | no |
+| Notes | Ships inside the example-skills plugin (12 skills). Loads only when you start a documentation task. |
+| Source | <https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring> |
+
+```text
+/plugin marketplace add anthropics/skills
+/plugin install example-skills@anthropic-agent-skills
+```
+
+<sub>Evidence: [1](https://github.com/anthropics/skills/blob/main/skills/doc-coauthoring/SKILL.md)</sub>
 
 ### Frontend Slides
 
