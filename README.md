@@ -13,7 +13,7 @@ a decision framework, starter kits for common projects, and a plugin that applie
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/NeGitNeGel/claude-code-atlas/badge)](https://scorecard.dev/viewer/?uri=github.com/NeGitNeGel/claude-code-atlas)
 
 <!-- atlas:count -->
-**109 tools** · last reviewed **2026-12-17**
+**112 tools** · last reviewed **2026-12-18**
 <!-- /stack-atlas:count -->
 
 [Türkçe](README.tr.md)
@@ -70,8 +70,8 @@ The atlas answers a narrower question: **for the project in front of you, what i
 <!-- atlas:categories -->
 | Category | Tools | Start with |
 | --- | --- | --- |
-| [Essentials for any project](docs/catalog/essentials.md) | 7 | find-skills, claude-code-setup, Superpowers |
-| [Token efficiency and output style](docs/catalog/token-efficiency.md) | 4 | — |
+| [Essentials for any project](docs/catalog/essentials.md) | 9 | find-skills, claude-code-setup, Superpowers |
+| [Token efficiency and output style](docs/catalog/token-efficiency.md) | 6 | — |
 | [Code intelligence (language servers, codebase graphs)](docs/catalog/code-intelligence.md) | 4 | Context7, Language server plugins (11 languages) |
 | [Code review, security and repo workflow](docs/catalog/code-quality.md) | 10 | security-guidance, Superpowers, code-review |
 | [Web apps, backends and deployment](docs/catalog/web.md) | 12 | Playwright |

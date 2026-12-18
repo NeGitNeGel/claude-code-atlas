@@ -1,13 +1,40 @@
 # Token efficiency and output style
 
-<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-17 · [how verdicts are decided](../decision-framework.md)</sub>
+<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-18 · [how verdicts are decided](../decision-framework.md)</sub>
 
 | Tool | Verdict | Kind | Context cost | Writes to |
 | --- | --- | --- | --- | --- |
+| [claude-mem](#claude-mem) | 🟡 situational | plugin | high | own folder |
 | [Graphify](#graphify) | 🟡 situational | skill | medium | settings / hooks / CLAUDE.md |
+| [Headroom](#headroom) | 🟡 situational | cli | low | settings / hooks / CLAUDE.md |
 | [Ponytail](#ponytail) | 🟡 situational | plugin | high | none |
 | [Caveman](#caveman) | 🔴 avoid | plugin | high | none |
 | [RTK (Rust Token Killer)](#rtk-rust-token-killer) | 🔴 avoid | cli | high | settings / hooks / CLAUDE.md |
+
+### claude-mem
+
+🟡 situational · plugin · community (Alex Newman (thedotmack)) · ★ 122.1k (2026-12)
+
+Records what Claude does through lifecycle hooks, compresses it with an observer model into a local SQLite store, and injects relevant memories into later sessions.
+
+| | |
+| --- | --- |
+| Use when | Long-running projects where you keep re-explaining past decisions and debugging history to Claude. |
+| Avoid when | Short or one-off projects, cloud sessions, or when CLAUDE.md and project docs already carry the context. |
+| Context cost | **high** |
+| Writes to | own folder |
+| Paid | optional |
+| Needs your own machine | yes |
+| Requires | Node.js 20.19+ or 22.12+ (Bun and uv are installed automatically), a local background worker service |
+| Notes | Hooks nine lifecycle events, including every tool call. The observer model runs on a 30-day trial, then on your own Anthropic plan unless you subscribe or bring an OpenRouter/Gemini key, so it consumes usage. Data lives in ~/.claude-mem; wrap text in `<private>` tags to keep it out. Anonymous telemetry is on by default (`npx claude-mem telemetry disable`). The README embraces a third-party crypto token (CMEM); the plugin itself does not require it. |
+| Source | <https://github.com/thedotmack/claude-mem> |
+
+```text
+/plugin marketplace add thedotmack/claude-mem
+/plugin install claude-mem
+```
+
+<sub>Evidence: [1](https://github.com/thedotmack/claude-mem) · [2](https://www.datacamp.com/pt/tutorial/claude-mem-guide) · [3](https://www.augmentcode.com/learn/claude-mem-persistent-memory-claude-code)</sub>
 
 ### Graphify
 
@@ -32,6 +59,32 @@ pip install graphifyy && graphify install
 ```
 
 <sub>Evidence: [1](https://pypi.org/project/graphifyy/0.3.0/) · [2](https://github.com/Graphify-Labs/graphify)</sub>
+
+### Headroom
+
+🟡 situational · cli · community (Headroom Labs (Tejas Chopra)) · ★ 81.7k (2026-12)
+
+Local proxy that compresses tool outputs, logs, JSON and files before they reach the model; `headroom wrap claude` launches Claude Code through it.
+
+| | |
+| --- | --- |
+| Use when | Sessions dominated by large tool outputs — logs, JSON API responses, search results — where you hit context limits. |
+| Avoid when | Prose-heavy or already-compact work, or setups where every request must reach Anthropic unmodified. |
+| Context cost | low |
+| Writes to | **settings / hooks / CLAUDE.md** |
+| Paid | optional |
+| Needs your own machine | yes |
+| Requires | Python 3.11+ |
+| Notes | All model traffic passes through a local proxy. Its own benchmarks show 47–92% savings on tool-heavy workloads; the README says prose and dense output "compress very little". No independent test yet. `headroom learn` writes to CLAUDE.local.md (or CLAUDE.md), optional Serena is registered in ~/.claude.json, and an anonymous telemetry beacon is on by default (`HEADROOM_BEACON=off`). A paid Enterprise tier promises larger savings. |
+| Source | <https://github.com/headroomlabs-ai/headroom> |
+
+```text
+uv tool install --python 3.13 "headroom-ai[all]"
+headroom wrap claude
+# undo: headroom unwrap claude
+```
+
+<sub>Evidence: [1](https://github.com/headroomlabs-ai/headroom) · [2](https://pypi.org/project/headroom-ai/0.32.1/) · [3](https://medium.com/@creativeaininja/headroom-can-cut-agent-context-by-up-to-95-heres-where-that-number-actually-holds-24a04ebf54dc)</sub>
 
 ### Ponytail
 

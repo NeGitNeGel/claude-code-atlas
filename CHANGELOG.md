@@ -24,6 +24,8 @@
 
 ## Unreleased
 
+- Catalog: added claude-mem (persistent memory), Headroom (context-compression proxy) and task-observer (skill-improvement skill), all `situational`. 112 tools.
+
 - `@claude` workflow for the maintainer, and `CLAUDE.md` with repository conventions.
 
 - `CODE_OF_CONDUCT.md` added.

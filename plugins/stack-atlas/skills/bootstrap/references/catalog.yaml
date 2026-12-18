@@ -2,7 +2,7 @@
 # Install commands are omitted on purpose: follow each tool's `source` page.
 meta:
   schema_version: 1
-  last_reviewed: '2026-12-17'
+  last_reviewed: '2026-12-18'
 categories:
   essentials: Essentials for any project
   token-efficiency: Token efficiency and output style
@@ -218,6 +218,88 @@ tools:
   evidence:
   - https://blog.jetbrains.com/ruby/author/duuusha/r
   - https://github.com/Lyther/rtk
+- id: claude-mem
+  name: claude-mem
+  kind: plugin
+  categories:
+  - token-efficiency
+  - essentials
+  maintainer: community
+  author: Alex Newman (thedotmack)
+  source: https://github.com/thedotmack/claude-mem
+  stars: 122.1k (2026-12)
+  summary: Records what Claude does through lifecycle hooks, compresses it with an observer model into a local SQLite store,
+    and injects relevant memories into later sessions.
+  requires:
+  - Node.js 20.19+ or 22.12+ (Bun and uv are installed automatically)
+  - a local background worker service
+  context_cost: high
+  file_impact: own-folder
+  paid: optional
+  runs_on_user_machine: true
+  verdict: situational
+  use_when: Long-running projects where you keep re-explaining past decisions and debugging history to Claude.
+  avoid_when: Short or one-off projects, cloud sessions, or when CLAUDE.md and project docs already carry the context.
+  notes: Hooks nine lifecycle events, including every tool call. The observer model runs on a 30-day trial, then on your own
+    Anthropic plan unless you subscribe or bring an OpenRouter/Gemini key, so it consumes usage. Data lives in ~/.claude-mem;
+    wrap text in `<private>` tags to keep it out. Anonymous telemetry is on by default (`npx claude-mem telemetry disable`).
+    The README embraces a third-party crypto token (CMEM); the plugin itself does not require it.
+  evidence:
+  - https://github.com/thedotmack/claude-mem
+  - https://www.datacamp.com/pt/tutorial/claude-mem-guide
+  - https://www.augmentcode.com/learn/claude-mem-persistent-memory-claude-code
+- id: headroom
+  name: Headroom
+  kind: cli
+  categories:
+  - token-efficiency
+  maintainer: community
+  author: Headroom Labs (Tejas Chopra)
+  source: https://github.com/headroomlabs-ai/headroom
+  stars: 81.7k (2026-12)
+  summary: Local proxy that compresses tool outputs, logs, JSON and files before they reach the model; `headroom wrap claude`
+    launches Claude Code through it.
+  requires:
+  - Python 3.11+
+  context_cost: low
+  file_impact: project-config
+  paid: optional
+  runs_on_user_machine: true
+  verdict: situational
+  use_when: Sessions dominated by large tool outputs — logs, JSON API responses, search results — where you hit context limits.
+  avoid_when: Prose-heavy or already-compact work, or setups where every request must reach Anthropic unmodified.
+  notes: All model traffic passes through a local proxy. Its own benchmarks show 47–92% savings on tool-heavy workloads; the
+    README says prose and dense output "compress very little". No independent test yet. `headroom learn` writes to CLAUDE.local.md
+    (or CLAUDE.md), optional Serena is registered in ~/.claude.json, and an anonymous telemetry beacon is on by default (`HEADROOM_BEACON=off`).
+    A paid Enterprise tier promises larger savings.
+  evidence:
+  - https://github.com/headroomlabs-ai/headroom
+  - https://pypi.org/project/headroom-ai/0.32.1/
+  - https://medium.com/@creativeaininja/headroom-can-cut-agent-context-by-up-to-95-heres-where-that-number-actually-holds-24a04ebf54dc
+- id: task-observer
+  name: task-observer
+  kind: skill
+  categories:
+  - essentials
+  maintainer: community
+  author: rebelytics
+  source: https://github.com/rebelytics/one-skill-to-rule-them-all
+  stars: 4.0k (2026-12)
+  summary: Watches multi-step sessions, logs your corrections and repeated workflows, and proposes skill updates or new skills
+    that you approve before anything changes.
+  context_cost: high
+  file_impact: project-config
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: You build and maintain your own skills and keep correcting Claude the same way across sessions.
+  avoid_when: Projects without custom skills, or tight context budgets.
+  notes: The core SKILL.md (~600 lines, ~10k tokens by the author's estimate) loads every session, plus a backlog scan that
+    grows with open observations. Setup asks for a 31-line block in CLAUDE.md and writes observation logs and proposed updates
+    to a folder you choose. License CC BY 4.0.
+  evidence:
+  - https://github.com/rebelytics/one-skill-to-rule-them-all
+  - https://skillselion.com/guides/task-observer-skill-claude-code-guide
 - id: graphify
   name: Graphify
   kind: skill
