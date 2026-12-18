@@ -725,6 +725,8 @@ tools:
   verdict: recommended
   use_when: Any project with a user interface. The default design skill — pick one design skill per project.
   conflicts: [frontend-design, hallmark, taste-skill, unslop-anything]
+  conflicts:
+  - ui-craft
   notes: "`init` writes PRODUCT.md and `document` writes DESIGN.md; the SKILL.md stays in context once loaded."
   evidence:
     - https://claudemarketplaces.com/plugins/pbakaus-impeccable/impeccable
@@ -748,9 +750,64 @@ tools:
   use_when: A UI project where you want the lightest official option.
   avoid_when: Impeccable is installed — it already contains an extended frontend-design.
   conflicts: [impeccable]
+  conflicts:
+  - ui-craft
   evidence:
     - https://designrevision.com/blog/official-claude-code-plugins.md
 
+- id: ui-craft
+  name: UI Craft
+  kind: plugin
+  categories:
+  - ui-design
+  - motion
+  maintainer: community
+  author: educlopez
+  source: https://github.com/educlopez/ui-craft
+  stars: 650 (2026-12)
+  summary: Design-engineering skill with anti-slop rules, a craft checklist, 25 slash commands (build, animate, review, polish, audit), two review agents and an MCP quality-gate server.
+  install:
+  - /plugin marketplace add educlopez/ui-craft
+  - /plugin install ui-craft
+  context_cost: medium
+  file_impact: own-folder
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: You want an approval bar and review agents for UI work, not just generation rules.
+  avoid_when: Another anti-slop design skill is already installed — the rule sets overlap.
+  conflicts:
+  - impeccable
+  - frontend-design
+  - hallmark
+  - taste-skill
+  - unslop-anything
+  notes: The plugin also registers an MCP server (check_anti_slop, tokens_lint, acceptance_bar, score_ui) and can keep design memory in a `.ui-craft/` folder. Much smaller user base than Impeccable.
+  evidence:
+  - https://github.com/educlopez/ui-craft
+  - https://claudepluginhub.com/plugins/educlopez-ui-craft
+- id: theme-factory
+  name: theme-factory (Anthropic example skill)
+  kind: skill
+  categories:
+  - ui-design
+  maintainer: anthropic
+  author: Anthropic
+  source: https://github.com/anthropics/skills/tree/main/skills/theme-factory
+  summary: Applies one of 10 preset colour-and-font themes, or a newly generated one, to slides, documents, reports and HTML pages.
+  install:
+  - /plugin marketplace add anthropics/skills
+  - /plugin install example-skills@anthropic-agent-skills
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Quickly giving a deck, report or one-off page a consistent look when there is no brand system.
+  avoid_when: The project already has a design system or brand guidelines — use those instead.
+  notes: Ships inside the example-skills plugin, which installs 12 skills at once; on-demand skills cost little until used. Apache 2.0.
+  evidence:
+  - https://github.com/anthropics/skills/blob/main/skills/theme-factory/SKILL.md
 - id: hallmark
   name: Hallmark
   kind: skill
@@ -768,6 +825,8 @@ tools:
   verdict: situational
   use_when: Instead of Impeccable, when you want ready-made themes or to study a reference site.
   conflicts: [impeccable]
+  conflicts:
+  - ui-craft
   evidence:
     - https://github.com/Nutlope/hallmark
     - https://mcpservers.org/es/agent-skills/nutlope/hallmark
@@ -811,6 +870,8 @@ tools:
   verdict: avoid
   avoid_when: Same job as Impeccable or Hallmark with conflicting rules — install one design skill.
   conflicts: [impeccable]
+  conflicts:
+  - ui-craft
   evidence:
     - https://weihaoqu.github.io/learnAIDoc/wiki/taste-skill-ai-frontend-design/
 
@@ -831,6 +892,8 @@ tools:
   verdict: avoid
   avoid_when: Impeccable's audit and polish commands already cover this.
   conflicts: [impeccable]
+  conflicts:
+  - ui-craft
   evidence:
     - https://skillsllm.com/skill/unslop-anything
 
@@ -1976,6 +2039,28 @@ tools:
   evidence:
     - https://github.com/anthropics/skills
 
+- id: doc-coauthoring
+  name: doc-coauthoring (Anthropic example skill)
+  kind: skill
+  categories:
+  - data
+  - business
+  maintainer: anthropic
+  author: Anthropic
+  source: https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring
+  summary: Structured workflow for writing specs, proposals and decision docs with Claude — gathers context, drafts section by section, then tests the doc against a fresh reader.
+  install:
+  - /plugin marketplace add anthropics/skills
+  - /plugin install example-skills@anthropic-agent-skills
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Writing technical specs, RFCs, proposals or decision documents that other people must act on.
+  notes: Ships inside the example-skills plugin (12 skills). Loads only when you start a documentation task.
+  evidence:
+  - https://github.com/anthropics/skills/blob/main/skills/doc-coauthoring/SKILL.md
 - id: databricks
   name: Databricks
   kind: plugin
@@ -2097,6 +2182,31 @@ tools:
   evidence:
     - https://github.com/anthropics/knowledge-work-plugins
 
+- id: marketingskills
+  name: marketingskills (Corey Haines)
+  kind: collection
+  categories:
+  - marketing
+  - collections
+  maintainer: community
+  author: Corey Haines
+  source: https://github.com/coreyhaines31/marketingskills
+  stars: 64.0k (2026-12)
+  summary: 53 marketing skills — copywriting, marketing-psychology, schema (JSON-LD), CRO, SEO audits, pricing, cold email, ads and more — each with references and evals.
+  install:
+  - '# pick only what you need:'
+  - npx skills add coreyhaines31/marketingskills --skill copywriting marketing-psychology schema -a claude-code
+  - '# or everything: /plugin marketplace add coreyhaines31/marketingskills && /plugin install marketing-skills'
+  context_cost: low
+  file_impact: project-config
+  paid: false
+  runs_on_user_machine: false
+  verdict: cherry-pick
+  use_when: Landing pages, pricing pages and launches that need conversion copy, honest persuasion and structured data.
+  notes: Strong picks are `copywriting` (diagnoses the brief, keeps claims supportable), `marketing-psychology` (biases and persuasion, with an honesty check) and `schema` (JSON-LD and rich-result eligibility). The skills cross-reference each other, so a few extra may be suggested. Overlaps with Anthropic's Marketing plugin; keep one as the default. `npx skills` writes into `.claude/skills/`. MIT.
+  evidence:
+  - https://github.com/coreyhaines31/marketingskills
+  - https://github.com/coreyhaines31/marketingskills/blob/main/skills/copywriting/SKILL.md
 - id: hyper-marketing
   name: Hyper Marketing
   kind: plugin

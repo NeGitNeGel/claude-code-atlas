@@ -5,6 +5,7 @@
 | Tool | Verdict | Kind | Context cost | Writes to |
 | --- | --- | --- | --- | --- |
 | [Knowledge-work plugins (Anthropic)](#knowledge-work-plugins-anthropic) | 🔵 recommended | plugin | low | none |
+| [doc-coauthoring (Anthropic example skill)](#doc-coauthoring-anthropic-example-skill) | 🟡 situational | skill | low | none |
 | [Slack, Notion, Linear, Asana, Atlassian](#slack-notion-linear-asana-atlassian) | 🟡 situational | plugin | medium | none |
 | [alirezarezvani/claude-skills](#alirezarezvaniclaude-skills) | 🧺 cherry-pick | collection | low | none |
 
@@ -29,6 +30,29 @@ productivity, sales, customer-support, product-management, finance, legal, enter
 ```
 
 <sub>Evidence: [1](https://github.com/anthropics/knowledge-work-plugins)</sub>
+
+### doc-coauthoring (Anthropic example skill)
+
+🟡 situational · skill · Anthropic (Anthropic)
+
+Structured workflow for writing specs, proposals and decision docs with Claude — gathers context, drafts section by section, then tests the doc against a fresh reader.
+
+| | |
+| --- | --- |
+| Use when | Writing technical specs, RFCs, proposals or decision documents that other people must act on. |
+| Context cost | low |
+| Writes to | none |
+| Paid | no |
+| Needs your own machine | no |
+| Notes | Ships inside the example-skills plugin (12 skills). Loads only when you start a documentation task. |
+| Source | <https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring> |
+
+```text
+/plugin marketplace add anthropics/skills
+/plugin install example-skills@anthropic-agent-skills
+```
+
+<sub>Evidence: [1](https://github.com/anthropics/skills/blob/main/skills/doc-coauthoring/SKILL.md)</sub>
 
 ### Slack, Notion, Linear, Asana, Atlassian
 

@@ -13,7 +13,7 @@ a decision framework, starter kits for common projects, and a plugin that applie
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/NeGitNeGel/claude-code-atlas/badge)](https://scorecard.dev/viewer/?uri=github.com/NeGitNeGel/claude-code-atlas)
 
 <!-- atlas:count -->
-**112 tools** · last reviewed **2026-12-18**
+**116 tools** · last reviewed **2026-12-18**
 <!-- /stack-atlas:count -->
 
 [Türkçe](README.tr.md)
@@ -75,8 +75,8 @@ The atlas answers a narrower question: **for the project in front of you, what i
 | [Code intelligence (language servers, codebase graphs)](docs/catalog/code-intelligence.md) | 4 | Context7, Language server plugins (11 languages) |
 | [Code review, security and repo workflow](docs/catalog/code-quality.md) | 10 | security-guidance, Superpowers, code-review |
 | [Web apps, backends and deployment](docs/catalog/web.md) | 12 | Playwright |
-| [UI design and front-end craft](docs/catalog/ui-design.md) | 18 | Impeccable, frontend-design |
-| [Web animation and motion](docs/catalog/motion.md) | 7 | GSAP skills (official), HyperFrames, pixelfx |
+| [UI design and front-end craft](docs/catalog/ui-design.md) | 20 | Impeccable, frontend-design |
+| [Web animation and motion](docs/catalog/motion.md) | 8 | GSAP skills (official), HyperFrames, pixelfx |
 | [Video production and editing](docs/catalog/video.md) | 12 | HyperFrames, Remotion, ffmpeg-skill |
 | [Voice, music and sound](docs/catalog/audio.md) | 7 | ffmpeg-skill, ElevenLabs |
 | [Image generation and graphic design](docs/catalog/image.md) | 4 | — |
@@ -84,12 +84,12 @@ The atlas answers a narrower question: **for the project in front of you, what i
 | [Game development](docs/catalog/game-dev.md) | 20 | awesome-gamedev-agent-skills, Godot AI, MCP for Unity (CoplayDev) |
 | [Mobile apps](docs/catalog/mobile.md) | 5 | Expo, react-native-skills (Vercel), app-store-review |
 | [E-commerce](docs/catalog/ecommerce.md) | 4 | Shopify AI Toolkit |
-| [Data analysis and documents](docs/catalog/data.md) | 5 | data (Anthropic), document-skills (docx, pptx, xlsx, pdf) |
+| [Data analysis and documents](docs/catalog/data.md) | 6 | data (Anthropic), document-skills (docx, pptx, xlsx, pdf) |
 | [Automation and integrations](docs/catalog/automation.md) | 5 | — |
-| [Marketing, SEO and social](docs/catalog/marketing.md) | 3 | Marketing (Anthropic) |
-| [Business functions (sales, finance, legal, product, support)](docs/catalog/business.md) | 3 | Knowledge-work plugins (Anthropic) |
+| [Marketing, SEO and social](docs/catalog/marketing.md) | 4 | Marketing (Anthropic) |
+| [Business functions (sales, finance, legal, product, support)](docs/catalog/business.md) | 4 | Knowledge-work plugins (Anthropic) |
 | [Web research and scraping](docs/catalog/research.md) | 4 | Playwright, Firecrawl |
-| [Large collections (cherry-pick only)](docs/catalog/collections.md) | 7 | — |
+| [Large collections (cherry-pick only)](docs/catalog/collections.md) | 8 | — |
 | [Libraries and engines (project dependencies)](docs/catalog/libraries.md) | 4 | — |
 <!-- /stack-atlas:categories -->
 
