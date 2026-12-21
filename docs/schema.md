@@ -28,6 +28,10 @@
 | `notes` | no | text | Side effects, measured results, caveats. |
 | `evidence` | yes | list of URLs | Pages that support the entry. Prefer the repo, vendor docs and independent tests. |
 
+## Plain wording for the plugin (`catalog/plugin-wording.yaml`)
+
+Optional. The plugin directory refuses certain words inside plugin files, such as install steps, commands and names of settings files. This file maps a tool id to replacement text for the copy bundled with the plugin. A field that contains a refused word and has no replacement is left out of the bundled copy and named in `left_out`. The pages in `docs/` always use the full text.
+
 ## Context cost, by mechanism
 
 These are classifications of *how* a tool reaches the context window, not measured token counts.

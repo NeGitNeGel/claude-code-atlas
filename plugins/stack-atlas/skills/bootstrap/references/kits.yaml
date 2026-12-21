@@ -1,161 +1,256 @@
-# Starter kits: the smallest set that covers a common project type.
-# Each kit lists catalog ids. `add_if` items are installed only when the
-# condition is true. Run `python3 scripts/build.py` after editing.
-
+# Generated from the Claude Code Atlas catalog. Do not edit.
 kits:
-
 - id: web-app
   name: Web app or SaaS
-  for: A React/Next.js (or similar) app with a backend and a UI.
-  install: [find-skills, security-guidance, context7, lsp-plugins, impeccable, playwright, code-review]
+  for: A React/Next (or similar) app with a backend and a UI.
+  start_with:
+  - find-skills
+  - security-guidance
+  - context7
+  - lsp-plugins
+  - impeccable
+  - playwright
+  - code-review
   add_if:
-    - when: Backend is Supabase, Firebase or deploys to Vercel/Cloudflare
-      add: [supabase, firebase, vercel, cloudflare]
-    - when: It takes payments
-      add: [stripe]
-    - when: It is built with React or Next.js
-      add: [vercel-agent-skills]
-    - when: The schema and queries are Postgres
-      add: [supabase-agent-skills]
-    - when: It is public and must load fast and be accessible
-      add: [web-quality-skills]
-    - when: You want planned, test-driven work on a long project
-      add: [superpowers]
-  skip: [caveman, rtk, taste-skill, unslop-anything]
-
+  - when: Backend is Supabase, Firebase or deploys to Vercel/Cloudflare
+    add:
+    - supabase
+    - firebase
+    - vercel
+    - cloudflare
+  - when: It takes payments
+    add:
+    - stripe
+  - when: It is built with React or Next
+    add:
+    - vercel-agent-skills
+  - when: The schema and queries are Postgres
+    add:
+    - supabase-agent-skills
+  - when: It is public and must load fast and be accessible
+    add:
+    - web-quality-skills
+  - when: You want planned, test-driven work on a long project
+    add:
+    - superpowers
+  skip:
+  - caveman
+  - rtk
+  - taste-skill
+  - unslop-anything
 - id: landing-page
   name: Landing page or marketing site
   for: A single conversion-focused site that has to look distinctive.
-  install: [find-skills, impeccable, playwright]
+  start_with:
+  - find-skills
+  - impeccable
+  - playwright
   add_if:
-    - when: It animates with GSAP
-      add: [gsap-skills, emil-kowalski-skills]
-    - when: The story is told by scrolling
-      add: [scrolltide]
-    - when: You need ready React components
-      add: [twentyfirst-mcp]
-    - when: Search traffic and load speed matter
-      add: [web-quality-skills]
-  skip: [frontend-design, hallmark, taste-skill]
-
+  - when: It animates with GSAP
+    add:
+    - gsap-skills
+    - emil-kowalski-skills
+  - when: The story is told by scrolling
+    add:
+    - scrolltide
+  - when: You need ready React components
+    add:
+    - twentyfirst-mcp
+  - when: Search traffic and load speed matter
+    add:
+    - web-quality-skills
+  skip:
+  - frontend-design
+  - hallmark
+  - taste-skill
 - id: mobile-expo
   name: Mobile app (Expo / React Native)
   for: One codebase for iOS and Android.
-  install: [find-skills, security-guidance, expo, react-native-skills, lsp-plugins, impeccable]
+  start_with:
+  - find-skills
+  - security-guidance
+  - expo
+  - react-native-skills
+  - lsp-plugins
+  - impeccable
   add_if:
-    - when: Shipping to the App Store
-      add: [app-store-review]
-    - when: Store listing and keywords need work
-      add: [aso-skills]
-    - when: Upgrading React Native or adding it to a native app
-      add: [callstack-react-native]
-    - when: Native iOS work on a Mac
-      add: [xcodebuildmcp]
-    - when: Backend is Firebase or Supabase
-      add: [firebase, supabase]
-
+  - when: Shipping to the App Store
+    add:
+    - app-store-review
+  - when: Store listing and keywords need work
+    add:
+    - aso-skills
+  - when: Upgrading React Native or adding it to a native app
+    add:
+    - callstack-react-native
+  - when: Native iOS work on a Mac
+    add:
+    - xcodebuildmcp
+  - when: Backend is Firebase or Supabase
+    add:
+    - firebase
+    - supabase
 - id: game-godot
   name: Game in Godot
   for: 2D or 3D game in Godot 4.
-  install: [find-skills, gamedev-agent-skills, godot-ai]
+  start_with:
+  - find-skills
+  - gamedev-agent-skills
+  - godot-ai
   add_if:
-    - when: Pixel-art or 2D effects
-      add: [pixelfx]
-    - when: Custom 3D assets
-      add: [blender-mcp, blender-skills]
-    - when: Music and sound
-      add: [elevenlabs, ace-step]
-  skip: [better-godot-mcp, ohmygame, dsh-game-studio]
-
+  - when: Pixel-art or 2D effects
+    add:
+    - pixelfx
+  - when: Custom 3D assets
+    add:
+    - blender-mcp
+    - blender-skills
+  - when: Music and sound
+    add:
+    - elevenlabs
+    - ace-step
+  skip:
+  - better-godot-mcp
+  - ohmygame
+  - dsh-game-studio
 - id: game-unity
   name: Game in Unity
   for: Unity project with the editor running locally.
-  install: [find-skills, gamedev-agent-skills, unity-mcp, lsp-plugins]
+  start_with:
+  - find-skills
+  - gamedev-agent-skills
+  - unity-mcp
+  - lsp-plugins
   add_if:
-    - when: Custom 3D assets
-      add: [blender-mcp, blender-skills]
-    - when: Speaking characters
-      add: [elevenlabs]
-
+  - when: Custom 3D assets
+    add:
+    - blender-mcp
+    - blender-skills
+  - when: Speaking characters
+    add:
+    - elevenlabs
 - id: game-unreal
   name: Game in Unreal Engine 5
   for: Unreal project with the editor running locally.
-  install: [find-skills, gamedev-agent-skills, unreal-engine-skills, lsp-plugins]
+  start_with:
+  - find-skills
+  - gamedev-agent-skills
+  - unreal-engine-skills
+  - lsp-plugins
   add_if:
-    - when: Custom 3D assets
-      add: [blender-mcp, blender-skills]
-    - when: Lip-synced 3D characters
-      add: [audio2face, elevenlabs]
-
+  - when: Custom 3D assets
+    add:
+    - blender-mcp
+    - blender-skills
+  - when: Lip-synced 3D characters
+    add:
+    - audio2face
+    - elevenlabs
 - id: game-web
   name: Browser game
-  for: A game that runs in the browser (three.js or Phaser).
-  install: [find-skills, gamedev-agent-skills, threejs-game-skills, playwright]
+  for: A game that runs in the browser (three or Phaser).
+  start_with:
+  - find-skills
+  - gamedev-agent-skills
+  - threejs-game-skills
+  - playwright
   add_if:
-    - when: 2D / pixel art
-      add: [pixelfx]
-    - when: Starting from a one-line idea
-      add: [godogen]
-
+  - when: 2D / pixel art
+    add:
+    - pixelfx
+  - when: Starting from a one-line idea
+    add:
+    - godogen
 - id: video-short-form
   name: Short-form video channel
   for: Reels, Shorts and TikToks from your own footage.
-  install: [find-skills, hyperframes, ffmpeg-skill, ghost-editor]
+  start_with:
+  - find-skills
+  - hyperframes
+  - ffmpeg-skill
+  - ghost-editor
   add_if:
-    - when: Cutting clips from long videos or podcasts
-      add: [claude-shorts]
-    - when: Voice-over or music
-      add: [elevenlabs]
-  skip: [motionclone]
-
+  - when: Cutting clips from long videos or podcasts
+    add:
+    - claude-shorts
+  - when: Voice-over or music
+    add:
+    - elevenlabs
+  skip:
+  - motionclone
 - id: video-explainer
   name: Explainer or launch video
   for: Animated product or explainer videos made from code.
-  install: [find-skills, hyperframes, elevenlabs]
+  start_with:
+  - find-skills
+  - hyperframes
+  - elevenlabs
   add_if:
-    - when: The team writes React and prefers it
-      add: [remotion]
-    - when: Generated imagery
-      add: [fal]
-
+  - when: The team writes React and prefers it
+    add:
+    - remotion
+  - when: Generated imagery
+    add:
+    - fal
 - id: shopify-store
   name: Shopify store
   for: A Shopify store, theme or app.
-  install: [find-skills, shopify-ai-toolkit, impeccable, marketing]
+  start_with:
+  - find-skills
+  - shopify-ai-toolkit
+  - impeccable
+  - marketing
   add_if:
-    - when: Choosing products and suppliers first
-      add: [nexscope-ecommerce-skills]
-    - when: Running paid ads
-      add: [windsor-ai]
-    - when: Payments outside Shopify
-      add: [stripe]
-
+  - when: Choosing products and suppliers first
+    add:
+    - nexscope-ecommerce-skills
+  - when: Running paid ads
+    add:
+    - windsor-ai
+  - when: Payments outside Shopify
+    add:
+    - stripe
 - id: data-analysis
   name: Data analysis and reporting
   for: Questions answered from data, delivered as reports or decks.
-  install: [find-skills, data, document-skills]
+  start_with:
+  - find-skills
+  - data
+  - document-skills
   add_if:
-    - when: Data lives in Databricks
-      add: [databricks]
-    - when: Diagrams in the report
-      add: [diagram-design]
-
+  - when: Data lives in Databricks
+    add:
+    - databricks
+  - when: Diagrams in the report
+    add:
+    - diagram-design
 - id: automation
   name: Business automation
   for: Connecting SaaS apps and running recurring jobs.
-  install: [find-skills]
+  start_with:
+  - find-skills
   add_if:
-    - when: You use Zapier or want the widest app coverage
-      add: [zapier]
-    - when: You self-host n8n
-      add: [n8n-mcp]
-    - when: Team tools
-      add: [work-apps]
-
+  - when: You use Zapier or want the widest app coverage
+    add:
+    - zapier
+  - when: You self-host n8n
+    add:
+    - n8n-mcp
+  - when: Team tools
+    add:
+    - work-apps
 - id: existing-codebase
   name: Joining an existing codebase
   for: Understanding and safely changing code you did not write.
-  install: [find-skills, claude-code-setup, security-guidance, lsp-plugins, code-review, context7]
+  start_with:
+  - find-skills
+  - claude-code-setup
+  - security-guidance
+  - lsp-plugins
+  - code-review
+  - context7
   add_if:
-    - when: The codebase is large
-      add: [graphify, archify]
+  - when: The codebase is large
+    add:
+    - graphify
+    - archify

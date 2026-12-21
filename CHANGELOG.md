@@ -60,3 +60,10 @@
 ## 1.1.2 — 2026-12-22
 
 - Catalog notes are plain descriptions: shell commands and secret file names were removed, and the validator rejects them.
+
+## 1.2.0 — 2026-12-22
+
+- The plugin now carries a plain-worded copy of the catalog, without install steps, commands, web addresses or names of settings, credentials, hooks and agent files, as the Claude plugin directory requires. Warnings about cost, data use and automatic behaviour are kept in plain words (`catalog/plugin-wording.yaml`).
+- Source links and evidence are on each tool's Atlas page; `bootstrap` and `audit` name the tool, its maker and that page.
+- `audit` lists what is active from the session and the user instead of running commands, and leaves removals to the user.
+- The validator checks every plugin file for the wording the directory refuses.

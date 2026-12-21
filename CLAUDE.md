@@ -27,7 +27,7 @@ CI runs the same two steps and fails if generated files are stale.
 - Every claim needs an `evidence` link. Prefer the tool's repo or vendor docs; independent tests beat marketing.
 - `conflicts` must be listed on both tools.
 - `stars` is always dated: `"12.3k (2026-12)"`.
-- The bundled plugin catalog carries no install commands on purpose (directory policy). Keep `install` in `catalog.yaml` only.
+- The plugin directory refuses plugin files that contain install steps, commands, web addresses or names of settings, credentials, hooks and agent files (rules in `scripts/policy.py`). The bundled copy therefore omits `install`, `source`, `evidence` and `stars`. Write `catalog.yaml` normally; if a field needs such a word, add plain wording for it in `catalog/plugin-wording.yaml`, keeping every warning. Without it the field is left out and listed in `left_out`. When you change a field that has plain wording, update both.
 - Verdicts follow `docs/decision-framework.md`; explain anything unusual in `notes`.
 
 ## Workflow
