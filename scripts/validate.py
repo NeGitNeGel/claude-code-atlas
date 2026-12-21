@@ -18,9 +18,12 @@ from pathlib import Path
 
 import yaml
 
+from policy import refused
+
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "catalog" / "catalog.yaml"
 KITS = ROOT / "catalog" / "kits.yaml"
+WORDING = ROOT / "catalog" / "plugin-wording.yaml"
 
 KINDS = {"plugin", "skill", "mcp", "cli", "template", "collection", "app", "library"}
 MAINTAINERS = {"anthropic", "vendor", "community"}
@@ -150,30 +153,23 @@ def check_kits(kits: dict, tools: dict) -> list[str]:
     return errors
 
 
-# Wording that Anthropic's plugin directory refuses in a submission. Everything in
-# the catalog except `install` is bundled into the plugin.
-POLICY = [
-    (r"~/\.", "names a file in the user's home directory"),
-    (r"\$\{?[A-Z][A-Z0-9_]{2,}", "names an environment variable"),
-    (r"\bnpx\b|\brm -rf\b|\bcurl\b|(?<![\w.])\.env\b", "contains a shell command or secret file name"),
-    (r"(?i)follow(ing)? the (install\w* )?(instructions|steps) (on|in|at|from)", "tells Claude to follow outside instructions"),
-]
-
-
 def check_plugin_policy(tools: dict) -> list[str]:
-    texts = {
-        tid: " ".join(str(v) for k, v in tool.items() if k != "install")
-        for tid, tool in tools.items()
-    }
-    for path in sorted((ROOT / "plugins").glob("**/*.md")):
-        texts[str(path.relative_to(ROOT))] = path.read_text(encoding="utf-8")
-    return [
-        f"{where}: {why} ('{m.group(0)}'), which the plugin directory refuses"
-        for where, text in texts.items()
-        for pattern, why in POLICY
-        for m in [re.search(pattern, text)]
-        if m
-    ]
+    """Every text file in the plugin must avoid the wording the directory refuses."""
+    errors = [f"plugin-wording.yaml: unknown tool '{tid}'" for tid in load(WORDING) if tid not in tools]
+    for tid, fields in load(WORDING).items():
+        errors += [f"plugin-wording.yaml: '{tid}' rewords '{f}', which the catalog entry does not have"
+                   for f in fields if f not in tools.get(tid, {f: 1})]
+    for path in sorted((ROOT / "plugins").rglob("*")):
+        if path.suffix not in (".md", ".yaml") or path.name == "README.md":
+            continue
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            errors += [f"{path.relative_to(ROOT)}:{number}: {why} ('{m}'), which the plugin directory refuses"
+                       for m, why in refused(line)]
+    # Links are allowed in the plugin's README and in the link fields of plugin.json.
+    for readme in (ROOT / "plugins").glob("*/README.md"):
+        errors += [f"{readme.relative_to(ROOT)}: {why} ('{m}'), which the plugin directory refuses"
+                   for m, why in refused(readme.read_text(encoding="utf-8")) if why != "a web address"]
+    return errors
 
 
 def check_url(url: str) -> str | None:
