@@ -22,21 +22,30 @@
 - Social preview image added at `.github/social-preview.png`.
 - Weekly link check no longer depends on a label that may not exist.
 
-## Unreleased
+## 1.1.0 — 2026-12-22
+
+**Catalog**
 
 - Catalog: added 78 tools after a GitHub-wide scan (194 in total) — official skills from vendors such as AWS, Microsoft, Google, Android, Trail of Bits, Cloudflare, Hugging Face, MongoDB, Redis, HashiCorp and Grafana, plus selected community skills. Each repository was cloned to check its licence, skills, hooks and README, and searched for risky patterns such as hidden instructions and credential access; plugin, marketplace and skill names in install commands were checked against its files. No third-party code was run, so this is not a security audit.
 - Six new categories: databases; cloud, infrastructure and observability; languages and frameworks; AI engineering; science; writing.
+- Catalog: added claude-mem (persistent memory), Headroom (context-compression proxy) and task-observer (skill-improvement skill), all `situational`.
+- Catalog: added UI Craft and theme-factory (UI design), doc-coauthoring (documents) and the marketingskills collection (copywriting, marketing-psychology, schema). UI Craft is listed as a conflict of the other anti-slop design skills.
+
+**Plugin**
+
+- The bootstrap and audit skills search the catalog instead of reading it whole.
+- Starter kits: new optional additions for web apps, landing pages and mobile apps.
+
+**Fixes**
+
 - Removed four dead evidence links (#21).
 - Fixed: five design entries had a second `conflicts` key that silently dropped their older conflicts. The validator now rejects duplicate keys.
-- The bootstrap and audit skills search the catalog instead of reading it whole.
+- The validator checks the format of dated star counts (#18, by @atom2558).
 
-- Catalog: added claude-mem (persistent memory), Headroom (context-compression proxy) and task-observer (skill-improvement skill), all `situational`.
-- Catalog: added UI Craft and theme-factory (UI design), doc-coauthoring (documents) and the marketingskills collection (copywriting, marketing-psychology, schema). UI Craft is listed as a conflict of the other anti-slop design skills. 116 tools.
+**Repository**
 
 - `@claude` workflow for the maintainer, and `CLAUDE.md` with repository conventions.
-
 - `CODE_OF_CONDUCT.md` added.
-
 - Workflows run with least-privilege tokens and actions pinned to commit SHAs.
 - OpenSSF Scorecard workflow and badge.
 - Dependabot keeps GitHub Actions up to date (monthly, grouped).
