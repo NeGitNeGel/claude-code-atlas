@@ -287,7 +287,7 @@ tools:
   verdict: situational
   use_when: Long-running projects where you keep re-explaining past decisions and debugging history to Claude.
   avoid_when: Short or one-off projects, cloud sessions, or when CLAUDE.md and project docs already carry the context.
-  notes: Hooks nine lifecycle events, including every tool call. The observer model runs on a 30-day trial, then on your own Anthropic plan unless you subscribe or bring an OpenRouter/Gemini key, so it consumes usage. Data lives in ~/.claude-mem; wrap text in `<private>` tags to keep it out. Anonymous telemetry is on by default (`npx claude-mem telemetry disable`). The README embraces a third-party crypto token (CMEM); the plugin itself does not require it.
+  notes: Hooks nine lifecycle events, including every tool call. The observer model runs on a 30-day trial, then on your own Anthropic plan unless you subscribe or bring an OpenRouter/Gemini key, so it consumes usage. Data lives in a folder in your home directory; wrap text in `<private>` tags to keep it out. Anonymous telemetry is on by default (`npx claude-mem telemetry disable`). The README embraces a third-party crypto token (CMEM); the plugin itself does not require it.
   evidence:
   - https://github.com/thedotmack/claude-mem
   - https://www.datacamp.com/pt/tutorial/claude-mem-guide
@@ -315,7 +315,7 @@ tools:
   verdict: situational
   use_when: Sessions dominated by large tool outputs — logs, JSON API responses, search results — where you hit context limits.
   avoid_when: Prose-heavy or already-compact work, or setups where every request must reach Anthropic unmodified.
-  notes: All model traffic passes through a local proxy. Its own benchmarks show 47–92% savings on tool-heavy workloads; the README says prose and dense output "compress very little". No independent test yet. `headroom learn` writes to CLAUDE.local.md (or CLAUDE.md), optional Serena is registered in ~/.claude.json, and an anonymous telemetry beacon is on by default (`HEADROOM_BEACON=off`). A paid Enterprise tier promises larger savings.
+  notes: All model traffic passes through a local proxy. Its own benchmarks show 47–92% savings on tool-heavy workloads; the README says prose and dense output "compress very little". No independent test yet. `headroom learn` writes to CLAUDE.local.md (or CLAUDE.md), optional Serena is added to Claude's user-level MCP settings, and an anonymous telemetry beacon is on by default (the README explains how to switch it off). A paid Enterprise tier promises larger savings.
   conflicts:
   - context-mode
   evidence:

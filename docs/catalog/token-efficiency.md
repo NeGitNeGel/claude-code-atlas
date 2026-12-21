@@ -27,7 +27,7 @@ Records what Claude does through lifecycle hooks, compresses it with an observer
 | Paid | optional |
 | Needs your own machine | yes |
 | Requires | Node.js 20.19+ or 22.12+ (Bun and uv are installed automatically), a local background worker service |
-| Notes | Hooks nine lifecycle events, including every tool call. The observer model runs on a 30-day trial, then on your own Anthropic plan unless you subscribe or bring an OpenRouter/Gemini key, so it consumes usage. Data lives in ~/.claude-mem; wrap text in `<private>` tags to keep it out. Anonymous telemetry is on by default (`npx claude-mem telemetry disable`). The README embraces a third-party crypto token (CMEM); the plugin itself does not require it. |
+| Notes | Hooks nine lifecycle events, including every tool call. The observer model runs on a 30-day trial, then on your own Anthropic plan unless you subscribe or bring an OpenRouter/Gemini key, so it consumes usage. Data lives in a folder in your home directory; wrap text in `<private>` tags to keep it out. Anonymous telemetry is on by default (`npx claude-mem telemetry disable`). The README embraces a third-party crypto token (CMEM); the plugin itself does not require it. |
 | Source | <https://github.com/thedotmack/claude-mem> |
 
 ```text
@@ -101,7 +101,7 @@ Local proxy that compresses tool outputs, logs, JSON and files before they reach
 | Needs your own machine | yes |
 | Requires | Python 3.11+ |
 | Conflicts with | context-mode |
-| Notes | All model traffic passes through a local proxy. Its own benchmarks show 47–92% savings on tool-heavy workloads; the README says prose and dense output "compress very little". No independent test yet. `headroom learn` writes to CLAUDE.local.md (or CLAUDE.md), optional Serena is registered in ~/.claude.json, and an anonymous telemetry beacon is on by default (`HEADROOM_BEACON=off`). A paid Enterprise tier promises larger savings. |
+| Notes | All model traffic passes through a local proxy. Its own benchmarks show 47–92% savings on tool-heavy workloads; the README says prose and dense output "compress very little". No independent test yet. `headroom learn` writes to CLAUDE.local.md (or CLAUDE.md), optional Serena is added to Claude's user-level MCP settings, and an anonymous telemetry beacon is on by default (the README explains how to switch it off). A paid Enterprise tier promises larger savings. |
 | Source | <https://github.com/headroomlabs-ai/headroom> |
 
 ```text

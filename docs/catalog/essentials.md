@@ -146,7 +146,7 @@ Records what Claude does through lifecycle hooks, compresses it with an observer
 | Paid | optional |
 | Needs your own machine | yes |
 | Requires | Node.js 20.19+ or 22.12+ (Bun and uv are installed automatically), a local background worker service |
-| Notes | Hooks nine lifecycle events, including every tool call. The observer model runs on a 30-day trial, then on your own Anthropic plan unless you subscribe or bring an OpenRouter/Gemini key, so it consumes usage. Data lives in ~/.claude-mem; wrap text in `<private>` tags to keep it out. Anonymous telemetry is on by default (`npx claude-mem telemetry disable`). The README embraces a third-party crypto token (CMEM); the plugin itself does not require it. |
+| Notes | Hooks nine lifecycle events, including every tool call. The observer model runs on a 30-day trial, then on your own Anthropic plan unless you subscribe or bring an OpenRouter/Gemini key, so it consumes usage. Data lives in a folder in your home directory; wrap text in `<private>` tags to keep it out. Anonymous telemetry is on by default (`npx claude-mem telemetry disable`). The README embraces a third-party crypto token (CMEM); the plugin itself does not require it. |
 | Source | <https://github.com/thedotmack/claude-mem> |
 
 ```text
