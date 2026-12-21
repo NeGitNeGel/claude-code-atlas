@@ -164,7 +164,7 @@ Redis data modelling, search, clustering, connections, security and semantic cac
 | Writes to | none |
 | Paid | no |
 | Needs your own machine | no |
-| Notes | Plugin includes a documentation MCP server; the npx install does not. MIT. |
+| Notes | Plugin includes a documentation MCP server; the skills-only install does not. MIT. |
 | Source | <https://github.com/redis/agent-skills> |
 
 ```text

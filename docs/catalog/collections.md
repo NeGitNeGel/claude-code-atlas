@@ -181,7 +181,7 @@ npx claude-code-templates@latest
 | Writes to | **settings / hooks / CLAUDE.md** |
 | Paid | no |
 | Needs your own machine | no |
-| Notes | Strong picks are `copywriting` (diagnoses the brief, keeps claims supportable), `marketing-psychology` (biases and persuasion, with an honesty check) and `schema` (JSON-LD and rich-result eligibility). The skills cross-reference each other, so a few extra may be suggested. Overlaps with Anthropic's Marketing plugin; keep one as the default. `npx skills` writes into `.claude/skills/`. MIT. |
+| Notes | Strong picks are `copywriting` (diagnoses the brief, keeps claims supportable), `marketing-psychology` (biases and persuasion, with an honesty check) and `schema` (JSON-LD and rich-result eligibility). The skills cross-reference each other, so a few extra may be suggested. Overlaps with Anthropic's Marketing plugin; keep one as the default. The skills CLI writes into the project's skills folder. MIT. |
 | Source | <https://github.com/coreyhaines31/marketingskills> |
 
 ```text
