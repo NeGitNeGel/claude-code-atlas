@@ -30,7 +30,7 @@ Search, scrape, crawl, extract, page-change monitoring, autonomous research.
 claude mcp add firecrawl -e FIRECRAWL_API_KEY=... -- npx -y firecrawl-mcp
 ```
 
-<sub>Evidence: [1](https://docs.firecrawl.dev/developer-guides/mcp-setup-guides/claude-code)</sub>
+<sub>Evidence: [1](https://github.com/firecrawl/firecrawl-mcp-server)</sub>
 
 ### Playwright
 

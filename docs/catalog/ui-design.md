@@ -385,7 +385,7 @@ Research-first design — real product styles, screens and flows as references b
 claude mcp add --transport http refero https://api.refero.design/mcp --header "Authorization: Bearer <token>"
 ```
 
-<sub>Evidence: [1](https://raw.githubusercontent.com/referodesign/refero_skill/master/SKILL.md)</sub>
+<sub>Evidence: [1](https://github.com/referodesign/refero_skill)</sub>
 
 ### Stitch skills (Google Labs)
 
@@ -503,7 +503,7 @@ Searchable database of UI styles, palettes, font pairings and chart types; propo
 /plugin install ui-ux-pro-max@ui-ux-pro-max-skill
 ```
 
-<sub>Evidence: [1](https://clawhub.ai/skills-sh/nextlevelbuilder/ui-ux-pro-max-skill/ui-ux-pro-max) · [2](https://x-cmd.com/skill/nextlevelbuilder/ui-ux-pro-max-skill)</sub>
+<sub>Evidence: [1](https://x-cmd.com/skill/nextlevelbuilder/ui-ux-pro-max-skill)</sub>
 
 ### visual-explainer
 

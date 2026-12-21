@@ -287,4 +287,4 @@ Build, test, run, debug and UI-automate iOS/macOS apps instead of raw xcodebuild
 # see the repo; ships its own skill
 ```
 
-<sub>Evidence: [1](https://raw.githubusercontent.com/getsentry/XcodeBuildMCP/main/skills/xcodebuildmcp/SKILL.md)</sub>
+<sub>Evidence: [1](https://github.com/getsentry/XcodeBuildMCP)</sub>

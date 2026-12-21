@@ -785,7 +785,6 @@ tools:
   verdict: situational
   use_when: Choosing a design system from scratch; can sit next to Impeccable as a reference source.
   evidence:
-  - https://clawhub.ai/skills-sh/nextlevelbuilder/ui-ux-pro-max-skill/ui-ux-pro-max
   - https://x-cmd.com/skill/nextlevelbuilder/ui-ux-pro-max-skill
 - id: taste-skill
   name: taste-skill
@@ -864,7 +863,7 @@ tools:
   verdict: situational
   use_when: Product UI that should follow proven patterns from shipped apps.
   evidence:
-  - https://raw.githubusercontent.com/referodesign/refero_skill/master/SKILL.md
+  - https://github.com/referodesign/refero_skill
 - id: taste-extractor
   name: taste (design DNA extractor)
   kind: skill
@@ -1811,7 +1810,7 @@ tools:
   conflicts:
   - ios-simulator-skill
   evidence:
-  - https://raw.githubusercontent.com/getsentry/XcodeBuildMCP/main/skills/xcodebuildmcp/SKILL.md
+  - https://github.com/getsentry/XcodeBuildMCP
 - id: app-store-review
   name: app-store-review
   kind: skill
@@ -2128,7 +2127,7 @@ tools:
   verdict: recommended
   use_when: JavaScript-heavy pages, whole-site crawls, structured extraction.
   evidence:
-  - https://docs.firecrawl.dev/developer-guides/mcp-setup-guides/claude-code
+  - https://github.com/firecrawl/firecrawl-mcp-server
 - id: exa
   name: Exa
   kind: mcp
