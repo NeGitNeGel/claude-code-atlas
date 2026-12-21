@@ -19,7 +19,7 @@
 
 meta:
   schema_version: 1
-  last_reviewed: "2026-12-18"
+  last_reviewed: "2026-12-22"
 
 categories:
   essentials: Essentials for any project
@@ -27,6 +27,9 @@ categories:
   code-intelligence: Code intelligence (language servers, codebase graphs)
   code-quality: Code review, security and repo workflow
   web: Web apps, backends and deployment
+  databases: Databases
+  cloud: Cloud, infrastructure and observability
+  languages: Languages and frameworks
   ui-design: UI design and front-end craft
   motion: Web animation and motion
   video: Video production and editing
@@ -37,10 +40,13 @@ categories:
   mobile: Mobile apps
   ecommerce: E-commerce
   data: Data analysis and documents
+  ai-engineering: AI and machine-learning engineering
   automation: Automation and integrations
   marketing: Marketing, SEO and social
   business: Business functions (sales, finance, legal, product, support)
   research: Web research and scraping
+  science: Science and academic research
+  writing: Writing, notes and documentation
   collections: Large collections (cherry-pick only)
   libraries: Libraries and engines (project dependencies)
 
@@ -104,7 +110,7 @@ tools:
   verdict: recommended
   use_when: Software projects where you want planned, test-driven, reviewed work.
   avoid_when: One-off scripts, non-code work, or a project already running another full methodology pack.
-  conflicts: [everything-claude-code]
+  conflicts: [everything-claude-code, feature-dev, mattpocock-skills, addyosmani-agent-skills, gstack]
   notes: Injects an instruction at session start that makes skills mandatory; that is the point, but it lengthens short tasks.
   evidence:
     - https://github.com/obra/superpowers
@@ -310,6 +316,8 @@ tools:
   use_when: Sessions dominated by large tool outputs — logs, JSON API responses, search results — where you hit context limits.
   avoid_when: Prose-heavy or already-compact work, or setups where every request must reach Anthropic unmodified.
   notes: All model traffic passes through a local proxy. Its own benchmarks show 47–92% savings on tool-heavy workloads; the README says prose and dense output "compress very little". No independent test yet. `headroom learn` writes to CLAUDE.local.md (or CLAUDE.md), optional Serena is registered in ~/.claude.json, and an anonymous telemetry beacon is on by default (`HEADROOM_BEACON=off`). A paid Enterprise tier promises larger savings.
+  conflicts:
+  - context-mode
   evidence:
   - https://github.com/headroomlabs-ai/headroom
   - https://pypi.org/project/headroom-ai/0.32.1/
@@ -421,6 +429,8 @@ tools:
   runs_on_user_machine: false
   verdict: recommended
   use_when: Any non-trivial change before merge.
+  conflicts:
+  - open-code-review
   evidence:
     - https://designrevision.com/blog/official-claude-code-plugins.md
 
@@ -564,6 +574,9 @@ tools:
   runs_on_user_machine: false
   verdict: recommended
   use_when: Any web UI that must be checked in a browser; end-to-end tests.
+  conflicts:
+  - agent-browser
+  - playwright-cli
   evidence:
     - https://composio.dev/content/best-mcp-servers-claude-code-codex
 
@@ -724,8 +737,12 @@ tools:
   runs_on_user_machine: false
   verdict: recommended
   use_when: Any project with a user interface. The default design skill — pick one design skill per project.
-  conflicts: [frontend-design, hallmark, taste-skill, unslop-anything]
   conflicts:
+  - frontend-design
+  - hallmark
+  - taste-skill
+  - unslop-anything
+  - interfaces-skills
   - ui-craft
   notes: "`init` writes PRODUCT.md and `document` writes DESIGN.md; the SKILL.md stays in context once loaded."
   evidence:
@@ -749,8 +766,8 @@ tools:
   verdict: recommended
   use_when: A UI project where you want the lightest official option.
   avoid_when: Impeccable is installed — it already contains an extended frontend-design.
-  conflicts: [impeccable]
   conflicts:
+  - impeccable
   - ui-craft
   evidence:
     - https://designrevision.com/blog/official-claude-code-plugins.md
@@ -824,8 +841,8 @@ tools:
   runs_on_user_machine: false
   verdict: situational
   use_when: Instead of Impeccable, when you want ready-made themes or to study a reference site.
-  conflicts: [impeccable]
   conflicts:
+  - impeccable
   - ui-craft
   evidence:
     - https://github.com/Nutlope/hallmark
@@ -869,8 +886,8 @@ tools:
   runs_on_user_machine: false
   verdict: avoid
   avoid_when: Same job as Impeccable or Hallmark with conflicting rules — install one design skill.
-  conflicts: [impeccable]
   conflicts:
+  - impeccable
   - ui-craft
   evidence:
     - https://weihaoqu.github.io/learnAIDoc/wiki/taste-skill-ai-frontend-design/
@@ -891,8 +908,8 @@ tools:
   runs_on_user_machine: false
   verdict: avoid
   avoid_when: Impeccable's audit and polish commands already cover this.
-  conflicts: [impeccable]
   conflicts:
+  - impeccable
   - ui-craft
   evidence:
     - https://skillsllm.com/skill/unslop-anything
@@ -1078,7 +1095,7 @@ tools:
   runs_on_user_machine: false
   verdict: situational
   use_when: Diagrams for docs, posts or slides.
-  conflicts: [archify]
+  conflicts: [archify, drawio-skill]
   evidence:
     - https://raw.githubusercontent.com/cathrynlavery/diagram-design/HEAD/README.md
 
@@ -1099,7 +1116,7 @@ tools:
   runs_on_user_machine: false
   verdict: situational
   use_when: Documenting a real codebase's architecture.
-  conflicts: [diagram-design]
+  conflicts: [diagram-design, drawio-skill]
   evidence:
     - https://betterstack.com/community/guides/ai/archify-architecture/
 
@@ -1913,6 +1930,8 @@ tools:
   runs_on_user_machine: true
   verdict: situational
   use_when: Native iOS or macOS apps.
+  conflicts:
+  - ios-simulator-skill
   evidence:
     - https://raw.githubusercontent.com/getsentry/XcodeBuildMCP/main/skills/xcodebuildmcp/SKILL.md
 
@@ -2309,7 +2328,7 @@ tools:
   runs_on_user_machine: false
   verdict: cherry-pick
   avoid_when: Superpowers is installed — two full methodologies conflict.
-  conflicts: [superpowers]
+  conflicts: [superpowers, mattpocock-skills, addyosmani-agent-skills, gstack]
   evidence:
     - https://github.com/affaan-m/everything-claude-code
 
@@ -2481,6 +2500,1892 @@ tools:
 
 # Names people ask about that could not be tied to a trustworthy source.
 # They are listed so nobody wastes time re-searching; re-check before using.
+
+# ───────────────────────── vetted from GitHub, 2026-12-22 ─────────────────────────
+
+- id: claude-md-management
+  name: claude-md-management
+  kind: plugin
+  categories:
+  - essentials
+  maintainer: anthropic
+  author: Anthropic
+  source: https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-md-management
+  summary: Audits CLAUDE.md files for quality and folds what was learned in a session back into project memory.
+  install:
+  - /plugin install claude-md-management@claude-plugins-official
+  context_cost: low
+  file_impact: project-config
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: The project has a CLAUDE.md that several people or many sessions rely on.
+  notes: Its purpose is editing CLAUDE.md, so review the diff.
+  evidence:
+  - https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-md-management
+
+- id: feature-dev
+  name: feature-dev
+  kind: plugin
+  categories:
+  - essentials
+  - code-quality
+  maintainer: anthropic
+  author: Anthropic
+  source: https://github.com/anthropics/claude-plugins-official/tree/main/plugins/feature-dev
+  summary: Feature workflow with separate agents for exploring the codebase, designing the architecture and reviewing the result.
+  install:
+  - /plugin install feature-dev@claude-plugins-official
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Adding a sizeable feature to an existing codebase without adopting a full methodology.
+  conflicts:
+  - superpowers
+  notes: Superpowers covers the same ground with more process; keep one.
+  evidence:
+  - https://github.com/anthropics/claude-plugins-official/tree/main/plugins/feature-dev
+
+- id: mcp-server-dev
+  name: mcp-server-dev
+  kind: plugin
+  categories:
+  - essentials
+  - ai-engineering
+  maintainer: anthropic
+  author: Anthropic
+  source: https://github.com/anthropics/claude-plugins-official/tree/main/plugins/mcp-server-dev
+  summary: 'Skills for designing and building MCP servers: remote, bundled or local deployment, tool design, auth and interactive apps.'
+  install:
+  - /plugin install mcp-server-dev@claude-plugins-official
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: The project is an MCP server or ships one.
+  evidence:
+  - https://github.com/anthropics/claude-plugins-official/tree/main/plugins/mcp-server-dev
+
+- id: mattpocock-skills
+  name: Skills for Real Engineers (Matt Pocock)
+  kind: collection
+  categories:
+  - essentials
+  - collections
+  maintainer: community
+  author: Matt Pocock
+  source: https://github.com/mattpocock/skills
+  stars: 354.6k (2026-12)
+  summary: 39 engineering skills, including grilling a plan before coding, domain modelling, bug diagnosis, code review, handoffs and prototypes.
+  install:
+  - /plugin install mattpocock-skills@claude-plugins-official
+  context_cost: medium
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: cherry-pick
+  use_when: You want small, separate engineering skills instead of a full methodology.
+  conflicts:
+  - superpowers
+  - everything-claude-code
+  - addyosmani-agent-skills
+  - gstack
+  notes: 'Good single picks: grill-me, diagnosing-bugs, handoff. Listed in Anthropic''s official marketplace. MIT.'
+  evidence:
+  - https://github.com/mattpocock/skills
+  - https://github.com/anthropics/claude-plugins-official
+
+- id: addyosmani-agent-skills
+  name: agent-skills (Addy Osmani)
+  kind: collection
+  categories:
+  - essentials
+  - collections
+  maintainer: community
+  author: Addy Osmani
+  source: https://github.com/addyosmani/agent-skills
+  stars: 126.1k (2026-12)
+  summary: '26 production-engineering skills: API design, debugging, CI/CD, accessibility, deprecation, ADRs, browser testing and five-axis code review.'
+  install:
+  - npx skills add addyosmani/agent-skills --skill code-review-and-quality debugging-and-error-recovery -a claude-code
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: cherry-pick
+  use_when: You need one specific engineering practice, such as accessibility or deprecation work.
+  conflicts:
+  - superpowers
+  - everything-claude-code
+  - mattpocock-skills
+  - gstack
+  notes: Install by name with --skill; the full set overlaps with Superpowers. MIT.
+  evidence:
+  - https://github.com/addyosmani/agent-skills
+
+- id: gstack
+  name: gstack
+  kind: collection
+  categories:
+  - essentials
+  - collections
+  maintainer: community
+  author: Garry Tan
+  source: https://github.com/garrytan/gstack
+  stars: 145.3k (2026-12)
+  summary: '77 skills that run a product team''s loop: planning, design review, browser QA, security review, a destructive-command guard and shipping PRs.'
+  install:
+  - /plugin marketplace add garrytan/gstack
+  - /plugin install gstack@gstack
+  requires:
+  - Git
+  - Bun
+  context_cost: medium
+  file_impact: project-config
+  paid: false
+  runs_on_user_machine: true
+  verdict: situational
+  use_when: A solo builder wants one opinionated end-to-end process and no other methodology is installed.
+  conflicts:
+  - superpowers
+  - everything-claude-code
+  - mattpocock-skills
+  - addyosmani-agent-skills
+  notes: Adds a SessionStart hook. The README says telemetry is opt-in, while the update check and second-model reviews are on by default. MIT.
+  evidence:
+  - https://github.com/garrytan/gstack
+  - https://github.com/garrytan/gstack/blob/main/docs/privacy.md
+
+- id: planning-with-files
+  name: Planning with Files
+  kind: plugin
+  categories:
+  - essentials
+  maintainer: community
+  author: Ahmad Adi
+  source: https://github.com/OthmanAdi/planning-with-files
+  stars: 28.7k (2026-12)
+  summary: Keeps the plan, findings and progress in Markdown files so long work survives context resets.
+  install:
+  - npx skills add OthmanAdi/planning-with-files --skill planning-with-files -a claude-code
+  context_cost: high
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Multi-session tasks that keep losing their plan after compaction.
+  avoid_when: Superpowers is installed — it already writes plans to files.
+  notes: The plugin hooks every prompt and most tool calls to re-read the plan. Writes planning files into the project. MIT.
+  evidence:
+  - https://github.com/OthmanAdi/planning-with-files
+
+- id: context-mode
+  name: Context Mode
+  kind: plugin
+  categories:
+  - token-efficiency
+  maintainer: community
+  author: mksglu
+  source: https://github.com/mksglu/context-mode
+  stars: 43.7k (2026-12)
+  summary: 'Keeps large tool output out of the context window: runs it in a sandbox, indexes it in local SQLite and returns only what is asked for.'
+  install:
+  - /plugin marketplace add mksglu/context-mode
+  - /plugin install context-mode@context-mode
+  context_cost: high
+  file_impact: own-folder
+  paid: optional
+  runs_on_user_machine: true
+  verdict: situational
+  use_when: Sessions flooded by logs, big files or web pages.
+  conflicts:
+  - headroom
+  notes: Hooks Bash, Read, Grep, WebFetch, Write and Edit calls. Savings figures are the author's own; no independent test found. Elastic License 2.0, not open source in the OSI sense; the hosted Gateway is a separate paid service.
+  evidence:
+  - https://github.com/mksglu/context-mode
+
+- id: trailofbits-skills
+  name: Trail of Bits skills
+  kind: collection
+  categories:
+  - code-quality
+  maintainer: vendor
+  author: Trail of Bits
+  source: https://github.com/trailofbits/skills
+  stars: 9.1k (2026-12)
+  summary: '48 security plugins from an audit firm: static analysis with CodeQL and Semgrep, differential review, variant analysis, fuzzing, supply-chain and smart-contract checks.'
+  install:
+  - /plugin marketplace add trailofbits/skills
+  - /plugin install differential-review@trailofbits
+  - /plugin install static-analysis@trailofbits
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: cherry-pick
+  use_when: Security review of your own code, or code you are authorised to audit.
+  notes: Install single plugins, never the set. The gh-cli and modern-python plugins add hooks that intercept commands. CC BY-SA 4.0.
+  evidence:
+  - https://github.com/trailofbits/skills
+
+- id: cloudflare-security-audit
+  name: security-audit (Cloudflare)
+  kind: skill
+  categories:
+  - code-quality
+  maintainer: vendor
+  author: Cloudflare
+  source: https://github.com/cloudflare/security-audit-skill
+  stars: 89.4k (2026-12)
+  summary: Multi-phase security audit of a repository in which separate agents verify each finding; output is machine-readable.
+  install:
+  - git clone https://github.com/cloudflare/security-audit-skill.git ~/src/security-audit-skill
+  - mkdir -p ~/.claude/skills && cp -rL ~/src/security-audit-skill/skills/security-audit ~/.claude/skills/security-audit
+  requires:
+  - Node.js 18+
+  - Git
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: A deep audit before launch of a codebase you own.
+  avoid_when: Quick checks on a diff — use security-guidance or code-review.
+  notes: 'Slow and token-heavy by design: the README reports about 40 minutes for one small repository. MIT.'
+  evidence:
+  - https://github.com/cloudflare/security-audit-skill
+
+- id: skillspector
+  name: SkillSpector
+  kind: cli
+  categories:
+  - code-quality
+  maintainer: vendor
+  author: NVIDIA
+  source: https://github.com/NVIDIA/SkillSpector
+  stars: 30.3k (2026-12)
+  summary: Scans an agent skill for prompt injection, hidden commands, credential access and excess permissions before you install it.
+  install:
+  - uv tool install --python 3.13 skillspector
+  - skillspector scan ./path-to-skill --no-llm
+  requires:
+  - Python 3.12+
+  context_cost: low
+  file_impact: none
+  paid: optional
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: Before installing any community skill, or in CI for a repository that ships skills.
+  notes: Static analysis runs offline with --no-llm. The optional LLM pass needs a provider key and sends file contents to it. Apache 2.0.
+  evidence:
+  - https://github.com/NVIDIA/SkillSpector
+
+- id: cc-safety-net
+  name: cc-safety-net
+  kind: plugin
+  categories:
+  - code-quality
+  maintainer: community
+  author: kenryu42
+  source: https://github.com/kenryu42/cc-safety-net
+  stars: 2.3k (2026-12)
+  summary: Checks each command before it runs and blocks destructive Git and file-system operations.
+  install:
+  - /plugin marketplace add kenryu42/cc-marketplace
+  - /plugin install cc-safety-net@cc-marketplace
+  requires:
+  - Node.js
+  context_cost: medium
+  file_impact: own-folder
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Claude runs with broad permissions on a machine or repository you cannot easily restore.
+  notes: 'A PreToolUse hook runs on every tool call but adds no text unless it blocks something. A guard, not a sandbox: the author documents known bypasses. MIT.'
+  evidence:
+  - https://github.com/kenryu42/cc-safety-net
+  - https://github.com/kenryu42/cc-safety-net/blob/main/docs/secret-protection-known-limitations.md
+
+- id: getsentry-skills
+  name: Sentry engineering skills
+  kind: collection
+  categories:
+  - code-quality
+  maintainer: vendor
+  author: Sentry
+  source: https://github.com/getsentry/skills
+  stars: 1.3k (2026-12)
+  summary: '32 skills Sentry''s own team uses: PR writing, iterating on CI, finding bugs, Django access and performance review, GitHub Actions security.'
+  install:
+  - npx skills add getsentry/skills --skill iterate-pr gha-security-review -a claude-code
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: cherry-pick
+  use_when: You want a tested PR or GitHub Actions review routine.
+  notes: Some skills encode Sentry's house conventions. Separate from the `sentry` monitoring plugin. Apache 2.0.
+  evidence:
+  - https://github.com/getsentry/skills
+
+- id: open-code-review
+  name: Open Code Review (Alibaba)
+  kind: cli
+  categories:
+  - code-quality
+  maintainer: vendor
+  author: Alibaba
+  source: https://github.com/alibaba/open-code-review
+  stars: 59.8k (2026-12)
+  summary: Code-review CLI and skills that combine deterministic checks with a model, usable locally or in CI.
+  install:
+  - npx skills add alibaba/open-code-review -a claude-code
+  context_cost: low
+  file_impact: none
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: You need the same review locally and in CI, or with a model other than Claude.
+  conflicts:
+  - code-review
+  notes: The delegate skill uses Claude's own model; the standalone `ocr` CLI needs a model key. Apache 2.0.
+  evidence:
+  - https://github.com/alibaba/open-code-review
+
+- id: vercel-agent-skills
+  name: Vercel agent-skills
+  kind: skill
+  categories:
+  - web
+  - ui-design
+  maintainer: vendor
+  author: Vercel
+  source: https://github.com/vercel-labs/agent-skills
+  stars: 36.2k (2026-12)
+  summary: React and Next.js performance rules, composition patterns, view transitions and a web interface guidelines review.
+  install:
+  - npx skills add vercel-labs/agent-skills --skill react-best-practices web-design-guidelines -a claude-code
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: Any React or Next.js project.
+  notes: The same repository holds react-native-skills, listed separately. MIT.
+  evidence:
+  - https://github.com/vercel-labs/agent-skills
+
+- id: playwright-cli
+  name: Playwright CLI
+  kind: cli
+  categories:
+  - web
+  maintainer: vendor
+  author: Microsoft
+  source: https://github.com/microsoft/playwright-cli
+  stars: 16.1k (2026-12)
+  summary: Browser automation as shell commands with an on-demand skill, instead of an always-loaded MCP server.
+  install:
+  - npm install -g @playwright/cli@latest
+  - playwright-cli install --skills=claude
+  requires:
+  - Node.js
+  context_cost: low
+  file_impact: own-folder
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Browser testing where the Playwright MCP server's tool list costs too much context.
+  conflicts:
+  - playwright
+  - agent-browser
+  notes: Same engine as the Playwright MCP entry; use one. Apache 2.0.
+  evidence:
+  - https://github.com/microsoft/playwright-cli
+
+- id: agent-browser
+  name: agent-browser (Vercel)
+  kind: cli
+  categories:
+  - web
+  - research
+  maintainer: vendor
+  author: Vercel
+  source: https://github.com/vercel-labs/agent-browser
+  stars: 56.6k (2026-12)
+  summary: Browser CLI built for agents, with compact page snapshots and skills that load from the installed version.
+  install:
+  - npm install -g agent-browser && agent-browser install
+  - npx skills add vercel-labs/agent-browser -a claude-code
+  requires:
+  - Node.js
+  - Chrome for Testing (downloaded on install)
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Repeated browser checks or exploratory QA from the shell.
+  conflicts:
+  - playwright
+  - playwright-cli
+  notes: Apache 2.0.
+  evidence:
+  - https://github.com/vercel-labs/agent-browser
+
+- id: web-quality-skills
+  name: Web Quality Skills
+  kind: skill
+  categories:
+  - web
+  maintainer: community
+  author: Addy Osmani
+  source: https://github.com/addyosmani/web-quality-skills
+  stars: 3.3k (2026-12)
+  summary: Six skills for performance, Core Web Vitals, accessibility, SEO and best practices, based on Lighthouse audits.
+  install:
+  - /plugin marketplace add addyosmani/web-quality-skills
+  - /plugin install web-quality-skills@addy-web-quality-skills
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: A public website that must load fast and pass accessibility checks.
+  notes: MIT.
+  evidence:
+  - https://github.com/addyosmani/web-quality-skills
+
+- id: modern-web-guidance
+  name: modern-web-guidance
+  kind: plugin
+  categories:
+  - web
+  maintainer: vendor
+  author: Google Chrome
+  source: https://github.com/GoogleChrome/modern-web-guidance
+  summary: Keeps the agent current on modern HTML, CSS and browser APIs so it stops writing outdated workarounds.
+  install:
+  - /plugin install modern-web-guidance@claude-plugins-official
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Front-end work that should use current browser features.
+  evidence:
+  - https://github.com/GoogleChrome/modern-web-guidance
+  - https://github.com/anthropics/claude-plugins-official
+
+- id: clerk-skills
+  name: Clerk skills
+  kind: plugin
+  categories:
+  - web
+  maintainer: vendor
+  author: Clerk
+  source: https://github.com/clerk/skills
+  stars: 97 (2026-12)
+  summary: 'Clerk authentication by framework: setup, custom UI, organisations, billing, webhooks and migration.'
+  install:
+  - /plugin marketplace add clerk/skills
+  - /plugin install clerk@clerk-skills
+  requires:
+  - a Clerk account
+  context_cost: medium
+  file_impact: none
+  paid: optional
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: The app uses Clerk for sign-in.
+  notes: Bundles an MCP server. MIT.
+  evidence:
+  - https://github.com/clerk/skills
+
+- id: auth0-skills
+  name: Auth0 skills
+  kind: plugin
+  categories:
+  - web
+  maintainer: vendor
+  author: Auth0
+  source: https://github.com/auth0/agent-skills
+  stars: 61 (2026-12)
+  summary: Adds Auth0 login to web, mobile and API projects following the vendor's current SDKs.
+  install:
+  - /plugin install auth0@claude-plugins-official
+  requires:
+  - an Auth0 tenant
+  context_cost: low
+  file_impact: none
+  paid: optional
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: The app uses Auth0.
+  notes: Apache 2.0.
+  evidence:
+  - https://github.com/auth0/agent-skills
+
+- id: resend-skills
+  name: Resend skills
+  kind: plugin
+  categories:
+  - web
+  maintainer: vendor
+  author: Resend
+  source: https://github.com/resend/resend-skills
+  stars: 226 (2026-12)
+  summary: 'Transactional email: Resend API, React Email templates, deliverability practices and inbound mail for agents.'
+  install:
+  - /plugin install resend@claude-plugins-official
+  requires:
+  - a Resend API key
+  context_cost: low
+  file_impact: none
+  paid: optional
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: The app sends email through Resend.
+  notes: MIT.
+  evidence:
+  - https://github.com/resend/resend-skills
+
+- id: temporal-developer
+  name: Temporal developer skill
+  kind: skill
+  categories:
+  - web
+  maintainer: vendor
+  author: Temporal
+  source: https://github.com/temporalio/skill-temporal-developer
+  stars: 248 (2026-12)
+  summary: Guidance for writing durable workflows, activities and workers with Temporal SDKs.
+  install:
+  - npx skills add temporalio/skill-temporal-developer -a claude-code
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: The backend uses Temporal.
+  notes: MIT.
+  evidence:
+  - https://github.com/temporalio/skill-temporal-developer
+
+- id: angular-skills
+  name: Angular skills
+  kind: skill
+  categories:
+  - languages
+  - web
+  maintainer: vendor
+  author: Angular team (Google)
+  source: https://github.com/angular/skills
+  stars: 753 (2026-12)
+  summary: 'Creates and extends Angular apps with current patterns: signals, forms, routing, SSR, accessibility and testing.'
+  install:
+  - npx skills add https://github.com/angular/skills -a claude-code
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: Angular projects.
+  notes: Generated from the angular/angular repository. The skills repository itself carries no licence file.
+  evidence:
+  - https://github.com/angular/skills
+
+- id: vue-skills
+  name: Vue skills
+  kind: plugin
+  categories:
+  - languages
+  - web
+  maintainer: community
+  author: vuejs-ai
+  source: https://github.com/vuejs-ai/skills
+  stars: 3.5k (2026-12)
+  summary: Vue 3 best practices, debugging, Pinia, Router and testing as separate plugins.
+  install:
+  - /plugin marketplace add vuejs-ai/skills
+  - /plugin install vue-best-practices@vue-skills
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: Vue 3 projects.
+  notes: Community-run, not the Vue core team's repository. MIT.
+  evidence:
+  - https://github.com/vuejs-ai/skills
+
+- id: antfu-skills
+  name: Anthony Fu skills
+  kind: collection
+  categories:
+  - languages
+  - web
+  maintainer: community
+  author: Anthony Fu
+  source: https://github.com/antfu/skills
+  stars: 6.2k (2026-12)
+  summary: Skills for Vite, Vitest, Nuxt, Nitro, UnoCSS, VitePress and pnpm, plus the author's own conventions.
+  install:
+  - npx skills add antfu/skills --skill vite vitest nuxt -a claude-code
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: cherry-pick
+  use_when: Projects built on the Vite and Nuxt toolchain.
+  notes: Skip the antfu-* skills unless you share his conventions. MIT.
+  evidence:
+  - https://github.com/antfu/skills
+
+- id: svelte-ai-tools
+  name: Svelte plugin
+  kind: plugin
+  categories:
+  - languages
+  - web
+  maintainer: vendor
+  author: Svelte team
+  source: https://github.com/sveltejs/ai-tools
+  stars: 353 (2026-12)
+  summary: Official Svelte 5 and SvelteKit documentation server plus skills for writing and checking components.
+  install:
+  - /plugin marketplace add sveltejs/ai-tools
+  - /plugin install svelte
+  context_cost: medium
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: Svelte or SvelteKit projects.
+  notes: Includes an MCP server. MIT.
+  evidence:
+  - https://github.com/sveltejs/ai-tools
+
+- id: laravel-boost
+  name: Laravel Boost
+  kind: mcp
+  categories:
+  - languages
+  - web
+  maintainer: vendor
+  author: Laravel
+  source: https://github.com/laravel/boost
+  stars: 3.7k (2026-12)
+  summary: 'Laravel-aware MCP server and skills: Artisan, Eloquent, routes, logs and version-matched documentation.'
+  install:
+  - composer require laravel/boost --dev
+  - php artisan boost:install
+  requires:
+  - PHP
+  - a Laravel app
+  context_cost: medium
+  file_impact: project-config
+  paid: false
+  runs_on_user_machine: true
+  verdict: recommended
+  use_when: Laravel projects.
+  notes: '`boost:install` writes guideline and skill files into the project. MIT.'
+  evidence:
+  - https://github.com/laravel/boost
+  - https://github.com/anthropics/claude-plugins-official
+
+- id: wordpress-agent-skills
+  name: WordPress agent skills
+  kind: skill
+  categories:
+  - languages
+  - web
+  maintainer: vendor
+  author: WordPress
+  source: https://github.com/WordPress/agent-skills
+  stars: 2.5k (2026-12)
+  summary: 20 skills for blocks, block themes, plugins, the REST and Interactivity APIs, performance and Playground.
+  install:
+  - npx skills add WordPress/agent-skills --skill wp-block-development wp-plugin-development -a claude-code
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: WordPress plugins, themes or block development.
+  notes: Choose by task with --skill; `--list` shows them all.
+  evidence:
+  - https://github.com/WordPress/agent-skills
+
+- id: dotnet-skills
+  name: .NET skills
+  kind: collection
+  categories:
+  - languages
+  maintainer: vendor
+  author: Microsoft (.NET)
+  source: https://github.com/dotnet/skills
+  stars: 6.6k (2026-12)
+  summary: 98 skills in 16 plugins for C#, ASP.NET Core, Blazor, MAUI, MSBuild, diagnostics, testing and upgrades.
+  install:
+  - /plugin marketplace add dotnet/skills
+  - /plugin install dotnet@dotnet-agent-skills
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: .NET and C# projects.
+  notes: Start with `dotnet`, then add only the plugin for your workload, such as dotnet-aspnetcore. MIT.
+  evidence:
+  - https://github.com/dotnet/skills
+
+- id: golang-skills
+  name: cc-skills-golang
+  kind: collection
+  categories:
+  - languages
+  maintainer: community
+  author: Samuel Berthe
+  source: https://github.com/samber/cc-skills-golang
+  stars: 4.2k (2026-12)
+  summary: '46 Go skills: error handling, concurrency, context, benchmarks, gopls, CLI design and popular libraries.'
+  install:
+  - npx skills add https://github.com/samber/cc-skills-golang --skill golang-error-handling golang-concurrency -a claude-code
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: cherry-pick
+  use_when: Go projects.
+  notes: Some skills cover the author's own libraries. MIT.
+  evidence:
+  - https://github.com/samber/cc-skills-golang
+
+- id: android-skills
+  name: Android skills
+  kind: plugin
+  categories:
+  - mobile
+  maintainer: vendor
+  author: Google (Android)
+  source: https://github.com/android/skills
+  stars: 11.1k (2026-12)
+  summary: '44 official Android skills: Compose, Navigation, edge-to-edge, Gradle plugin upgrades, profiling, ANRs and security.'
+  install:
+  - /plugin marketplace add android/skills
+  - /plugin install android-skills@android-skills
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: Native Android projects.
+  notes: Apache 2.0.
+  evidence:
+  - https://github.com/android/skills
+
+- id: swiftui-pro
+  name: SwiftUI Pro (Paul Hudson)
+  kind: skill
+  categories:
+  - mobile
+  maintainer: community
+  author: Paul Hudson
+  source: https://github.com/twostraws/SwiftUI-Agent-Skill
+  stars: 6.8k (2026-12)
+  summary: Reviews and writes SwiftUI with modern APIs, correct data flow, accessibility and performance.
+  install:
+  - /plugin marketplace add twostraws/SwiftUI-Agent-Skill
+  - /plugin install swiftui-pro@swiftui-agent-skill
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: SwiftUI apps.
+  conflicts:
+  - swiftui-expert
+  notes: MIT.
+  evidence:
+  - https://github.com/twostraws/SwiftUI-Agent-Skill
+
+- id: swiftui-expert
+  name: SwiftUI Expert (Antoine van der Lee)
+  kind: skill
+  categories:
+  - mobile
+  maintainer: community
+  author: Antoine van der Lee
+  source: https://github.com/AvdLee/SwiftUI-Agent-Skill
+  stars: 4.0k (2026-12)
+  summary: SwiftUI state management, view composition, performance and current API guidance.
+  install:
+  - /plugin marketplace add AvdLee/SwiftUI-Agent-Skill
+  - /plugin install swiftui-expert@swiftui-expert-skill
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: SwiftUI apps, as an alternative to SwiftUI Pro.
+  conflicts:
+  - swiftui-pro
+  notes: MIT.
+  evidence:
+  - https://github.com/AvdLee/SwiftUI-Agent-Skill
+
+- id: ios-simulator-skill
+  name: iOS Simulator skill
+  kind: skill
+  categories:
+  - mobile
+  maintainer: community
+  author: Conor Luddy
+  source: https://github.com/conorluddy/ios-simulator-skill
+  stars: 1.4k (2026-12)
+  summary: Builds, runs and drives apps in the iOS Simulator with trimmed output.
+  install:
+  - /plugin marketplace add conorluddy/ios-simulator-skill
+  - /plugin install ios-simulator-skill@conorluddy
+  requires:
+  - macOS
+  - Xcode
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: true
+  verdict: situational
+  use_when: iOS work on a Mac when XcodeBuildMCP's always-loaded tools are too much.
+  conflicts:
+  - xcodebuildmcp
+  notes: MIT.
+  evidence:
+  - https://github.com/conorluddy/ios-simulator-skill
+
+- id: callstack-react-native
+  name: Callstack React Native skills
+  kind: plugin
+  categories:
+  - mobile
+  maintainer: vendor
+  author: Callstack
+  source: https://github.com/callstackincubator/agent-skills
+  stars: 1.7k (2026-12)
+  summary: React Native performance, upgrades, brownfield migration, navigation and testing.
+  install:
+  - /plugin marketplace add callstackincubator/agent-skills
+  - /plugin install building-react-native-apps@callstack-agent-skills
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Upgrading React Native, profiling it or adding it to a native app.
+  notes: Complements react-native-skills, which covers day-to-day coding rules. MIT.
+  evidence:
+  - https://github.com/callstackincubator/agent-skills
+
+- id: dart-skills
+  name: Dart skills
+  kind: skill
+  categories:
+  - mobile
+  - languages
+  maintainer: vendor
+  author: Dart team (Google)
+  source: https://github.com/dart-lang/skills
+  stars: 575 (2026-12)
+  summary: 'Official Dart tasks: unit tests, mocks, coverage, static analysis, FFI and dependency conflicts.'
+  install:
+  - npx skills add dart-lang/skills -a claude-code
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: Dart or Flutter projects.
+  notes: BSD 3-Clause.
+  evidence:
+  - https://github.com/dart-lang/skills
+
+- id: supabase-agent-skills
+  name: Supabase agent skills
+  kind: skill
+  categories:
+  - databases
+  - web
+  maintainer: vendor
+  author: Supabase
+  source: https://github.com/supabase/agent-skills
+  stars: 3.3k (2026-12)
+  summary: Postgres best practices and Supabase development guidance as on-demand skills.
+  install:
+  - /plugin marketplace add supabase/agent-skills
+  - /plugin install postgres-best-practices@supabase-agent-skills
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: Postgres schema or query work, on Supabase or elsewhere.
+  notes: Guidance only; the `supabase` plugin connects to a live project. MIT.
+  evidence:
+  - https://github.com/supabase/agent-skills
+
+- id: pg-aiguide
+  name: pg-aiguide
+  kind: plugin
+  categories:
+  - databases
+  maintainer: vendor
+  author: Timescale
+  source: https://github.com/timescale/pg-aiguide
+  stars: 1.9k (2026-12)
+  summary: Postgres table design, migrations, hybrid search, pgvector, PostGIS and TimescaleDB guidance.
+  install:
+  - npx skills add timescale/pg-aiguide --skill postgres -a claude-code
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Postgres with TimescaleDB, PostGIS, pgvector or hybrid search.
+  notes: The skills work alone; the plugin also adds a documentation MCP server. Apache 2.0.
+  evidence:
+  - https://github.com/timescale/pg-aiguide
+
+- id: neon-skills
+  name: Neon skills
+  kind: plugin
+  categories:
+  - databases
+  maintainer: vendor
+  author: Neon
+  source: https://github.com/neondatabase/agent-skills
+  stars: 129 (2026-12)
+  summary: 'Neon serverless Postgres: connections, branching, auth and functions.'
+  install:
+  - /plugin marketplace add neondatabase/agent-skills
+  - /plugin install neon-postgres@neon
+  requires:
+  - a Neon account
+  context_cost: medium
+  file_impact: none
+  paid: optional
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: The database is on Neon.
+  notes: Plugin includes an MCP server. Apache 2.0.
+  evidence:
+  - https://github.com/neondatabase/agent-skills
+
+- id: mongodb-skills
+  name: MongoDB skills
+  kind: plugin
+  categories:
+  - databases
+  maintainer: vendor
+  author: MongoDB
+  source: https://github.com/mongodb/agent-skills
+  stars: 222 (2026-12)
+  summary: Schema design, query tuning, connection settings, Atlas Search and natural-language queries.
+  install:
+  - /plugin install mongodb@claude-plugins-official
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: The project uses MongoDB.
+  notes: Apache 2.0.
+  evidence:
+  - https://github.com/mongodb/agent-skills
+
+- id: redis-skills
+  name: Redis skills
+  kind: plugin
+  categories:
+  - databases
+  maintainer: vendor
+  author: Redis
+  source: https://github.com/redis/agent-skills
+  stars: 186 (2026-12)
+  summary: Redis data modelling, search, clustering, connections, security and semantic caching.
+  install:
+  - /plugin install redis-development@claude-plugins-official
+  context_cost: medium
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: The project uses Redis for more than a simple cache.
+  notes: Plugin includes a documentation MCP server; the npx install does not. MIT.
+  evidence:
+  - https://github.com/redis/agent-skills
+
+- id: clickhouse-skills
+  name: ClickHouse skills
+  kind: plugin
+  categories:
+  - databases
+  - data
+  maintainer: vendor
+  author: ClickHouse
+  source: https://github.com/ClickHouse/agent-skills
+  stars: 588 (2026-12)
+  summary: Rules for ClickHouse schema design, queries and ingestion, plus architecture and client troubleshooting.
+  install:
+  - /plugin install clickhouse-best-practices@claude-plugins-official
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: The project uses ClickHouse.
+  notes: Apache 2.0.
+  evidence:
+  - https://github.com/ClickHouse/agent-skills
+
+- id: duckdb-skills
+  name: DuckDB skills
+  kind: plugin
+  categories:
+  - databases
+  - data
+  maintainer: vendor
+  author: DuckDB
+  source: https://github.com/duckdb/duckdb-skills
+  stars: 634 (2026-12)
+  summary: Query, convert and explore local or S3 files with DuckDB, with documentation search.
+  install:
+  - /plugin marketplace add duckdb/duckdb-skills
+  - /plugin install duckdb-skills@duckdb-skills
+  requires:
+  - DuckDB CLI (the plugin can install it)
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: Analysing CSV, Parquet or JSON files too large to read into context.
+  notes: MIT.
+  evidence:
+  - https://github.com/duckdb/duckdb-skills
+
+- id: prisma-skills
+  name: Prisma skills
+  kind: skill
+  categories:
+  - databases
+  maintainer: vendor
+  author: Prisma
+  source: https://github.com/prisma/skills
+  stars: 87 (2026-12)
+  summary: Prisma CLI, client API, database setup, driver adapters and version upgrades.
+  install:
+  - npx skills add prisma/skills --skill prisma-cli prisma-client-api -a claude-code
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: The project uses Prisma ORM, especially when upgrading a major version.
+  notes: MIT.
+  evidence:
+  - https://github.com/prisma/skills
+
+- id: aws-agent-toolkit
+  name: AWS Agent Toolkit
+  kind: collection
+  categories:
+  - cloud
+  maintainer: vendor
+  author: AWS
+  source: https://github.com/aws/agent-toolkit-for-aws
+  stars: 3.9k (2026-12)
+  summary: Official AWS plugins for core services, agents, data analytics and DevSecOps, with more than 180 skills.
+  install:
+  - /plugin install aws-core@claude-plugins-official
+  requires:
+  - an AWS account
+  - Python for the hooks
+  context_cost: medium
+  file_impact: own-folder
+  paid: optional
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: The project runs on AWS.
+  notes: aws-core hooks Bash and AWS calls to catch leaked secrets. Add aws-agents or aws-data-analytics only when needed. Apache 2.0; AWS usage is billed.
+  evidence:
+  - https://github.com/aws/agent-toolkit-for-aws
+
+- id: azure-skills
+  name: Azure skills
+  kind: plugin
+  categories:
+  - cloud
+  maintainer: vendor
+  author: Microsoft
+  source: https://github.com/microsoft/azure-skills
+  stars: 1.7k (2026-12)
+  summary: Azure deployment, AKS, cost, observability and AI services, with MCP configuration.
+  install:
+  - /plugin install azure@claude-plugins-official
+  requires:
+  - an Azure subscription
+  context_cost: medium
+  file_impact: none
+  paid: optional
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: The project runs on Azure.
+  notes: MIT; Azure usage is billed.
+  evidence:
+  - https://github.com/microsoft/azure-skills
+
+- id: google-skills
+  name: Google skills
+  kind: collection
+  categories:
+  - cloud
+  - ai-engineering
+  maintainer: vendor
+  author: Google
+  source: https://github.com/google/skills
+  stars: 26.5k (2026-12)
+  summary: 'Google''s skill catalogue: BigQuery, Cloud SQL, AlloyDB, Firestore, GKE, Genkit and the agent platform.'
+  install:
+  - claude plugin marketplace add google/skills
+  - claude plugin install bigquery@google-plugins
+  requires:
+  - a Google Cloud project
+  context_cost: low
+  file_impact: none
+  paid: optional
+  runs_on_user_machine: false
+  verdict: cherry-pick
+  use_when: The project uses a specific Google Cloud product.
+  notes: More than 240 skills; install one plugin per product. Apache 2.0.
+  evidence:
+  - https://github.com/google/skills
+
+- id: hashicorp-skills
+  name: HashiCorp skills
+  kind: plugin
+  categories:
+  - cloud
+  maintainer: vendor
+  author: HashiCorp
+  source: https://github.com/hashicorp/agent-skills
+  stars: 959 (2026-12)
+  summary: Terraform style, module refactoring, tests, policy and provider development, plus Packer images.
+  install:
+  - claude plugin marketplace add hashicorp/agent-skills
+  - claude plugin install terraform@hashicorp
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: Infrastructure is written in Terraform or images are built with Packer.
+  notes: MPL 2.0.
+  evidence:
+  - https://github.com/hashicorp/agent-skills
+
+- id: pulumi-skills
+  name: Pulumi skills
+  kind: plugin
+  categories:
+  - cloud
+  maintainer: vendor
+  author: Pulumi
+  source: https://github.com/pulumi/agent-skills
+  stars: 85 (2026-12)
+  summary: Pulumi authoring, components, secrets and migration from Terraform, CDK, CloudFormation or ARM.
+  install:
+  - /plugin marketplace add pulumi/agent-skills
+  - /plugin install pulumi
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: Infrastructure is written in Pulumi, or is moving to it.
+  notes: Apache 2.0.
+  evidence:
+  - https://github.com/pulumi/agent-skills
+
+- id: netlify-skills
+  name: Netlify skills
+  kind: plugin
+  categories:
+  - cloud
+  - web
+  maintainer: vendor
+  author: Netlify
+  source: https://github.com/netlify/context-and-tools
+  stars: 63 (2026-12)
+  summary: Netlify functions, edge functions, forms, blobs, database, identity, caching and deploys.
+  install:
+  - /plugin install netlify-skills@claude-plugins-official
+  requires:
+  - a Netlify account
+  context_cost: medium
+  file_impact: none
+  paid: optional
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: The site is hosted on Netlify.
+  notes: Bundles MCP configuration. MIT.
+  evidence:
+  - https://github.com/netlify/context-and-tools
+
+- id: grafana-skills
+  name: Grafana skills
+  kind: collection
+  categories:
+  - cloud
+  maintainer: vendor
+  author: Grafana Labs
+  source: https://github.com/grafana/skills
+  stars: 343 (2026-12)
+  summary: 54 skills for dashboards, alerting, Loki, Tempo, Mimir, Alloy, k6 and plugin development.
+  install:
+  - claude plugin marketplace add grafana/skills
+  - claude plugin install grafana-core@grafana-skills
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: Monitoring runs on Grafana or Grafana Cloud.
+  notes: Install grafana-core first; add lgtm, k6 or plugins as needed. Apache 2.0.
+  evidence:
+  - https://github.com/grafana/skills
+
+- id: datadog-skills
+  name: Datadog skills
+  kind: plugin
+  categories:
+  - cloud
+  maintainer: vendor
+  author: Datadog
+  source: https://github.com/datadog-labs/agent-skills
+  stars: 191 (2026-12)
+  summary: Datadog agent setup, APM, logs, monitors, LLM observability and cloud integrations.
+  install:
+  - claude plugin marketplace add datadog-labs/agent-skills
+  - claude plugin install agent-skills@datadog-labs
+  requires:
+  - a Datadog account
+  context_cost: medium
+  file_impact: none
+  paid: true
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Monitoring runs on Datadog.
+  notes: Large set (about 100 skills); prefer installing single skills. MIT.
+  evidence:
+  - https://github.com/datadog-labs/agent-skills
+
+- id: elastic-skills
+  name: Elastic skills
+  kind: collection
+  categories:
+  - cloud
+  - databases
+  maintainer: vendor
+  author: Elastic
+  source: https://github.com/elastic/agent-skills
+  stars: 620 (2026-12)
+  summary: Elasticsearch queries and index design, Kibana, observability and security detection rules.
+  install:
+  - claude plugin marketplace add https://github.com/elastic/agent-skills
+  - claude plugin install elastic-elasticsearch@elastic-agent-skills
+  context_cost: low
+  file_impact: none
+  paid: optional
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: The project uses Elasticsearch or Kibana.
+  notes: Five separate plugins; pick by product. Apache 2.0.
+  evidence:
+  - https://github.com/elastic/agent-skills
+
+- id: posthog
+  name: PostHog plugin
+  kind: plugin
+  categories:
+  - cloud
+  - data
+  maintainer: vendor
+  author: PostHog
+  source: https://github.com/PostHog/ai-plugin
+  stars: 109 (2026-12)
+  summary: Product analytics, feature flags, experiments and error tracking from Claude Code.
+  install:
+  - /plugin install posthog@claude-plugins-official
+  requires:
+  - a PostHog account
+  context_cost: medium
+  file_impact: none
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: The product is instrumented with PostHog.
+  notes: Sending Claude Code sessions to PostHog is optional; the separate posthog-telemetry plugin does only that. MIT.
+  evidence:
+  - https://github.com/PostHog/ai-plugin
+
+- id: dbt-skills
+  name: dbt skills
+  kind: plugin
+  categories:
+  - data
+  maintainer: vendor
+  author: dbt Labs
+  source: https://github.com/dbt-labs/dbt-agent-skills
+  stars: 796 (2026-12)
+  summary: dbt models, unit tests, the semantic layer, documentation, troubleshooting and platform migration.
+  install:
+  - /plugin marketplace add dbt-labs/dbt-agent-skills
+  - /plugin install dbt@dbt-agent-marketplace
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: Analytics engineering with dbt.
+  notes: Apache 2.0.
+  evidence:
+  - https://github.com/dbt-labs/dbt-agent-skills
+
+- id: claude-api-skill
+  name: claude-api
+  kind: skill
+  categories:
+  - ai-engineering
+  maintainer: anthropic
+  author: Anthropic
+  source: https://github.com/anthropics/skills/tree/main/skills/claude-api
+  summary: 'Current reference for building with the Claude API and SDKs: models, tool use, streaming, caching and agents.'
+  install:
+  - /plugin marketplace add anthropics/skills
+  - /plugin install claude-api@anthropic-agent-skills
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: The project calls the Claude API.
+  evidence:
+  - https://github.com/anthropics/skills/tree/main/skills/claude-api
+
+- id: huggingface-skills
+  name: Hugging Face skills
+  kind: collection
+  categories:
+  - ai-engineering
+  maintainer: vendor
+  author: Hugging Face
+  source: https://github.com/huggingface/skills
+  stars: 11.5k (2026-12)
+  summary: Hub CLI, datasets, model training, Gradio, jobs and SageMaker deployment.
+  install:
+  - npx skills add huggingface/skills --skill hf-cli huggingface-datasets -a claude-code
+  requires:
+  - a Hugging Face token
+  context_cost: low
+  file_impact: none
+  paid: optional
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: Training, evaluating or publishing models and datasets on the Hub.
+  notes: Cloud jobs and training are billed. Apache 2.0.
+  evidence:
+  - https://github.com/huggingface/skills
+
+- id: langchain-skills
+  name: LangChain skills
+  kind: plugin
+  categories:
+  - ai-engineering
+  maintainer: vendor
+  author: LangChain
+  source: https://github.com/langchain-ai/langchain-skills
+  stars: 1.4k (2026-12)
+  summary: Building, tracing and evaluating agents with LangChain, LangGraph and Deep Agents.
+  install:
+  - /plugin marketplace add langchain-ai/langchain-skills
+  - /plugin install langchain-skills@langchain-skills
+  context_cost: medium
+  file_impact: none
+  paid: optional
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: The project uses LangChain, LangGraph or LangSmith.
+  notes: Bundles MCP configuration. MIT.
+  evidence:
+  - https://github.com/langchain-ai/langchain-skills
+
+- id: gemini-skills
+  name: Gemini API skills
+  kind: plugin
+  categories:
+  - ai-engineering
+  maintainer: vendor
+  author: Google
+  source: https://github.com/google-gemini/gemini-skills
+  stars: 7.6k (2026-12)
+  summary: Gemini API, Live API, embeddings and retrieval with current model names and SDKs.
+  install:
+  - /plugin marketplace add google-gemini/gemini-skills
+  - /plugin install gemini-skills@gemini-skills
+  requires:
+  - a Gemini API key
+  context_cost: low
+  file_impact: none
+  paid: optional
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: The project calls the Gemini API.
+  notes: Apache 2.0.
+  evidence:
+  - https://github.com/google-gemini/gemini-skills
+
+- id: livekit-skills
+  name: LiveKit skills
+  kind: plugin
+  categories:
+  - ai-engineering
+  - audio
+  maintainer: vendor
+  author: LiveKit
+  source: https://github.com/livekit/agent-skills
+  stars: 90 (2026-12)
+  summary: Build, debug, simulate and evaluate real-time voice agents on LiveKit.
+  install:
+  - /plugin marketplace add livekit/agent-skills
+  - /plugin install livekit@livekit
+  context_cost: low
+  file_impact: none
+  paid: optional
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: The product is a real-time voice or video agent on LiveKit.
+  notes: MIT.
+  evidence:
+  - https://github.com/livekit/agent-skills
+
+- id: last30days
+  name: last30days
+  kind: skill
+  categories:
+  - research
+  maintainer: community
+  author: Matt Van Horn
+  source: https://github.com/mvanhorn/last30days-skill
+  stars: 86.5k (2026-12)
+  summary: Researches what people said about a topic in the last 30 days across Reddit, Hacker News, YouTube, X and others, with engagement counts.
+  install:
+  - /plugin marketplace add mvanhorn/last30days-skill
+  - /plugin install last30days
+  requires:
+  - Python
+  context_cost: low
+  file_impact: none
+  paid: optional
+  runs_on_user_machine: true
+  verdict: situational
+  use_when: Market, trend or product research that depends on recent discussion.
+  notes: Several sources work without a key. The code can read browser cookies for logged-in searches, so run `--preflight` first and decline what you do not want. MIT.
+  evidence:
+  - https://github.com/mvanhorn/last30days-skill
+
+- id: scientific-agent-skills
+  name: Scientific Agent Skills (K-Dense)
+  kind: collection
+  categories:
+  - science
+  maintainer: community
+  author: K-Dense
+  source: https://github.com/K-Dense-AI/scientific-agent-skills
+  stars: 61.2k (2026-12)
+  summary: 177 skills for biology, chemistry, medicine, physics and data analysis, covering common scientific libraries and databases.
+  install:
+  - npx skills add K-Dense-AI/scientific-agent-skills --skill scanpy biopython -a claude-code
+  context_cost: medium
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: cherry-pick
+  use_when: Scientific computing with a named library or database.
+  notes: Take the skill for your library, not the set. Clinical skills are not a substitute for professional review. MIT.
+  evidence:
+  - https://github.com/K-Dense-AI/scientific-agent-skills
+
+- id: deepmind-science-skills
+  name: Google DeepMind science skills
+  kind: collection
+  categories:
+  - science
+  maintainer: vendor
+  author: Google DeepMind
+  source: https://github.com/google-deepmind/science-skills
+  stars: 3.9k (2026-12)
+  summary: 40 skills that query scientific databases such as AlphaFold, ChEMBL, ClinVar, Ensembl and gnomAD.
+  install:
+  - npx skills add google-deepmind/science-skills --skill alphafold_database_fetch_and_analyze -a claude-code
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: cherry-pick
+  use_when: Genomics, protein or drug-discovery work that needs database lookups.
+  notes: Apache 2.0.
+  evidence:
+  - https://github.com/google-deepmind/science-skills
+
+- id: academic-research-skills
+  name: Academic Research Skills
+  kind: plugin
+  categories:
+  - science
+  - writing
+  maintainer: community
+  author: Cheng-I Wu
+  source: https://github.com/Imbad0202/academic-research-skills
+  stars: 61.4k (2026-12)
+  summary: Research, drafting, peer-review simulation and revision pipeline for academic papers.
+  install:
+  - /plugin marketplace add Imbad0202/academic-research-skills
+  - /plugin install academic-research-skills
+  context_cost: medium
+  file_impact: own-folder
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Writing or reviewing an academic paper.
+  notes: 'CC BY-NC 4.0: non-commercial use only. Installs hooks. Check your institution''s and journal''s AI policy.'
+  evidence:
+  - https://github.com/Imbad0202/academic-research-skills
+
+- id: humanizer
+  name: Humanizer
+  kind: skill
+  categories:
+  - writing
+  maintainer: community
+  author: Siqi Chen
+  source: https://github.com/blader/humanizer
+  stars: 83.2k (2026-12)
+  summary: Edits text to remove common signs of machine writing.
+  install:
+  - /plugin marketplace add blader/humanizer
+  - /plugin install humanizer@humanizer
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Editing your own prose so it reads naturally.
+  avoid_when: Hiding AI use where disclosure is required.
+  notes: It edits style, not facts. MIT.
+  evidence:
+  - https://github.com/blader/humanizer
+
+- id: obsidian-skills
+  name: Obsidian skills
+  kind: plugin
+  categories:
+  - writing
+  maintainer: vendor
+  author: Obsidian
+  source: https://github.com/obsidianmd/obsidian-skills
+  stars: 59.5k (2026-12)
+  summary: Obsidian Markdown, Bases, JSON Canvas and the Obsidian CLI.
+  install:
+  - /plugin marketplace add obsidianmd/obsidian-skills
+  - /plugin install obsidian@obsidian-skills
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: Notes or documentation live in an Obsidian vault.
+  notes: MIT.
+  evidence:
+  - https://github.com/obsidianmd/obsidian-skills
+
+- id: notion-skills
+  name: Notion skills
+  kind: skill
+  categories:
+  - writing
+  - automation
+  maintainer: vendor
+  author: Notion
+  source: https://github.com/makenotion/skills
+  stars: 195 (2026-12)
+  summary: Working with Notion through its CLI, and building Notion apps.
+  install:
+  - npx skills add makenotion/skills --skill notion-cli -a claude-code
+  requires:
+  - a Notion workspace
+  context_cost: low
+  file_impact: none
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Docs or tasks live in Notion and you prefer a CLI to the MCP server.
+  notes: MIT. The Notion MCP plugin is in the official marketplace as `notion`.
+  evidence:
+  - https://github.com/makenotion/skills
+
+- id: stitch-skills
+  name: Stitch skills (Google Labs)
+  kind: skill
+  categories:
+  - ui-design
+  maintainer: vendor
+  author: Google Labs
+  source: https://github.com/google-labs-code/stitch-skills
+  stars: 18.7k (2026-12)
+  summary: Generates screens in Google Stitch, manages the design system and converts designs to React or React Native.
+  install:
+  - npx skills add google-labs-code/stitch-skills --skill generate-design react-components -a claude-code
+  requires:
+  - Stitch MCP server
+  - a Stitch API key
+  context_cost: medium
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: You design screens in Google Stitch.
+  notes: Useless without the Stitch MCP server. Apache 2.0.
+  evidence:
+  - https://github.com/google-labs-code/stitch-skills
+
+- id: interfaces-skills
+  name: Interfaces (Jakub Krehel)
+  kind: skill
+  categories:
+  - ui-design
+  - motion
+  maintainer: community
+  author: Jakub Krehel
+  source: https://github.com/jakubkrehel/skills
+  stars: 14.4k (2026-12)
+  summary: '17 focused interface skills: typography, colour, layout, motion, accessibility, writing and review.'
+  install:
+  - npx skills add jakubkrehel/skills --skill better-typography interface-review -a claude-code
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: You want to improve one aspect of an interface instead of adopting a whole rule set.
+  conflicts:
+  - impeccable
+  notes: MIT.
+  evidence:
+  - https://github.com/jakubkrehel/skills
+
+- id: drawio-skill
+  name: draw.io skill
+  kind: skill
+  categories:
+  - ui-design
+  - writing
+  maintainer: community
+  author: Agents365-ai
+  source: https://github.com/Agents365-ai/drawio-skill
+  stars: 11.4k (2026-12)
+  summary: Creates editable draw.io diagrams from descriptions, code, Terraform, Compose files or SQL.
+  install:
+  - npx skills add Agents365-ai/drawio-skill -a claude-code
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Diagrams that teammates will edit in draw.io.
+  conflicts:
+  - archify
+  - diagram-design
+  notes: jgraph, the maker of draw.io, publishes its own plugin at jgraph/drawio-mcp; compare first. MIT.
+  evidence:
+  - https://github.com/Agents365-ai/drawio-skill
+  - https://github.com/jgraph/drawio-mcp
+
+- id: visual-explainer
+  name: visual-explainer
+  kind: skill
+  categories:
+  - ui-design
+  maintainer: community
+  author: Nico Bailon
+  source: https://github.com/nicobailon/visual-explainer
+  stars: 11.9k (2026-12)
+  summary: Turns diffs, plans and data tables into one-page HTML explanations or slides.
+  install:
+  - /plugin marketplace add nicobailon/visual-explainer
+  - /plugin install visual-explainer@visual-explainer-marketplace
+  context_cost: low
+  file_impact: own-folder
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Reviewing large diffs or plans visually.
+  notes: MIT.
+  evidence:
+  - https://github.com/nicobailon/visual-explainer
+
+- id: lottie-motion-design
+  name: Motion Design skill (LottieFiles)
+  kind: skill
+  categories:
+  - motion
+  maintainer: vendor
+  author: LottieFiles
+  source: https://github.com/LottieFiles/motion-design-skill
+  stars: 4.9k (2026-12)
+  summary: Timing, easing, choreography and accessibility principles for interface animation, independent of any library.
+  install:
+  - npx skills add LottieFiles/motion-design-skill -a claude-code
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Planning motion before choosing GSAP, CSS or Lottie.
+  notes: MIT.
+  evidence:
+  - https://github.com/LottieFiles/motion-design-skill
+
+- id: claude-seo
+  name: Claude SEO
+  kind: plugin
+  categories:
+  - marketing
+  maintainer: community
+  author: AgriciDaniel
+  source: https://github.com/AgriciDaniel/claude-seo
+  stars: 36.5k (2026-12)
+  summary: 'SEO suite: technical audits, content quality, schema, local SEO, hreflang and AI-search visibility.'
+  install:
+  - /plugin marketplace add AgriciDaniel/claude-seo
+  - /plugin install claude-seo@agricidaniel-claude-seo
+  requires:
+  - Python 3.11+
+  - Node.js
+  context_cost: medium
+  file_impact: own-folder
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: SEO is a main workstream, not a one-off check.
+  notes: Installs guard hooks. Without Google API keys its Core Web Vitals are lab estimates; DataForSEO features are billed. For one task, take seo-audit from marketingskills. MIT.
+  evidence:
+  - https://github.com/AgriciDaniel/claude-seo
+
+- id: claude-ads
+  name: Claude Ads
+  kind: plugin
+  categories:
+  - marketing
+  maintainer: community
+  author: AgriciDaniel
+  source: https://github.com/AgriciDaniel/claude-ads
+  stars: 11.9k (2026-12)
+  summary: Audits and plans paid campaigns across Google, Meta, YouTube, LinkedIn, Microsoft, Amazon and other platforms.
+  install:
+  - /plugin install paid-ads --marketplace agricidaniel/claude-ads
+  context_cost: medium
+  file_impact: none
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: You run paid ads on more than one platform.
+  notes: Confirm any change to budgets or live campaigns yourself. MIT.
+  evidence:
+  - https://github.com/AgriciDaniel/claude-ads
+
+- id: aso-skills
+  name: ASO skills
+  kind: plugin
+  categories:
+  - marketing
+  - mobile
+  maintainer: community
+  author: Appeeky
+  source: https://github.com/appeeky/aso-skills
+  stars: 2.4k (2026-12)
+  summary: '40 App Store and Google Play skills: listing audits, keywords, icons, Apple Search Ads and rejection recovery.'
+  install:
+  - npx skills add appeeky/aso-skills --skill aso-audit -a claude-code
+  context_cost: low
+  file_impact: none
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: Publishing or growing a mobile app.
+  notes: From the maker of the Appeeky data service. MIT.
+  evidence:
+  - https://github.com/appeeky/aso-skills
+
+- id: pm-skills
+  name: PM Skills Marketplace
+  kind: collection
+  categories:
+  - business
+  maintainer: community
+  author: Paweł Huryn
+  source: https://github.com/phuryn/pm-skills
+  stars: 28.9k (2026-12)
+  summary: '72 product-management skills in nine plugins: discovery, strategy, PRDs, research, analytics and go-to-market.'
+  install:
+  - claude plugin marketplace add phuryn/pm-skills
+  - claude plugin install pm-product-discovery@pm-skills
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: cherry-pick
+  use_when: Product discovery, PRDs or roadmap work.
+  notes: Install one plugin at a time. MIT.
+  evidence:
+  - https://github.com/phuryn/pm-skills
+
+- id: google-workspace-cli
+  name: Google Workspace CLI
+  kind: cli
+  categories:
+  - automation
+  maintainer: community
+  author: googleworkspace
+  source: https://github.com/googleworkspace/cli
+  stars: 32.9k (2026-12)
+  summary: Command-line access to Gmail, Drive, Docs, Sheets, Calendar and Chat, with a skill for each service.
+  install:
+  - npx skills add https://github.com/googleworkspace/cli/tree/main/skills/gws-drive -a claude-code
+  requires:
+  - a Google account with OAuth set up
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: true
+  verdict: situational
+  use_when: Scripts or agents that work with Google Workspace from a terminal.
+  notes: The repository describes itself as a community CLI. It can send mail and change files, so grant the narrowest scopes. Apache 2.0.
+  evidence:
+  - https://github.com/googleworkspace/cli
+
 unverified:
   - navbar gallery
   - footer design

@@ -1,9 +1,11 @@
 # Large collections (cherry-pick only)
 
-<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-18 · [how verdicts are decided](../decision-framework.md)</sub>
+<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-22 · [how verdicts are decided](../decision-framework.md)</sub>
 
 | Tool | Verdict | Kind | Context cost | Writes to |
 | --- | --- | --- | --- | --- |
+| [gstack](#gstack) | 🟡 situational | collection | medium | settings / hooks / CLAUDE.md |
+| [agent-skills (Addy Osmani)](#agent-skills-addy-osmani) | 🧺 cherry-pick | collection | low | none |
 | [alirezarezvani/claude-skills](#alirezarezvaniclaude-skills) | 🧺 cherry-pick | collection | low | none |
 | [awesome-claude-code-subagents](#awesome-claude-code-subagents) | 🧺 cherry-pick | collection | low | own folder |
 | [claude-code-plugins-plus-skills](#claude-code-plugins-plus-skills) | 🧺 cherry-pick | collection | low | none |
@@ -11,7 +13,56 @@
 | [everything-claude-code (ECC)](#everything-claude-code-ecc) | 🧺 cherry-pick | collection | high | settings / hooks / CLAUDE.md |
 | [marketingskills (Corey Haines)](#marketingskills-corey-haines) | 🧺 cherry-pick | collection | low | settings / hooks / CLAUDE.md |
 | [Open Design](#open-design) | 🧺 cherry-pick | collection | high | own folder |
+| [Skills for Real Engineers (Matt Pocock)](#skills-for-real-engineers-matt-pocock) | 🧺 cherry-pick | collection | medium | none |
 | [wshobson/agents](#wshobsonagents) | 🧺 cherry-pick | collection | low | none |
+
+### gstack
+
+🟡 situational · collection · community (Garry Tan) · ★ 145.3k (2026-12)
+
+77 skills that run a product team's loop: planning, design review, browser QA, security review, a destructive-command guard and shipping PRs.
+
+| | |
+| --- | --- |
+| Use when | A solo builder wants one opinionated end-to-end process and no other methodology is installed. |
+| Context cost | medium |
+| Writes to | **settings / hooks / CLAUDE.md** |
+| Paid | no |
+| Needs your own machine | yes |
+| Requires | Git, Bun |
+| Conflicts with | superpowers, everything-claude-code, mattpocock-skills, addyosmani-agent-skills |
+| Notes | Adds a SessionStart hook. The README says telemetry is opt-in, while the update check and second-model reviews are on by default. MIT. |
+| Source | <https://github.com/garrytan/gstack> |
+
+```text
+/plugin marketplace add garrytan/gstack
+/plugin install gstack@gstack
+```
+
+<sub>Evidence: [1](https://github.com/garrytan/gstack) · [2](https://github.com/garrytan/gstack/blob/main/docs/privacy.md)</sub>
+
+### agent-skills (Addy Osmani)
+
+🧺 cherry-pick · collection · community (Addy Osmani) · ★ 126.1k (2026-12)
+
+26 production-engineering skills: API design, debugging, CI/CD, accessibility, deprecation, ADRs, browser testing and five-axis code review.
+
+| | |
+| --- | --- |
+| Use when | You need one specific engineering practice, such as accessibility or deprecation work. |
+| Context cost | low |
+| Writes to | none |
+| Paid | no |
+| Needs your own machine | no |
+| Conflicts with | superpowers, everything-claude-code, mattpocock-skills, gstack |
+| Notes | Install by name with --skill; the full set overlaps with Superpowers. MIT. |
+| Source | <https://github.com/addyosmani/agent-skills> |
+
+```text
+npx skills add addyosmani/agent-skills --skill code-review-and-quality debugging-and-error-recovery -a claude-code
+```
+
+<sub>Evidence: [1](https://github.com/addyosmani/agent-skills)</sub>
 
 ### alirezarezvani/claude-skills
 
@@ -107,7 +158,7 @@ npx claude-code-templates@latest
 | Writes to | **settings / hooks / CLAUDE.md** |
 | Paid | no |
 | Needs your own machine | no |
-| Conflicts with | superpowers |
+| Conflicts with | superpowers, mattpocock-skills, addyosmani-agent-skills, gstack |
 | Source | <https://github.com/affaan-m/everything-claude-code> |
 
 ```text
@@ -162,6 +213,29 @@ npx skills add nexu-io/open-design --skill <name> --agent claude-code
 ```
 
 <sub>Evidence: [1](https://claudemarketplaces.com/skills/nexu-io/open-design) · [2](https://hermesatlas.com/projects/nexu-io/open-design)</sub>
+
+### Skills for Real Engineers (Matt Pocock)
+
+🧺 cherry-pick · collection · community (Matt Pocock) · ★ 354.6k (2026-12)
+
+39 engineering skills, including grilling a plan before coding, domain modelling, bug diagnosis, code review, handoffs and prototypes.
+
+| | |
+| --- | --- |
+| Use when | You want small, separate engineering skills instead of a full methodology. |
+| Context cost | medium |
+| Writes to | none |
+| Paid | no |
+| Needs your own machine | no |
+| Conflicts with | superpowers, everything-claude-code, addyosmani-agent-skills, gstack |
+| Notes | Good single picks: grill-me, diagnosing-bugs, handoff. Listed in Anthropic's official marketplace. MIT. |
+| Source | <https://github.com/mattpocock/skills> |
+
+```text
+/plugin install mattpocock-skills@claude-plugins-official
+```
+
+<sub>Evidence: [1](https://github.com/mattpocock/skills) · [2](https://github.com/anthropics/claude-plugins-official)</sub>
 
 ### wshobson/agents
 

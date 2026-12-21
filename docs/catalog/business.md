@@ -1,6 +1,6 @@
 # Business functions (sales, finance, legal, product, support)
 
-<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-18 · [how verdicts are decided](../decision-framework.md)</sub>
+<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-22 · [how verdicts are decided](../decision-framework.md)</sub>
 
 | Tool | Verdict | Kind | Context cost | Writes to |
 | --- | --- | --- | --- | --- |
@@ -8,6 +8,7 @@
 | [doc-coauthoring (Anthropic example skill)](#doc-coauthoring-anthropic-example-skill) | 🟡 situational | skill | low | none |
 | [Slack, Notion, Linear, Asana, Atlassian](#slack-notion-linear-asana-atlassian) | 🟡 situational | plugin | medium | none |
 | [alirezarezvani/claude-skills](#alirezarezvaniclaude-skills) | 🧺 cherry-pick | collection | low | none |
+| [PM Skills Marketplace](#pm-skills-marketplace) | 🧺 cherry-pick | collection | low | none |
 
 ### Knowledge-work plugins (Anthropic)
 
@@ -95,3 +96,26 @@ Official integrations for team chat, notes, tasks and tickets.
 ```
 
 <sub>Evidence: [1](https://github.com/alirezarezvani/claude-skills)</sub>
+
+### PM Skills Marketplace
+
+🧺 cherry-pick · collection · community (Paweł Huryn) · ★ 28.9k (2026-12)
+
+72 product-management skills in nine plugins: discovery, strategy, PRDs, research, analytics and go-to-market.
+
+| | |
+| --- | --- |
+| Use when | Product discovery, PRDs or roadmap work. |
+| Context cost | low |
+| Writes to | none |
+| Paid | no |
+| Needs your own machine | no |
+| Notes | Install one plugin at a time. MIT. |
+| Source | <https://github.com/phuryn/pm-skills> |
+
+```text
+claude plugin marketplace add phuryn/pm-skills
+claude plugin install pm-product-discovery@pm-skills
+```
+
+<sub>Evidence: [1](https://github.com/phuryn/pm-skills)</sub>

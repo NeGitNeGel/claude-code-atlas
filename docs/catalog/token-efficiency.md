@@ -1,10 +1,11 @@
 # Token efficiency and output style
 
-<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-18 · [how verdicts are decided](../decision-framework.md)</sub>
+<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-22 · [how verdicts are decided](../decision-framework.md)</sub>
 
 | Tool | Verdict | Kind | Context cost | Writes to |
 | --- | --- | --- | --- | --- |
 | [claude-mem](#claude-mem) | 🟡 situational | plugin | high | own folder |
+| [Context Mode](#context-mode) | 🟡 situational | plugin | high | own folder |
 | [Graphify](#graphify) | 🟡 situational | skill | medium | settings / hooks / CLAUDE.md |
 | [Headroom](#headroom) | 🟡 situational | cli | low | settings / hooks / CLAUDE.md |
 | [Ponytail](#ponytail) | 🟡 situational | plugin | high | none |
@@ -35,6 +36,30 @@ Records what Claude does through lifecycle hooks, compresses it with an observer
 ```
 
 <sub>Evidence: [1](https://github.com/thedotmack/claude-mem) · [2](https://www.datacamp.com/pt/tutorial/claude-mem-guide) · [3](https://www.augmentcode.com/learn/claude-mem-persistent-memory-claude-code)</sub>
+
+### Context Mode
+
+🟡 situational · plugin · community (mksglu) · ★ 43.7k (2026-12)
+
+Keeps large tool output out of the context window: runs it in a sandbox, indexes it in local SQLite and returns only what is asked for.
+
+| | |
+| --- | --- |
+| Use when | Sessions flooded by logs, big files or web pages. |
+| Context cost | **high** |
+| Writes to | own folder |
+| Paid | optional |
+| Needs your own machine | yes |
+| Conflicts with | headroom |
+| Notes | Hooks Bash, Read, Grep, WebFetch, Write and Edit calls. Savings figures are the author's own; no independent test found. Elastic License 2.0, not open source in the OSI sense; the hosted Gateway is a separate paid service. |
+| Source | <https://github.com/mksglu/context-mode> |
+
+```text
+/plugin marketplace add mksglu/context-mode
+/plugin install context-mode@context-mode
+```
+
+<sub>Evidence: [1](https://github.com/mksglu/context-mode)</sub>
 
 ### Graphify
 
@@ -75,6 +100,7 @@ Local proxy that compresses tool outputs, logs, JSON and files before they reach
 | Paid | optional |
 | Needs your own machine | yes |
 | Requires | Python 3.11+ |
+| Conflicts with | context-mode |
 | Notes | All model traffic passes through a local proxy. Its own benchmarks show 47–92% savings on tool-heavy workloads; the README says prose and dense output "compress very little". No independent test yet. `headroom learn` writes to CLAUDE.local.md (or CLAUDE.md), optional Serena is registered in ~/.claude.json, and an anonymous telemetry beacon is on by default (`HEADROOM_BEACON=off`). A paid Enterprise tier promises larger savings. |
 | Source | <https://github.com/headroomlabs-ai/headroom> |
 

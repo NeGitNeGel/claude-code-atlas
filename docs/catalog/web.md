@@ -1,21 +1,154 @@
 # Web apps, backends and deployment
 
-<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-18 · [how verdicts are decided](../decision-framework.md)</sub>
+<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-22 · [how verdicts are decided](../decision-framework.md)</sub>
 
 | Tool | Verdict | Kind | Context cost | Writes to |
 | --- | --- | --- | --- | --- |
+| [Angular skills](#angular-skills) | 🔵 recommended | skill | low | none |
+| [Auth0 skills](#auth0-skills) | 🔵 recommended | plugin | low | none |
+| [Clerk skills](#clerk-skills) | 🔵 recommended | plugin | medium | none |
+| [Laravel Boost](#laravel-boost) | 🔵 recommended | mcp | medium | settings / hooks / CLAUDE.md |
+| [Netlify skills](#netlify-skills) | 🔵 recommended | plugin | medium | none |
 | [Playwright](#playwright) | 🔵 recommended | plugin | medium | none |
+| [Resend skills](#resend-skills) | 🔵 recommended | plugin | low | none |
+| [Supabase agent skills](#supabase-agent-skills) | 🔵 recommended | skill | low | none |
+| [Svelte plugin](#svelte-plugin) | 🔵 recommended | plugin | medium | none |
+| [Temporal developer skill](#temporal-developer-skill) | 🔵 recommended | skill | low | none |
+| [Vercel agent-skills](#vercel-agent-skills) | 🔵 recommended | skill | low | none |
+| [Vue skills](#vue-skills) | 🔵 recommended | plugin | low | none |
+| [Web Quality Skills](#web-quality-skills) | 🔵 recommended | skill | low | none |
+| [WordPress agent skills](#wordpress-agent-skills) | 🔵 recommended | skill | low | none |
+| [agent-browser (Vercel)](#agent-browser-vercel) | 🟡 situational | cli | low | none |
 | [AI Website Cloner Template](#ai-website-cloner-template) | 🟡 situational | template | medium | project files |
 | [Backend Design](#backend-design) | 🟡 situational | plugin | medium | settings / hooks / CLAUDE.md |
 | [Chrome DevTools MCP](#chrome-devtools-mcp) | 🟡 situational | mcp | medium | none |
 | [Cloudflare MCP servers](#cloudflare-mcp-servers) | 🟡 situational | mcp | medium | none |
 | [Firebase](#firebase) | 🟡 situational | plugin | medium | none |
+| [modern-web-guidance](#modern-web-guidance) | 🟡 situational | plugin | low | none |
+| [Playwright CLI](#playwright-cli) | 🟡 situational | cli | low | own folder |
 | [Scrolltide AI Studio](#scrolltide-ai-studio) | 🟡 situational | plugin | low | project files |
 | [Sentry](#sentry) | 🟡 situational | plugin | medium | none |
 | [Stripe](#stripe) | 🟡 situational | mcp | medium | none |
 | [Supabase](#supabase) | 🟡 situational | plugin | medium | none |
 | [Vercel](#vercel) | 🟡 situational | plugin | medium | none |
 | [webapp-testing (Anthropic example skill)](#webapp-testing-anthropic-example-skill) | 🟡 situational | skill | low | none |
+| [Anthony Fu skills](#anthony-fu-skills) | 🧺 cherry-pick | collection | low | none |
+
+### Angular skills
+
+🔵 recommended · skill · official vendor (Angular team (Google)) · ★ 753 (2026-12)
+
+Creates and extends Angular apps with current patterns: signals, forms, routing, SSR, accessibility and testing.
+
+| | |
+| --- | --- |
+| Use when | Angular projects. |
+| Context cost | low |
+| Writes to | none |
+| Paid | no |
+| Needs your own machine | no |
+| Notes | Generated from the angular/angular repository. The skills repository itself carries no licence file. |
+| Source | <https://github.com/angular/skills> |
+
+```text
+npx skills add https://github.com/angular/skills -a claude-code
+```
+
+<sub>Evidence: [1](https://github.com/angular/skills)</sub>
+
+### Auth0 skills
+
+🔵 recommended · plugin · official vendor (Auth0) · ★ 61 (2026-12)
+
+Adds Auth0 login to web, mobile and API projects following the vendor's current SDKs.
+
+| | |
+| --- | --- |
+| Use when | The app uses Auth0. |
+| Context cost | low |
+| Writes to | none |
+| Paid | optional |
+| Needs your own machine | no |
+| Requires | an Auth0 tenant |
+| Notes | Apache 2.0. |
+| Source | <https://github.com/auth0/agent-skills> |
+
+```text
+/plugin install auth0@claude-plugins-official
+```
+
+<sub>Evidence: [1](https://github.com/auth0/agent-skills)</sub>
+
+### Clerk skills
+
+🔵 recommended · plugin · official vendor (Clerk) · ★ 97 (2026-12)
+
+Clerk authentication by framework: setup, custom UI, organisations, billing, webhooks and migration.
+
+| | |
+| --- | --- |
+| Use when | The app uses Clerk for sign-in. |
+| Context cost | medium |
+| Writes to | none |
+| Paid | optional |
+| Needs your own machine | no |
+| Requires | a Clerk account |
+| Notes | Bundles an MCP server. MIT. |
+| Source | <https://github.com/clerk/skills> |
+
+```text
+/plugin marketplace add clerk/skills
+/plugin install clerk@clerk-skills
+```
+
+<sub>Evidence: [1](https://github.com/clerk/skills)</sub>
+
+### Laravel Boost
+
+🔵 recommended · mcp · official vendor (Laravel) · ★ 3.7k (2026-12)
+
+Laravel-aware MCP server and skills: Artisan, Eloquent, routes, logs and version-matched documentation.
+
+| | |
+| --- | --- |
+| Use when | Laravel projects. |
+| Context cost | medium |
+| Writes to | **settings / hooks / CLAUDE.md** |
+| Paid | no |
+| Needs your own machine | yes |
+| Requires | PHP, a Laravel app |
+| Notes | `boost:install` writes guideline and skill files into the project. MIT. |
+| Source | <https://github.com/laravel/boost> |
+
+```text
+composer require laravel/boost --dev
+php artisan boost:install
+```
+
+<sub>Evidence: [1](https://github.com/laravel/boost) · [2](https://github.com/anthropics/claude-plugins-official)</sub>
+
+### Netlify skills
+
+🔵 recommended · plugin · official vendor (Netlify) · ★ 63 (2026-12)
+
+Netlify functions, edge functions, forms, blobs, database, identity, caching and deploys.
+
+| | |
+| --- | --- |
+| Use when | The site is hosted on Netlify. |
+| Context cost | medium |
+| Writes to | none |
+| Paid | optional |
+| Needs your own machine | no |
+| Requires | a Netlify account |
+| Notes | Bundles MCP configuration. MIT. |
+| Source | <https://github.com/netlify/context-and-tools> |
+
+```text
+/plugin install netlify-skills@claude-plugins-official
+```
+
+<sub>Evidence: [1](https://github.com/netlify/context-and-tools)</sub>
 
 ### Playwright
 
@@ -30,6 +163,7 @@ Drives a real browser — navigate, click, fill forms, screenshot, assert.
 | Writes to | none |
 | Paid | no |
 | Needs your own machine | no |
+| Conflicts with | agent-browser, playwright-cli |
 | Source | <https://github.com/microsoft/playwright> |
 
 ```text
@@ -38,6 +172,212 @@ Drives a real browser — navigate, click, fill forms, screenshot, assert.
 ```
 
 <sub>Evidence: [1](https://composio.dev/content/best-mcp-servers-claude-code-codex)</sub>
+
+### Resend skills
+
+🔵 recommended · plugin · official vendor (Resend) · ★ 226 (2026-12)
+
+Transactional email: Resend API, React Email templates, deliverability practices and inbound mail for agents.
+
+| | |
+| --- | --- |
+| Use when | The app sends email through Resend. |
+| Context cost | low |
+| Writes to | none |
+| Paid | optional |
+| Needs your own machine | no |
+| Requires | a Resend API key |
+| Notes | MIT. |
+| Source | <https://github.com/resend/resend-skills> |
+
+```text
+/plugin install resend@claude-plugins-official
+```
+
+<sub>Evidence: [1](https://github.com/resend/resend-skills)</sub>
+
+### Supabase agent skills
+
+🔵 recommended · skill · official vendor (Supabase) · ★ 3.3k (2026-12)
+
+Postgres best practices and Supabase development guidance as on-demand skills.
+
+| | |
+| --- | --- |
+| Use when | Postgres schema or query work, on Supabase or elsewhere. |
+| Context cost | low |
+| Writes to | none |
+| Paid | no |
+| Needs your own machine | no |
+| Notes | Guidance only; the `supabase` plugin connects to a live project. MIT. |
+| Source | <https://github.com/supabase/agent-skills> |
+
+```text
+/plugin marketplace add supabase/agent-skills
+/plugin install postgres-best-practices@supabase-agent-skills
+```
+
+<sub>Evidence: [1](https://github.com/supabase/agent-skills)</sub>
+
+### Svelte plugin
+
+🔵 recommended · plugin · official vendor (Svelte team) · ★ 353 (2026-12)
+
+Official Svelte 5 and SvelteKit documentation server plus skills for writing and checking components.
+
+| | |
+| --- | --- |
+| Use when | Svelte or SvelteKit projects. |
+| Context cost | medium |
+| Writes to | none |
+| Paid | no |
+| Needs your own machine | no |
+| Notes | Includes an MCP server. MIT. |
+| Source | <https://github.com/sveltejs/ai-tools> |
+
+```text
+/plugin marketplace add sveltejs/ai-tools
+/plugin install svelte
+```
+
+<sub>Evidence: [1](https://github.com/sveltejs/ai-tools)</sub>
+
+### Temporal developer skill
+
+🔵 recommended · skill · official vendor (Temporal) · ★ 248 (2026-12)
+
+Guidance for writing durable workflows, activities and workers with Temporal SDKs.
+
+| | |
+| --- | --- |
+| Use when | The backend uses Temporal. |
+| Context cost | low |
+| Writes to | none |
+| Paid | no |
+| Needs your own machine | no |
+| Notes | MIT. |
+| Source | <https://github.com/temporalio/skill-temporal-developer> |
+
+```text
+npx skills add temporalio/skill-temporal-developer -a claude-code
+```
+
+<sub>Evidence: [1](https://github.com/temporalio/skill-temporal-developer)</sub>
+
+### Vercel agent-skills
+
+🔵 recommended · skill · official vendor (Vercel) · ★ 36.2k (2026-12)
+
+React and Next.js performance rules, composition patterns, view transitions and a web interface guidelines review.
+
+| | |
+| --- | --- |
+| Use when | Any React or Next.js project. |
+| Context cost | low |
+| Writes to | none |
+| Paid | no |
+| Needs your own machine | no |
+| Notes | The same repository holds react-native-skills, listed separately. MIT. |
+| Source | <https://github.com/vercel-labs/agent-skills> |
+
+```text
+npx skills add vercel-labs/agent-skills --skill react-best-practices web-design-guidelines -a claude-code
+```
+
+<sub>Evidence: [1](https://github.com/vercel-labs/agent-skills)</sub>
+
+### Vue skills
+
+🔵 recommended · plugin · community (vuejs-ai) · ★ 3.5k (2026-12)
+
+Vue 3 best practices, debugging, Pinia, Router and testing as separate plugins.
+
+| | |
+| --- | --- |
+| Use when | Vue 3 projects. |
+| Context cost | low |
+| Writes to | none |
+| Paid | no |
+| Needs your own machine | no |
+| Notes | Community-run, not the Vue core team's repository. MIT. |
+| Source | <https://github.com/vuejs-ai/skills> |
+
+```text
+/plugin marketplace add vuejs-ai/skills
+/plugin install vue-best-practices@vue-skills
+```
+
+<sub>Evidence: [1](https://github.com/vuejs-ai/skills)</sub>
+
+### Web Quality Skills
+
+🔵 recommended · skill · community (Addy Osmani) · ★ 3.3k (2026-12)
+
+Six skills for performance, Core Web Vitals, accessibility, SEO and best practices, based on Lighthouse audits.
+
+| | |
+| --- | --- |
+| Use when | A public website that must load fast and pass accessibility checks. |
+| Context cost | low |
+| Writes to | none |
+| Paid | no |
+| Needs your own machine | no |
+| Notes | MIT. |
+| Source | <https://github.com/addyosmani/web-quality-skills> |
+
+```text
+/plugin marketplace add addyosmani/web-quality-skills
+/plugin install web-quality-skills@addy-web-quality-skills
+```
+
+<sub>Evidence: [1](https://github.com/addyosmani/web-quality-skills)</sub>
+
+### WordPress agent skills
+
+🔵 recommended · skill · official vendor (WordPress) · ★ 2.5k (2026-12)
+
+20 skills for blocks, block themes, plugins, the REST and Interactivity APIs, performance and Playground.
+
+| | |
+| --- | --- |
+| Use when | WordPress plugins, themes or block development. |
+| Context cost | low |
+| Writes to | none |
+| Paid | no |
+| Needs your own machine | no |
+| Notes | Choose by task with --skill; `--list` shows them all. |
+| Source | <https://github.com/WordPress/agent-skills> |
+
+```text
+npx skills add WordPress/agent-skills --skill wp-block-development wp-plugin-development -a claude-code
+```
+
+<sub>Evidence: [1](https://github.com/WordPress/agent-skills)</sub>
+
+### agent-browser (Vercel)
+
+🟡 situational · cli · official vendor (Vercel) · ★ 56.6k (2026-12)
+
+Browser CLI built for agents, with compact page snapshots and skills that load from the installed version.
+
+| | |
+| --- | --- |
+| Use when | Repeated browser checks or exploratory QA from the shell. |
+| Context cost | low |
+| Writes to | none |
+| Paid | no |
+| Needs your own machine | no |
+| Requires | Node.js, Chrome for Testing (downloaded on install) |
+| Conflicts with | playwright, playwright-cli |
+| Notes | Apache 2.0. |
+| Source | <https://github.com/vercel-labs/agent-browser> |
+
+```text
+npm install -g agent-browser && agent-browser install
+npx skills add vercel-labs/agent-browser -a claude-code
+```
+
+<sub>Evidence: [1](https://github.com/vercel-labs/agent-browser)</sub>
 
 ### AI Website Cloner Template
 
@@ -145,6 +485,52 @@ Manage a Firebase project.
 ```
 
 <sub>Evidence: [1](https://designrevision.com/blog/official-claude-code-plugins.md)</sub>
+
+### modern-web-guidance
+
+🟡 situational · plugin · official vendor (Google Chrome)
+
+Keeps the agent current on modern HTML, CSS and browser APIs so it stops writing outdated workarounds.
+
+| | |
+| --- | --- |
+| Use when | Front-end work that should use current browser features. |
+| Context cost | low |
+| Writes to | none |
+| Paid | no |
+| Needs your own machine | no |
+| Source | <https://github.com/GoogleChrome/modern-web-guidance> |
+
+```text
+/plugin install modern-web-guidance@claude-plugins-official
+```
+
+<sub>Evidence: [1](https://github.com/GoogleChrome/modern-web-guidance) · [2](https://github.com/anthropics/claude-plugins-official)</sub>
+
+### Playwright CLI
+
+🟡 situational · cli · official vendor (Microsoft) · ★ 16.1k (2026-12)
+
+Browser automation as shell commands with an on-demand skill, instead of an always-loaded MCP server.
+
+| | |
+| --- | --- |
+| Use when | Browser testing where the Playwright MCP server's tool list costs too much context. |
+| Context cost | low |
+| Writes to | own folder |
+| Paid | no |
+| Needs your own machine | no |
+| Requires | Node.js |
+| Conflicts with | playwright, agent-browser |
+| Notes | Same engine as the Playwright MCP entry; use one. Apache 2.0. |
+| Source | <https://github.com/microsoft/playwright-cli> |
+
+```text
+npm install -g @playwright/cli@latest
+playwright-cli install --skills=claude
+```
+
+<sub>Evidence: [1](https://github.com/microsoft/playwright-cli)</sub>
 
 ### Scrolltide AI Studio
 
@@ -276,3 +662,25 @@ Tests a local web application with Playwright scripts.
 ```
 
 <sub>Evidence: [1](https://github.com/anthropics/skills)</sub>
+
+### Anthony Fu skills
+
+🧺 cherry-pick · collection · community (Anthony Fu) · ★ 6.2k (2026-12)
+
+Skills for Vite, Vitest, Nuxt, Nitro, UnoCSS, VitePress and pnpm, plus the author's own conventions.
+
+| | |
+| --- | --- |
+| Use when | Projects built on the Vite and Nuxt toolchain. |
+| Context cost | low |
+| Writes to | none |
+| Paid | no |
+| Needs your own machine | no |
+| Notes | Skip the antfu-* skills unless you share his conventions. MIT. |
+| Source | <https://github.com/antfu/skills> |
+
+```text
+npx skills add antfu/skills --skill vite vitest nuxt -a claude-code
+```
+
+<sub>Evidence: [1](https://github.com/antfu/skills)</sub>

@@ -20,6 +20,9 @@ A React/Next.js (or similar) app with a backend and a UI.
 
 - Backend is Supabase, Firebase or deploys to Vercel/Cloudflare → Supabase, Firebase, Vercel, Cloudflare MCP servers
 - It takes payments → Stripe
+- It is built with React or Next.js → Vercel agent-skills
+- The schema and queries are Postgres → Supabase agent skills
+- It is public and must load fast and be accessible → Web Quality Skills
 - You want planned, test-driven work on a long project → Superpowers
 
 **Skip:** Caveman, RTK (Rust Token Killer), taste-skill, unslop-anything
@@ -57,6 +60,7 @@ A single conversion-focused site that has to look distinctive.
 - It animates with GSAP → GSAP skills (official), Emil Kowalski skills
 - The story is told by scrolling → Scrolltide AI Studio
 - You need ready React components → 21st MCP (formerly Magic MCP)
+- Search traffic and load speed matter → Web Quality Skills
 
 **Skip:** frontend-design, Hallmark, taste-skill
 
@@ -88,6 +92,8 @@ One codebase for iOS and Android.
 **Add only if:**
 
 - Shipping to the App Store → app-store-review
+- Store listing and keywords need work → ASO skills
+- Upgrading React Native or adding it to a native app → Callstack React Native skills
 - Native iOS work on a Mac → XcodeBuildMCP
 - Backend is Firebase or Supabase → Firebase, Supabase
 

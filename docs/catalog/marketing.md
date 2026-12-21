@@ -1,10 +1,13 @@
 # Marketing, SEO and social
 
-<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-18 · [how verdicts are decided](../decision-framework.md)</sub>
+<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-22 · [how verdicts are decided](../decision-framework.md)</sub>
 
 | Tool | Verdict | Kind | Context cost | Writes to |
 | --- | --- | --- | --- | --- |
 | [Marketing (Anthropic)](#marketing-anthropic) | 🔵 recommended | plugin | medium | none |
+| [ASO skills](#aso-skills) | 🟡 situational | plugin | low | none |
+| [Claude Ads](#claude-ads) | 🟡 situational | plugin | medium | none |
+| [Claude SEO](#claude-seo) | 🟡 situational | plugin | medium | own folder |
 | [Hyper Marketing](#hyper-marketing) | 🟡 situational | plugin | medium | none |
 | [Windsor.ai](#windsorai) | 🟡 situational | plugin | medium | none |
 | [marketingskills (Corey Haines)](#marketingskills-corey-haines) | 🧺 cherry-pick | collection | low | settings / hooks / CLAUDE.md |
@@ -29,6 +32,74 @@ Brand-voice review, campaign plans, competitive briefs, content, email sequences
 ```
 
 <sub>Evidence: [1](https://github.com/anthropics/knowledge-work-plugins)</sub>
+
+### ASO skills
+
+🟡 situational · plugin · community (Appeeky) · ★ 2.4k (2026-12)
+
+40 App Store and Google Play skills: listing audits, keywords, icons, Apple Search Ads and rejection recovery.
+
+| | |
+| --- | --- |
+| Use when | Publishing or growing a mobile app. |
+| Context cost | low |
+| Writes to | none |
+| Paid | optional |
+| Needs your own machine | no |
+| Notes | From the maker of the Appeeky data service. MIT. |
+| Source | <https://github.com/appeeky/aso-skills> |
+
+```text
+npx skills add appeeky/aso-skills --skill aso-audit -a claude-code
+```
+
+<sub>Evidence: [1](https://github.com/appeeky/aso-skills)</sub>
+
+### Claude Ads
+
+🟡 situational · plugin · community (AgriciDaniel) · ★ 11.9k (2026-12)
+
+Audits and plans paid campaigns across Google, Meta, YouTube, LinkedIn, Microsoft, Amazon and other platforms.
+
+| | |
+| --- | --- |
+| Use when | You run paid ads on more than one platform. |
+| Context cost | medium |
+| Writes to | none |
+| Paid | optional |
+| Needs your own machine | no |
+| Notes | Confirm any change to budgets or live campaigns yourself. MIT. |
+| Source | <https://github.com/AgriciDaniel/claude-ads> |
+
+```text
+/plugin install paid-ads --marketplace agricidaniel/claude-ads
+```
+
+<sub>Evidence: [1](https://github.com/AgriciDaniel/claude-ads)</sub>
+
+### Claude SEO
+
+🟡 situational · plugin · community (AgriciDaniel) · ★ 36.5k (2026-12)
+
+SEO suite: technical audits, content quality, schema, local SEO, hreflang and AI-search visibility.
+
+| | |
+| --- | --- |
+| Use when | SEO is a main workstream, not a one-off check. |
+| Context cost | medium |
+| Writes to | own folder |
+| Paid | optional |
+| Needs your own machine | no |
+| Requires | Python 3.11+, Node.js |
+| Notes | Installs guard hooks. Without Google API keys its Core Web Vitals are lab estimates; DataForSEO features are billed. For one task, take seo-audit from marketingskills. MIT. |
+| Source | <https://github.com/AgriciDaniel/claude-seo> |
+
+```text
+/plugin marketplace add AgriciDaniel/claude-seo
+/plugin install claude-seo@agricidaniel-claude-seo
+```
+
+<sub>Evidence: [1](https://github.com/AgriciDaniel/claude-seo)</sub>
 
 ### Hyper Marketing
 

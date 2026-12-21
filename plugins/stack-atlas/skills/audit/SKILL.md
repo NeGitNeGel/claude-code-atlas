@@ -7,7 +7,7 @@ description: Review the plugins, skills, MCP servers and hooks installed for a p
 
 Find add-ons that cost more than they give, and conflicting tools doing the same job.
 
-Bundled data: `references/catalog.yaml` (verdicts, context cost, conflicts, measured results) and `references/kits.yaml`.
+Bundled data: `references/catalog.yaml` (verdicts, context cost, conflicts, measured results) and `references/kits.yaml`. The catalog is large, so do not read it whole: search it for the category (for example `- cloud`), the vendor or the id you need, and read only the matching entries.
 
 ## Steps
 

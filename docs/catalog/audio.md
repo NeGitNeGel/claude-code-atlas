@@ -1,11 +1,12 @@
 # Voice, music and sound
 
-<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-18 · [how verdicts are decided](../decision-framework.md)</sub>
+<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-22 · [how verdicts are decided](../decision-framework.md)</sub>
 
 | Tool | Verdict | Kind | Context cost | Writes to |
 | --- | --- | --- | --- | --- |
 | [ElevenLabs](#elevenlabs) | 🔵 recommended | mcp | medium | none |
 | [ffmpeg-skill](#ffmpeg-skill) | 🔵 recommended | skill | low | own folder |
+| [LiveKit skills](#livekit-skills) | 🔵 recommended | plugin | low | none |
 | [ACE-Step 1.5](#ace-step-15) | 🟡 situational | library | low | none |
 | [claude-code-video-toolkit](#claude-code-video-toolkit) | 🟡 situational | template | medium | project files |
 | [fal MCP](#fal-mcp) | 🟡 situational | mcp | medium | none |
@@ -56,6 +57,29 @@ npx ffmpeg-skill
 ```
 
 <sub>Evidence: [1](https://raw.githubusercontent.com/kajisho5/ffmpeg-skill/main/README.md)</sub>
+
+### LiveKit skills
+
+🔵 recommended · plugin · official vendor (LiveKit) · ★ 90 (2026-12)
+
+Build, debug, simulate and evaluate real-time voice agents on LiveKit.
+
+| | |
+| --- | --- |
+| Use when | The product is a real-time voice or video agent on LiveKit. |
+| Context cost | low |
+| Writes to | none |
+| Paid | optional |
+| Needs your own machine | no |
+| Notes | MIT. |
+| Source | <https://github.com/livekit/agent-skills> |
+
+```text
+/plugin marketplace add livekit/agent-skills
+/plugin install livekit@livekit
+```
+
+<sub>Evidence: [1](https://github.com/livekit/agent-skills)</sub>
 
 ### ACE-Step 1.5
 
