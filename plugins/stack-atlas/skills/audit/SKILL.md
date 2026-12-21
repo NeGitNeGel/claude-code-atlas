@@ -11,7 +11,7 @@ Bundled data: `references/catalog.yaml` (verdicts, context cost, conflicts, meas
 
 ## Steps
 
-1. **Inventory.** Collect what is active for this project: `claude plugin list`, `claude mcp list`, `.claude/skills/`, `~/.claude/skills/`, `.mcp.json`, hooks in `.claude/settings.json` and `~/.claude/settings.json`, and `ATLAS.md` if it exists.
+1. **Inventory.** Collect what is active for this project: `claude plugin list`, `claude mcp list`, the project's `.claude/skills/` folder, and `ATLAS.md` if it exists. For hooks, ask the user to open `/hooks` and tell you what is listed. Do not open files that can hold keys or tokens.
 2. **Match** each item to a catalog entry by name or source. Mark unknown items as *unreviewed*.
 3. **Flag**, for each item:
    - verdict `avoid` in the catalog → recommend removal, quoting `avoid_when`;
@@ -23,6 +23,6 @@ Bundled data: `references/catalog.yaml` (verdicts, context cost, conflicts, meas
    - unreviewed items → score them with the six criteria in the bootstrap skill.
 4. **Check for gaps:** compare against the closest kit in `kits.yaml` and note any missing tool that would do a core job.
 5. **Report** one table: item · keep / replace / remove · reason. Put removals first. Then list gaps.
-6. **Act only on approval.** Remove or replace what the user approves, then update `ATLAS.md`.
+6. **Act only on approval.** Remove what the user approves. For a replacement, give its `source` link and let the user install it. Then update `ATLAS.md`.
 
 Never remove something the user installed for a reason recorded in `ATLAS.md` without pointing to that reason first.

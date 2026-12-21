@@ -33,7 +33,7 @@ Atlas daha dar bir soruya cevap veriyor: **önündeki proje için hangi araç ma
 /stack-atlas:bootstrap
 ```
 
-`bootstrap` önce projeni okur ve en yakın başlangıç setinden yola çıkar. Katalogdan daha yeni bir araç var mı diye internette arar ve her adayı puanlar. Ardından her aracın maliyetini gösteren bir plan sunar, yalnızca senin onayladıklarını kurar ve kararları `ATLAS.md` dosyasına kaydeder. Sonradan `/stack-atlas:audit` neyin kaldırılması gerektiğini bulur.
+`bootstrap` önce projeni okur ve en yakın başlangıç setinden yola çıkar. Katalogdan daha yeni bir araç var mı diye internette arar ve her adayı puanlar. Ardından her aracın maliyetini ve kaynak linkini gösteren bir plan sunar ve kararları `ATLAS.md` dosyasına kaydeder. Sonradan `/stack-atlas:audit` neyin kaldırılması gerektiğini bulur.
 
 ### Ya da kendin seç
 

@@ -150,6 +150,31 @@ def check_kits(kits: dict, tools: dict) -> list[str]:
     return errors
 
 
+# Wording that Anthropic's plugin directory refuses in a submission. Everything in
+# the catalog except `install` is bundled into the plugin.
+POLICY = [
+    (r"~/\.", "names a file in the user's home directory"),
+    (r"\$\{?[A-Z][A-Z0-9_]{2,}", "names an environment variable"),
+    (r"(?i)follow(ing)? the (install\w* )?(instructions|steps) (on|in|at|from)", "tells Claude to follow outside instructions"),
+]
+
+
+def check_plugin_policy(tools: dict) -> list[str]:
+    texts = {
+        tid: " ".join(str(v) for k, v in tool.items() if k != "install")
+        for tid, tool in tools.items()
+    }
+    for path in sorted((ROOT / "plugins").glob("**/*.md")):
+        texts[str(path.relative_to(ROOT))] = path.read_text(encoding="utf-8")
+    return [
+        f"{where}: {why} ('{m.group(0)}'), which the plugin directory refuses"
+        for where, text in texts.items()
+        for pattern, why in POLICY
+        for m in [re.search(pattern, text)]
+        if m
+    ]
+
+
 def check_url(url: str) -> str | None:
     req = urllib.request.Request(url, method="GET", headers={"User-Agent": "claude-code-atlas-linkcheck"})
     try:
@@ -180,6 +205,7 @@ def main() -> int:
     data = load(CATALOG)
     errors, tools = check_catalog(data)
     errors += check_kits(load(KITS), tools)
+    errors += check_plugin_policy(tools)
     if "--links" in sys.argv:
         broken = check_links(tools)
         for b in broken:

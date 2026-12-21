@@ -43,7 +43,7 @@ The atlas answers a narrower question: **for the project in front of you, what i
 /stack-atlas:bootstrap
 ```
 
-`bootstrap` reads your project, starts from the closest starter kit, searches for anything newer than the catalog, scores every candidate, shows you a plan with the cost of each tool, installs only what you approve, and records the decisions in `ATLAS.md`. Later, `/stack-atlas:audit` finds what to remove.
+`bootstrap` reads your project, starts from the closest starter kit, searches for anything newer than the catalog, scores every candidate, shows you a plan with the cost and source of each tool, and records the decisions in `ATLAS.md`. Later, `/stack-atlas:audit` finds what to remove.
 
 ### Or pick a starter kit yourself
 

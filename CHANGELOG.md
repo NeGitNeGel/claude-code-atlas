@@ -50,3 +50,9 @@
 - OpenSSF Scorecard workflow and badge.
 - Dependabot keeps GitHub Actions up to date (monthly, grouped).
 - `CODEOWNERS` requests the maintainer's review on every pull request.
+
+## 1.1.1 — 2026-12-22
+
+- `bootstrap` no longer installs third-party tools. It presents the plan with source links and the user installs; outside pages are read only as reference. Required by the Claude plugin directory's policy.
+- `audit` no longer opens user-level settings files.
+- Catalog notes no longer name files in the home directory or environment variables; the validator rejects them.
