@@ -155,6 +155,7 @@ def check_kits(kits: dict, tools: dict) -> list[str]:
 POLICY = [
     (r"~/\.", "names a file in the user's home directory"),
     (r"\$\{?[A-Z][A-Z0-9_]{2,}", "names an environment variable"),
+    (r"\bnpx\b|\brm -rf\b|\bcurl\b|(?<![\w.])\.env\b", "contains a shell command or secret file name"),
     (r"(?i)follow(ing)? the (install\w* )?(instructions|steps) (on|in|at|from)", "tells Claude to follow outside instructions"),
 ]
 

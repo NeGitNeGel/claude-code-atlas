@@ -115,7 +115,7 @@ Researches what people said about a topic in the last 30 days across Reddit, Hac
 | Paid | optional |
 | Needs your own machine | yes |
 | Requires | Python |
-| Notes | Several sources work without a key. The code can read browser cookies for logged-in searches, so run `--preflight` first and decline what you do not want. MIT. |
+| Notes | Several sources work without a key. Searching as a logged-in user is optional and uses your browser session; decline it unless you need it. A preview mode shows what a run would read. MIT. |
 | Source | <https://github.com/mvanhorn/last30days-skill> |
 
 ```text

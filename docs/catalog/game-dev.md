@@ -242,7 +242,7 @@ A game-studio project template — 49 agents, 75 skills, 15 hooks, 62 document t
 | Paid | no |
 | Needs your own machine | no |
 | Requires | Git, Python 3 |
-| Notes | Hooks can block commits; settings deny force-push, rm -rf and reading .env. |
+| Notes | Hooks can block commits; its settings also deny force-pushes, recursive deletes and reading secret files. |
 | Source | <https://github.com/Donchitos/Claude-Code-Game-Studios> |
 
 ```text

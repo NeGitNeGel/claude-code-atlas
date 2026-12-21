@@ -287,7 +287,7 @@ tools:
   verdict: situational
   use_when: Long-running projects where you keep re-explaining past decisions and debugging history to Claude.
   avoid_when: Short or one-off projects, cloud sessions, or when CLAUDE.md and project docs already carry the context.
-  notes: Hooks nine lifecycle events, including every tool call. The observer model runs on a 30-day trial, then on your own Anthropic plan unless you subscribe or bring an OpenRouter/Gemini key, so it consumes usage. Data lives in a folder in your home directory; wrap text in `<private>` tags to keep it out. Anonymous telemetry is on by default (`npx claude-mem telemetry disable`). The README embraces a third-party crypto token (CMEM); the plugin itself does not require it.
+  notes: Hooks nine lifecycle events, including every tool call. The observer model runs on a 30-day trial, then on your own Anthropic plan unless you subscribe or bring an OpenRouter/Gemini key, so it consumes usage. Data lives in a folder in your home directory; wrap text in `<private>` tags to keep it out. Anonymous telemetry is on by default and can be switched off. The README embraces a third-party crypto token (CMEM); the plugin itself does not require it.
   evidence:
   - https://github.com/thedotmack/claude-mem
   - https://www.datacamp.com/pt/tutorial/claude-mem-guide
@@ -1785,7 +1785,7 @@ tools:
   verdict: situational
   use_when: Starting a large game from zero and you want a full studio process.
   avoid_when: Adding to an existing project — it is a template, not an add-on.
-  notes: Hooks can block commits; settings deny force-push, rm -rf and reading .env.
+  notes: Hooks can block commits; its settings also deny force-pushes, recursive deletes and reading secret files.
   evidence:
     - https://github.com/Donchitos/Claude-Code-Game-Studios
 
@@ -2221,7 +2221,7 @@ tools:
   runs_on_user_machine: false
   verdict: cherry-pick
   use_when: Landing pages, pricing pages and launches that need conversion copy, honest persuasion and structured data.
-  notes: Strong picks are `copywriting` (diagnoses the brief, keeps claims supportable), `marketing-psychology` (biases and persuasion, with an honesty check) and `schema` (JSON-LD and rich-result eligibility). The skills cross-reference each other, so a few extra may be suggested. Overlaps with Anthropic's Marketing plugin; keep one as the default. `npx skills` writes into `.claude/skills/`. MIT.
+  notes: Strong picks are `copywriting` (diagnoses the brief, keeps claims supportable), `marketing-psychology` (biases and persuasion, with an honesty check) and `schema` (JSON-LD and rich-result eligibility). The skills cross-reference each other, so a few extra may be suggested. Overlaps with Anthropic's Marketing plugin; keep one as the default. The skills CLI writes into the project's skills folder. MIT.
   evidence:
   - https://github.com/coreyhaines31/marketingskills
   - https://github.com/coreyhaines31/marketingskills/blob/main/skills/copywriting/SKILL.md
@@ -3522,7 +3522,7 @@ tools:
   runs_on_user_machine: false
   verdict: recommended
   use_when: The project uses Redis for more than a simple cache.
-  notes: Plugin includes a documentation MCP server; the npx install does not. MIT.
+  notes: Plugin includes a documentation MCP server; the skills-only install does not. MIT.
   evidence:
   - https://github.com/redis/agent-skills
 
@@ -4001,7 +4001,7 @@ tools:
   runs_on_user_machine: true
   verdict: situational
   use_when: Market, trend or product research that depends on recent discussion.
-  notes: Several sources work without a key. The code can read browser cookies for logged-in searches, so run `--preflight` first and decline what you do not want. MIT.
+  notes: Several sources work without a key. Searching as a logged-in user is optional and uses your browser session; decline it unless you need it. A preview mode shows what a run would read. MIT.
   evidence:
   - https://github.com/mvanhorn/last30days-skill
 
