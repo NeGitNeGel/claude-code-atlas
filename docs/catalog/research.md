@@ -1,12 +1,14 @@
 # Web research and scraping
 
-<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-18 · [how verdicts are decided](../decision-framework.md)</sub>
+<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-22 · [how verdicts are decided](../decision-framework.md)</sub>
 
 | Tool | Verdict | Kind | Context cost | Writes to |
 | --- | --- | --- | --- | --- |
 | [Firecrawl](#firecrawl) | 🔵 recommended | plugin | medium | none |
 | [Playwright](#playwright) | 🔵 recommended | plugin | medium | none |
+| [agent-browser (Vercel)](#agent-browser-vercel) | 🟡 situational | cli | low | none |
 | [Exa](#exa) | 🟡 situational | mcp | medium | none |
+| [last30days](#last30days) | 🟡 situational | skill | low | none |
 | [yt-dlp](#yt-dlp) | 🟡 situational | cli | low | none |
 
 ### Firecrawl
@@ -28,7 +30,7 @@ Search, scrape, crawl, extract, page-change monitoring, autonomous research.
 claude mcp add firecrawl -e FIRECRAWL_API_KEY=... -- npx -y firecrawl-mcp
 ```
 
-<sub>Evidence: [1](https://docs.firecrawl.dev/developer-guides/mcp-setup-guides/claude-code)</sub>
+<sub>Evidence: [1](https://github.com/firecrawl/firecrawl-mcp-server)</sub>
 
 ### Playwright
 
@@ -43,6 +45,7 @@ Drives a real browser — navigate, click, fill forms, screenshot, assert.
 | Writes to | none |
 | Paid | no |
 | Needs your own machine | no |
+| Conflicts with | agent-browser, playwright-cli |
 | Source | <https://github.com/microsoft/playwright> |
 
 ```text
@@ -51,6 +54,31 @@ Drives a real browser — navigate, click, fill forms, screenshot, assert.
 ```
 
 <sub>Evidence: [1](https://composio.dev/content/best-mcp-servers-claude-code-codex)</sub>
+
+### agent-browser (Vercel)
+
+🟡 situational · cli · official vendor (Vercel) · ★ 56.6k (2026-12)
+
+Browser CLI built for agents, with compact page snapshots and skills that load from the installed version.
+
+| | |
+| --- | --- |
+| Use when | Repeated browser checks or exploratory QA from the shell. |
+| Context cost | low |
+| Writes to | none |
+| Paid | no |
+| Needs your own machine | no |
+| Requires | Node.js, Chrome for Testing (downloaded on install) |
+| Conflicts with | playwright, playwright-cli |
+| Notes | Apache 2.0. |
+| Source | <https://github.com/vercel-labs/agent-browser> |
+
+```text
+npm install -g agent-browser && agent-browser install
+npx skills add vercel-labs/agent-browser -a claude-code
+```
+
+<sub>Evidence: [1](https://github.com/vercel-labs/agent-browser)</sub>
 
 ### Exa
 
@@ -72,6 +100,30 @@ Semantic web search and page fetch.
 ```
 
 <sub>Evidence: [1](https://developertoolkit.ai/en/ecosystem/mcp/web-research-mcp.md)</sub>
+
+### last30days
+
+🟡 situational · skill · community (Matt Van Horn) · ★ 86.5k (2026-12)
+
+Researches what people said about a topic in the last 30 days across Reddit, Hacker News, YouTube, X and others, with engagement counts.
+
+| | |
+| --- | --- |
+| Use when | Market, trend or product research that depends on recent discussion. |
+| Context cost | low |
+| Writes to | none |
+| Paid | optional |
+| Needs your own machine | yes |
+| Requires | Python |
+| Notes | Several sources work without a key. The code can read browser cookies for logged-in searches, so run `--preflight` first and decline what you do not want. MIT. |
+| Source | <https://github.com/mvanhorn/last30days-skill> |
+
+```text
+/plugin marketplace add mvanhorn/last30days-skill
+/plugin install last30days
+```
+
+<sub>Evidence: [1](https://github.com/mvanhorn/last30days-skill)</sub>
 
 ### yt-dlp
 

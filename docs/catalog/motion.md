@@ -1,6 +1,6 @@
 # Web animation and motion
 
-<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-18 · [how verdicts are decided](../decision-framework.md)</sub>
+<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-22 · [how verdicts are decided](../decision-framework.md)</sub>
 
 | Tool | Verdict | Kind | Context cost | Writes to |
 | --- | --- | --- | --- | --- |
@@ -8,7 +8,9 @@
 | [HyperFrames](#hyperframes) | 🔵 recommended | plugin | low | project files |
 | [pixelfx](#pixelfx) | 🔵 recommended | plugin | low | none |
 | [Emil Kowalski skills](#emil-kowalski-skills) | 🟡 situational | skill | low | none |
+| [Interfaces (Jakub Krehel)](#interfaces-jakub-krehel) | 🟡 situational | skill | low | none |
 | [Magic UI MCP](#magic-ui-mcp) | 🟡 situational | mcp | medium | project files |
+| [Motion Design skill (LottieFiles)](#motion-design-skill-lottiefiles) | 🟡 situational | skill | low | none |
 | [React Bits MCP](#react-bits-mcp) | 🟡 situational | mcp | medium | project files |
 | [Scrolltide AI Studio](#scrolltide-ai-studio) | 🟡 situational | plugin | low | project files |
 | [UI Craft](#ui-craft) | 🟡 situational | plugin | medium | own folder |
@@ -102,6 +104,29 @@ npx skills@latest add emilkowalski/skills
 
 <sub>Evidence: [1](https://github.com/emilkowalski/skills) · [2](https://claudeskills.info/skills/emilkowalski/skills/)</sub>
 
+### Interfaces (Jakub Krehel)
+
+🟡 situational · skill · community (Jakub Krehel) · ★ 14.4k (2026-12)
+
+17 focused interface skills: typography, colour, layout, motion, accessibility, writing and review.
+
+| | |
+| --- | --- |
+| Use when | You want to improve one aspect of an interface instead of adopting a whole rule set. |
+| Context cost | low |
+| Writes to | none |
+| Paid | no |
+| Needs your own machine | no |
+| Conflicts with | impeccable |
+| Notes | MIT. |
+| Source | <https://github.com/jakubkrehel/skills> |
+
+```text
+npx skills add jakubkrehel/skills --skill better-typography interface-review -a claude-code
+```
+
+<sub>Evidence: [1](https://github.com/jakubkrehel/skills)</sub>
+
 ### Magic UI MCP
 
 🟡 situational · mcp · official vendor (Magic UI)
@@ -123,6 +148,28 @@ npx @magicuidesign/cli@latest install claude
 ```
 
 <sub>Evidence: [1](https://npmjs.com/package/@magicuidesign/mcp)</sub>
+
+### Motion Design skill (LottieFiles)
+
+🟡 situational · skill · official vendor (LottieFiles) · ★ 4.9k (2026-12)
+
+Timing, easing, choreography and accessibility principles for interface animation, independent of any library.
+
+| | |
+| --- | --- |
+| Use when | Planning motion before choosing GSAP, CSS or Lottie. |
+| Context cost | low |
+| Writes to | none |
+| Paid | no |
+| Needs your own machine | no |
+| Notes | MIT. |
+| Source | <https://github.com/LottieFiles/motion-design-skill> |
+
+```text
+npx skills add LottieFiles/motion-design-skill -a claude-code
+```
+
+<sub>Evidence: [1](https://github.com/LottieFiles/motion-design-skill)</sub>
 
 ### React Bits MCP
 

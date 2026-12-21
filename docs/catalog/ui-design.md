@@ -1,26 +1,31 @@
 # UI design and front-end craft
 
-<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-18 · [how verdicts are decided](../decision-framework.md)</sub>
+<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-22 · [how verdicts are decided](../decision-framework.md)</sub>
 
 | Tool | Verdict | Kind | Context cost | Writes to |
 | --- | --- | --- | --- | --- |
 | [frontend-design](#frontend-design) | 🔵 recommended | plugin | low | none |
 | [Impeccable](#impeccable) | 🔵 recommended | plugin | medium | project files |
+| [Vercel agent-skills](#vercel-agent-skills) | 🔵 recommended | skill | low | none |
 | [21st MCP (formerly Magic MCP)](#21st-mcp-formerly-magic-mcp) | 🟡 situational | mcp | medium | project files |
 | [AI Website Cloner Template](#ai-website-cloner-template) | 🟡 situational | template | medium | project files |
 | [Archify](#archify) | 🟡 situational | skill | low | own folder |
 | [Diagram Design](#diagram-design) | 🟡 situational | plugin | low | own folder |
+| [draw.io skill](#drawio-skill) | 🟡 situational | skill | low | none |
 | [Emil Kowalski skills](#emil-kowalski-skills) | 🟡 situational | skill | low | none |
 | [Figma](#figma) | 🟡 situational | plugin | medium | none |
 | [Frontend Slides](#frontend-slides) | 🟡 situational | plugin | low | own folder |
 | [Hallmark](#hallmark) | 🟡 situational | skill | medium | project files |
+| [Interfaces (Jakub Krehel)](#interfaces-jakub-krehel) | 🟡 situational | skill | low | none |
 | [Magic UI MCP](#magic-ui-mcp) | 🟡 situational | mcp | medium | project files |
 | [React Bits MCP](#react-bits-mcp) | 🟡 situational | mcp | medium | project files |
 | [Refero](#refero) | 🟡 situational | mcp | medium | none |
+| [Stitch skills (Google Labs)](#stitch-skills-google-labs) | 🟡 situational | skill | medium | none |
 | [taste (design DNA extractor)](#taste-design-dna-extractor) | 🟡 situational | skill | low | project files |
 | [theme-factory (Anthropic example skill)](#theme-factory-anthropic-example-skill) | 🟡 situational | skill | low | none |
 | [UI Craft](#ui-craft) | 🟡 situational | plugin | medium | own folder |
 | [UI UX Pro Max](#ui-ux-pro-max) | 🟡 situational | plugin | medium | own folder |
+| [visual-explainer](#visual-explainer) | 🟡 situational | skill | low | own folder |
 | [Open Design](#open-design) | 🧺 cherry-pick | collection | high | own folder |
 | [taste-skill](#taste-skill) | 🔴 avoid | skill | medium | none |
 | [unslop-anything](#unslop-anything) | 🔴 avoid | skill | medium | project files |
@@ -39,7 +44,7 @@ Pushes Claude toward distinctive, production-grade UI instead of generic output.
 | Writes to | none |
 | Paid | no |
 | Needs your own machine | no |
-| Conflicts with | ui-craft |
+| Conflicts with | impeccable, ui-craft |
 | Source | <https://github.com/anthropics/claude-plugins-official> |
 
 ```text
@@ -61,7 +66,7 @@ Builds on Anthropic's frontend-design with 24 commands (shape, critique, audit, 
 | Writes to | **project files** |
 | Paid | no |
 | Needs your own machine | no |
-| Conflicts with | ui-craft |
+| Conflicts with | frontend-design, hallmark, taste-skill, unslop-anything, interfaces-skills, ui-craft |
 | Notes | `init` writes PRODUCT.md and `document` writes DESIGN.md; the SKILL.md stays in context once loaded. |
 | Source | <https://github.com/pbakaus/impeccable> |
 
@@ -71,6 +76,28 @@ Builds on Anthropic's frontend-design with 24 commands (shape, critique, audit, 
 ```
 
 <sub>Evidence: [1](https://claudemarketplaces.com/plugins/pbakaus-impeccable/impeccable) · [2](https://www.claudepluginhub.com/skills/pbakaus-impeccable-plugin-skills/impeccable)</sub>
+
+### Vercel agent-skills
+
+🔵 recommended · skill · official vendor (Vercel) · ★ 36.2k (2026-12)
+
+React and Next.js performance rules, composition patterns, view transitions and a web interface guidelines review.
+
+| | |
+| --- | --- |
+| Use when | Any React or Next.js project. |
+| Context cost | low |
+| Writes to | none |
+| Paid | no |
+| Needs your own machine | no |
+| Notes | The same repository holds react-native-skills, listed separately. MIT. |
+| Source | <https://github.com/vercel-labs/agent-skills> |
+
+```text
+npx skills add vercel-labs/agent-skills --skill react-best-practices web-design-guidelines -a claude-code
+```
+
+<sub>Evidence: [1](https://github.com/vercel-labs/agent-skills)</sub>
 
 ### 21st MCP (formerly Magic MCP)
 
@@ -131,7 +158,7 @@ Verifiable architecture, workflow and sequence diagrams compiled from a typed JS
 | Paid | no |
 | Needs your own machine | no |
 | Requires | Node.js |
-| Conflicts with | diagram-design |
+| Conflicts with | diagram-design, drawio-skill |
 | Source | <https://github.com/tt-a1i/archify> |
 
 ```text
@@ -153,7 +180,7 @@ npx skills add tt-a1i/archify -g
 | Writes to | own folder |
 | Paid | no |
 | Needs your own machine | no |
-| Conflicts with | archify |
+| Conflicts with | archify, drawio-skill |
 | Source | <https://github.com/cathrynlavery/diagram-design> |
 
 ```text
@@ -162,6 +189,29 @@ npx skills add tt-a1i/archify -g
 ```
 
 <sub>Evidence: [1](https://raw.githubusercontent.com/cathrynlavery/diagram-design/HEAD/README.md)</sub>
+
+### draw.io skill
+
+🟡 situational · skill · community (Agents365-ai) · ★ 11.4k (2026-12)
+
+Creates editable draw.io diagrams from descriptions, code, Terraform, Compose files or SQL.
+
+| | |
+| --- | --- |
+| Use when | Diagrams that teammates will edit in draw.io. |
+| Context cost | low |
+| Writes to | none |
+| Paid | no |
+| Needs your own machine | no |
+| Conflicts with | archify, diagram-design |
+| Notes | jgraph, the maker of draw.io, publishes its own plugin at jgraph/drawio-mcp; compare first. MIT. |
+| Source | <https://github.com/Agents365-ai/drawio-skill> |
+
+```text
+npx skills add Agents365-ai/drawio-skill -a claude-code
+```
+
+<sub>Evidence: [1](https://github.com/Agents365-ai/drawio-skill) · [2](https://github.com/jgraph/drawio-mcp)</sub>
 
 ### Emil Kowalski skills
 
@@ -240,7 +290,7 @@ Opinionated anti-generic design rules, 22 themes, design DNA from a URL or scree
 | Writes to | **project files** |
 | Paid | no |
 | Needs your own machine | no |
-| Conflicts with | ui-craft |
+| Conflicts with | impeccable, ui-craft |
 | Source | <https://github.com/Nutlope/hallmark> |
 
 ```text
@@ -248,6 +298,29 @@ npx skills add https://github.com/nutlope/hallmark --skill hallmark
 ```
 
 <sub>Evidence: [1](https://github.com/Nutlope/hallmark) · [2](https://mcpservers.org/es/agent-skills/nutlope/hallmark)</sub>
+
+### Interfaces (Jakub Krehel)
+
+🟡 situational · skill · community (Jakub Krehel) · ★ 14.4k (2026-12)
+
+17 focused interface skills: typography, colour, layout, motion, accessibility, writing and review.
+
+| | |
+| --- | --- |
+| Use when | You want to improve one aspect of an interface instead of adopting a whole rule set. |
+| Context cost | low |
+| Writes to | none |
+| Paid | no |
+| Needs your own machine | no |
+| Conflicts with | impeccable |
+| Notes | MIT. |
+| Source | <https://github.com/jakubkrehel/skills> |
+
+```text
+npx skills add jakubkrehel/skills --skill better-typography interface-review -a claude-code
+```
+
+<sub>Evidence: [1](https://github.com/jakubkrehel/skills)</sub>
 
 ### Magic UI MCP
 
@@ -312,7 +385,30 @@ Research-first design — real product styles, screens and flows as references b
 claude mcp add --transport http refero https://api.refero.design/mcp --header "Authorization: Bearer <token>"
 ```
 
-<sub>Evidence: [1](https://raw.githubusercontent.com/referodesign/refero_skill/master/SKILL.md)</sub>
+<sub>Evidence: [1](https://github.com/referodesign/refero_skill)</sub>
+
+### Stitch skills (Google Labs)
+
+🟡 situational · skill · official vendor (Google Labs) · ★ 18.7k (2026-12)
+
+Generates screens in Google Stitch, manages the design system and converts designs to React or React Native.
+
+| | |
+| --- | --- |
+| Use when | You design screens in Google Stitch. |
+| Context cost | medium |
+| Writes to | none |
+| Paid | no |
+| Needs your own machine | no |
+| Requires | Stitch MCP server, a Stitch API key |
+| Notes | Useless without the Stitch MCP server. Apache 2.0. |
+| Source | <https://github.com/google-labs-code/stitch-skills> |
+
+```text
+npx skills add google-labs-code/stitch-skills --skill generate-design react-components -a claude-code
+```
+
+<sub>Evidence: [1](https://github.com/google-labs-code/stitch-skills)</sub>
 
 ### taste (design DNA extractor)
 
@@ -407,7 +503,30 @@ Searchable database of UI styles, palettes, font pairings and chart types; propo
 /plugin install ui-ux-pro-max@ui-ux-pro-max-skill
 ```
 
-<sub>Evidence: [1](https://clawhub.ai/skills-sh/nextlevelbuilder/ui-ux-pro-max-skill/ui-ux-pro-max) · [2](https://x-cmd.com/skill/nextlevelbuilder/ui-ux-pro-max-skill)</sub>
+<sub>Evidence: [1](https://x-cmd.com/skill/nextlevelbuilder/ui-ux-pro-max-skill)</sub>
+
+### visual-explainer
+
+🟡 situational · skill · community (Nico Bailon) · ★ 11.9k (2026-12)
+
+Turns diffs, plans and data tables into one-page HTML explanations or slides.
+
+| | |
+| --- | --- |
+| Use when | Reviewing large diffs or plans visually. |
+| Context cost | low |
+| Writes to | own folder |
+| Paid | no |
+| Needs your own machine | no |
+| Notes | MIT. |
+| Source | <https://github.com/nicobailon/visual-explainer> |
+
+```text
+/plugin marketplace add nicobailon/visual-explainer
+/plugin install visual-explainer@visual-explainer-marketplace
+```
+
+<sub>Evidence: [1](https://github.com/nicobailon/visual-explainer)</sub>
 
 ### Open Design
 
@@ -444,7 +563,7 @@ Anti-generic front-end rules for landing pages and portfolios.
 | Writes to | none |
 | Paid | no |
 | Needs your own machine | no |
-| Conflicts with | ui-craft |
+| Conflicts with | impeccable, ui-craft |
 | Source | <https://github.com/Leonxlnx/taste-skill> |
 
 ```text
@@ -466,7 +585,7 @@ Finds and fixes AI-looking UI and UX in web and mobile apps.
 | Writes to | **project files** |
 | Paid | no |
 | Needs your own machine | no |
-| Conflicts with | ui-craft |
+| Conflicts with | impeccable, ui-craft |
 | Source | <https://github.com/erkamyaman/unslop-anything> |
 
 ```text

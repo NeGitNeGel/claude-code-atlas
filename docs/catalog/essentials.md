@@ -1,18 +1,25 @@
 # Essentials for any project
 
-<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-18 · [how verdicts are decided](../decision-framework.md)</sub>
+<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-22 · [how verdicts are decided](../decision-framework.md)</sub>
 
 | Tool | Verdict | Kind | Context cost | Writes to |
 | --- | --- | --- | --- | --- |
 | [find-skills](#find-skills) | 🟢 core | skill | low | own folder |
 | [claude-code-setup](#claude-code-setup) | 🔵 recommended | plugin | low | none |
+| [claude-md-management](#claude-md-management) | 🔵 recommended | plugin | low | settings / hooks / CLAUDE.md |
 | [Context7](#context7) | 🔵 recommended | mcp | low | none |
 | [Superpowers](#superpowers) | 🔵 recommended | plugin | medium | none |
 | [claude-mem](#claude-mem) | 🟡 situational | plugin | high | own folder |
+| [feature-dev](#feature-dev) | 🟡 situational | plugin | low | none |
 | [GitHub](#github) | 🟡 situational | plugin | medium | none |
+| [gstack](#gstack) | 🟡 situational | collection | medium | settings / hooks / CLAUDE.md |
 | [hookify](#hookify) | 🟡 situational | plugin | low | settings / hooks / CLAUDE.md |
+| [mcp-server-dev](#mcp-server-dev) | 🟡 situational | plugin | low | none |
+| [Planning with Files](#planning-with-files) | 🟡 situational | plugin | high | project files |
 | [skill-creator](#skill-creator) | 🟡 situational | plugin | low | own folder |
 | [task-observer](#task-observer) | 🟡 situational | skill | high | settings / hooks / CLAUDE.md |
+| [agent-skills (Addy Osmani)](#agent-skills-addy-osmani) | 🧺 cherry-pick | collection | low | none |
+| [Skills for Real Engineers (Matt Pocock)](#skills-for-real-engineers-matt-pocock) | 🧺 cherry-pick | collection | medium | none |
 
 ### find-skills
 
@@ -56,6 +63,28 @@ Scans a repository read-only and recommends hooks, skills, MCP servers and subag
 
 <sub>Evidence: [1](https://designrevision.com/blog/official-claude-code-plugins.md)</sub>
 
+### claude-md-management
+
+🔵 recommended · plugin · Anthropic (Anthropic)
+
+Audits CLAUDE.md files for quality and folds what was learned in a session back into project memory.
+
+| | |
+| --- | --- |
+| Use when | The project has a CLAUDE.md that several people or many sessions rely on. |
+| Context cost | low |
+| Writes to | **settings / hooks / CLAUDE.md** |
+| Paid | no |
+| Needs your own machine | no |
+| Notes | Its purpose is editing CLAUDE.md, so review the diff. |
+| Source | <https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-md-management> |
+
+```text
+/plugin install claude-md-management@claude-plugins-official
+```
+
+<sub>Evidence: [1](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-md-management)</sub>
+
 ### Context7
 
 🔵 recommended · mcp · official vendor (Upstash)
@@ -92,7 +121,7 @@ A complete development methodology as skills — brainstorming, plans, TDD, syst
 | Writes to | none |
 | Paid | no |
 | Needs your own machine | no |
-| Conflicts with | everything-claude-code |
+| Conflicts with | everything-claude-code, feature-dev, mattpocock-skills, addyosmani-agent-skills, gstack |
 | Notes | Injects an instruction at session start that makes skills mandatory; that is the point, but it lengthens short tasks. |
 | Source | <https://github.com/obra/superpowers> |
 
@@ -127,6 +156,29 @@ Records what Claude does through lifecycle hooks, compresses it with an observer
 
 <sub>Evidence: [1](https://github.com/thedotmack/claude-mem) · [2](https://www.datacamp.com/pt/tutorial/claude-mem-guide) · [3](https://www.augmentcode.com/learn/claude-mem-persistent-memory-claude-code)</sub>
 
+### feature-dev
+
+🟡 situational · plugin · Anthropic (Anthropic)
+
+Feature workflow with separate agents for exploring the codebase, designing the architecture and reviewing the result.
+
+| | |
+| --- | --- |
+| Use when | Adding a sizeable feature to an existing codebase without adopting a full methodology. |
+| Context cost | low |
+| Writes to | none |
+| Paid | no |
+| Needs your own machine | no |
+| Conflicts with | superpowers |
+| Notes | Superpowers covers the same ground with more process; keep one. |
+| Source | <https://github.com/anthropics/claude-plugins-official/tree/main/plugins/feature-dev> |
+
+```text
+/plugin install feature-dev@claude-plugins-official
+```
+
+<sub>Evidence: [1](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/feature-dev)</sub>
+
 ### GitHub
 
 🟡 situational · plugin · official vendor (GitHub)
@@ -149,6 +201,31 @@ Issues, pull requests and Actions through the GitHub MCP server.
 
 <sub>Evidence: [1](https://designrevision.com/blog/official-claude-code-plugins.md)</sub>
 
+### gstack
+
+🟡 situational · collection · community (Garry Tan) · ★ 145.3k (2026-12)
+
+77 skills that run a product team's loop: planning, design review, browser QA, security review, a destructive-command guard and shipping PRs.
+
+| | |
+| --- | --- |
+| Use when | A solo builder wants one opinionated end-to-end process and no other methodology is installed. |
+| Context cost | medium |
+| Writes to | **settings / hooks / CLAUDE.md** |
+| Paid | no |
+| Needs your own machine | yes |
+| Requires | Git, Bun |
+| Conflicts with | superpowers, everything-claude-code, mattpocock-skills, addyosmani-agent-skills |
+| Notes | Adds a SessionStart hook. The README says telemetry is opt-in, while the update check and second-model reviews are on by default. MIT. |
+| Source | <https://github.com/garrytan/gstack> |
+
+```text
+/plugin marketplace add garrytan/gstack
+/plugin install gstack@gstack
+```
+
+<sub>Evidence: [1](https://github.com/garrytan/gstack) · [2](https://github.com/garrytan/gstack/blob/main/docs/privacy.md)</sub>
+
 ### hookify
 
 🟡 situational · plugin · Anthropic (Anthropic)
@@ -169,6 +246,50 @@ Helps write and manage Claude Code hooks.
 ```
 
 <sub>Evidence: [1](https://dev.to/wonderlab/one-open-source-project-a-day-no-70-claude-plugins-official-a-complete-tour-of-anthropics-4lgo)</sub>
+
+### mcp-server-dev
+
+🟡 situational · plugin · Anthropic (Anthropic)
+
+Skills for designing and building MCP servers: remote, bundled or local deployment, tool design, auth and interactive apps.
+
+| | |
+| --- | --- |
+| Use when | The project is an MCP server or ships one. |
+| Context cost | low |
+| Writes to | none |
+| Paid | no |
+| Needs your own machine | no |
+| Source | <https://github.com/anthropics/claude-plugins-official/tree/main/plugins/mcp-server-dev> |
+
+```text
+/plugin install mcp-server-dev@claude-plugins-official
+```
+
+<sub>Evidence: [1](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/mcp-server-dev)</sub>
+
+### Planning with Files
+
+🟡 situational · plugin · community (Ahmad Adi) · ★ 28.7k (2026-12)
+
+Keeps the plan, findings and progress in Markdown files so long work survives context resets.
+
+| | |
+| --- | --- |
+| Use when | Multi-session tasks that keep losing their plan after compaction. |
+| Avoid when | Superpowers is installed — it already writes plans to files. |
+| Context cost | **high** |
+| Writes to | **project files** |
+| Paid | no |
+| Needs your own machine | no |
+| Notes | The plugin hooks every prompt and most tool calls to re-read the plan. Writes planning files into the project. MIT. |
+| Source | <https://github.com/OthmanAdi/planning-with-files> |
+
+```text
+npx skills add OthmanAdi/planning-with-files --skill planning-with-files -a claude-code
+```
+
+<sub>Evidence: [1](https://github.com/OthmanAdi/planning-with-files)</sub>
 
 ### skill-creator
 
@@ -214,3 +335,49 @@ Watches multi-step sessions, logs your corrections and repeated workflows, and p
 ```
 
 <sub>Evidence: [1](https://github.com/rebelytics/one-skill-to-rule-them-all) · [2](https://skillselion.com/guides/task-observer-skill-claude-code-guide)</sub>
+
+### agent-skills (Addy Osmani)
+
+🧺 cherry-pick · collection · community (Addy Osmani) · ★ 126.1k (2026-12)
+
+26 production-engineering skills: API design, debugging, CI/CD, accessibility, deprecation, ADRs, browser testing and five-axis code review.
+
+| | |
+| --- | --- |
+| Use when | You need one specific engineering practice, such as accessibility or deprecation work. |
+| Context cost | low |
+| Writes to | none |
+| Paid | no |
+| Needs your own machine | no |
+| Conflicts with | superpowers, everything-claude-code, mattpocock-skills, gstack |
+| Notes | Install by name with --skill; the full set overlaps with Superpowers. MIT. |
+| Source | <https://github.com/addyosmani/agent-skills> |
+
+```text
+npx skills add addyosmani/agent-skills --skill code-review-and-quality debugging-and-error-recovery -a claude-code
+```
+
+<sub>Evidence: [1](https://github.com/addyosmani/agent-skills)</sub>
+
+### Skills for Real Engineers (Matt Pocock)
+
+🧺 cherry-pick · collection · community (Matt Pocock) · ★ 354.6k (2026-12)
+
+39 engineering skills, including grilling a plan before coding, domain modelling, bug diagnosis, code review, handoffs and prototypes.
+
+| | |
+| --- | --- |
+| Use when | You want small, separate engineering skills instead of a full methodology. |
+| Context cost | medium |
+| Writes to | none |
+| Paid | no |
+| Needs your own machine | no |
+| Conflicts with | superpowers, everything-claude-code, addyosmani-agent-skills, gstack |
+| Notes | Good single picks: grill-me, diagnosing-bugs, handoff. Listed in Anthropic's official marketplace. MIT. |
+| Source | <https://github.com/mattpocock/skills> |
+
+```text
+/plugin install mattpocock-skills@claude-plugins-official
+```
+
+<sub>Evidence: [1](https://github.com/mattpocock/skills) · [2](https://github.com/anthropics/claude-plugins-official)</sub>

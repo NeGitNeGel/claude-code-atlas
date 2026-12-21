@@ -13,7 +13,7 @@ a decision framework, starter kits for common projects, and a plugin that applie
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/NeGitNeGel/claude-code-atlas/badge)](https://scorecard.dev/viewer/?uri=github.com/NeGitNeGel/claude-code-atlas)
 
 <!-- atlas:count -->
-**116 tools** · last reviewed **2026-12-18**
+**194 tools** · last reviewed **2026-12-22**
 <!-- /stack-atlas:count -->
 
 [Türkçe](README.tr.md)
@@ -70,26 +70,32 @@ The atlas answers a narrower question: **for the project in front of you, what i
 <!-- atlas:categories -->
 | Category | Tools | Start with |
 | --- | --- | --- |
-| [Essentials for any project](docs/catalog/essentials.md) | 9 | find-skills, claude-code-setup, Superpowers |
-| [Token efficiency and output style](docs/catalog/token-efficiency.md) | 6 | — |
+| [Essentials for any project](docs/catalog/essentials.md) | 16 | find-skills, claude-code-setup, Superpowers |
+| [Token efficiency and output style](docs/catalog/token-efficiency.md) | 7 | — |
 | [Code intelligence (language servers, codebase graphs)](docs/catalog/code-intelligence.md) | 4 | Context7, Language server plugins (11 languages) |
-| [Code review, security and repo workflow](docs/catalog/code-quality.md) | 10 | security-guidance, Superpowers, code-review |
-| [Web apps, backends and deployment](docs/catalog/web.md) | 12 | Playwright |
-| [UI design and front-end craft](docs/catalog/ui-design.md) | 20 | Impeccable, frontend-design |
-| [Web animation and motion](docs/catalog/motion.md) | 8 | GSAP skills (official), HyperFrames, pixelfx |
+| [Code review, security and repo workflow](docs/catalog/code-quality.md) | 17 | security-guidance, Superpowers, code-review |
+| [Web apps, backends and deployment](docs/catalog/web.md) | 29 | Playwright, Vercel agent-skills, Web Quality Skills |
+| [Databases](docs/catalog/databases.md) | 9 | Supabase agent skills, Neon skills, MongoDB skills |
+| [Cloud, infrastructure and observability](docs/catalog/cloud.md) | 10 | AWS Agent Toolkit, Azure skills, HashiCorp skills |
+| [Languages and frameworks](docs/catalog/languages.md) | 9 | Angular skills, Vue skills, Svelte plugin |
+| [UI design and front-end craft](docs/catalog/ui-design.md) | 25 | Impeccable, frontend-design, Vercel agent-skills |
+| [Web animation and motion](docs/catalog/motion.md) | 10 | GSAP skills (official), HyperFrames, pixelfx |
 | [Video production and editing](docs/catalog/video.md) | 12 | HyperFrames, Remotion, ffmpeg-skill |
-| [Voice, music and sound](docs/catalog/audio.md) | 7 | ffmpeg-skill, ElevenLabs |
+| [Voice, music and sound](docs/catalog/audio.md) | 8 | ffmpeg-skill, ElevenLabs, LiveKit skills |
 | [Image generation and graphic design](docs/catalog/image.md) | 4 | — |
 | [3D modelling and assets](docs/catalog/3d.md) | 8 | Blender MCP, threejs-game-skills |
 | [Game development](docs/catalog/game-dev.md) | 20 | awesome-gamedev-agent-skills, Godot AI, MCP for Unity (CoplayDev) |
-| [Mobile apps](docs/catalog/mobile.md) | 5 | Expo, react-native-skills (Vercel), app-store-review |
+| [Mobile apps](docs/catalog/mobile.md) | 12 | Expo, react-native-skills (Vercel), app-store-review |
 | [E-commerce](docs/catalog/ecommerce.md) | 4 | Shopify AI Toolkit |
-| [Data analysis and documents](docs/catalog/data.md) | 6 | data (Anthropic), document-skills (docx, pptx, xlsx, pdf) |
-| [Automation and integrations](docs/catalog/automation.md) | 5 | — |
-| [Marketing, SEO and social](docs/catalog/marketing.md) | 4 | Marketing (Anthropic) |
-| [Business functions (sales, finance, legal, product, support)](docs/catalog/business.md) | 4 | Knowledge-work plugins (Anthropic) |
-| [Web research and scraping](docs/catalog/research.md) | 4 | Playwright, Firecrawl |
-| [Large collections (cherry-pick only)](docs/catalog/collections.md) | 8 | — |
+| [Data analysis and documents](docs/catalog/data.md) | 10 | data (Anthropic), document-skills (docx, pptx, xlsx, pdf), ClickHouse skills |
+| [AI and machine-learning engineering](docs/catalog/ai-engineering.md) | 7 | claude-api, Hugging Face skills, LangChain skills |
+| [Automation and integrations](docs/catalog/automation.md) | 7 | — |
+| [Marketing, SEO and social](docs/catalog/marketing.md) | 7 | Marketing (Anthropic) |
+| [Business functions (sales, finance, legal, product, support)](docs/catalog/business.md) | 5 | Knowledge-work plugins (Anthropic) |
+| [Web research and scraping](docs/catalog/research.md) | 6 | Playwright, Firecrawl |
+| [Science and academic research](docs/catalog/science.md) | 3 | — |
+| [Writing, notes and documentation](docs/catalog/writing.md) | 5 | Obsidian skills |
+| [Large collections (cherry-pick only)](docs/catalog/collections.md) | 11 | — |
 | [Libraries and engines (project dependencies)](docs/catalog/libraries.md) | 4 | — |
 <!-- /stack-atlas:categories -->
 

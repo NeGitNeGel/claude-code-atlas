@@ -9,8 +9,10 @@ Pick the smallest set of add-ons that does this project's real jobs. Every tool 
 
 Bundled data, read only what you need:
 
-- `references/catalog.yaml` — 100+ tools with verdict, context cost, file impact, paid, local-machine need, conflicts, source and evidence.
+- `references/catalog.yaml` — 190+ tools with verdict, context cost, file impact, paid, local-machine need, conflicts, source and evidence.
 - `references/kits.yaml` — minimal starter sets per project type.
+
+The catalog is large, so do not read it whole: search it for the category (for example `- cloud`), the vendor or the id you need, and read only the matching entries.
 
 The catalog is a snapshot. Its `meta.last_reviewed` date tells you how old it is.
 

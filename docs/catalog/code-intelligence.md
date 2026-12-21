@@ -1,6 +1,6 @@
 # Code intelligence (language servers, codebase graphs)
 
-<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-18 · [how verdicts are decided](../decision-framework.md)</sub>
+<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-22 · [how verdicts are decided](../decision-framework.md)</sub>
 
 | Tool | Verdict | Kind | Context cost | Writes to |
 | --- | --- | --- | --- | --- |
@@ -68,7 +68,7 @@ Verifiable architecture, workflow and sequence diagrams compiled from a typed JS
 | Paid | no |
 | Needs your own machine | no |
 | Requires | Node.js |
-| Conflicts with | diagram-design |
+| Conflicts with | diagram-design, drawio-skill |
 | Source | <https://github.com/tt-a1i/archify> |
 
 ```text

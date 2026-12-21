@@ -13,6 +13,12 @@ kits:
       add: [supabase, firebase, vercel, cloudflare]
     - when: It takes payments
       add: [stripe]
+    - when: It is built with React or Next.js
+      add: [vercel-agent-skills]
+    - when: The schema and queries are Postgres
+      add: [supabase-agent-skills]
+    - when: It is public and must load fast and be accessible
+      add: [web-quality-skills]
     - when: You want planned, test-driven work on a long project
       add: [superpowers]
   skip: [caveman, rtk, taste-skill, unslop-anything]
@@ -28,6 +34,8 @@ kits:
       add: [scrolltide]
     - when: You need ready React components
       add: [twentyfirst-mcp]
+    - when: Search traffic and load speed matter
+      add: [web-quality-skills]
   skip: [frontend-design, hallmark, taste-skill]
 
 - id: mobile-expo
@@ -37,6 +45,10 @@ kits:
   add_if:
     - when: Shipping to the App Store
       add: [app-store-review]
+    - when: Store listing and keywords need work
+      add: [aso-skills]
+    - when: Upgrading React Native or adding it to a native app
+      add: [callstack-react-native]
     - when: Native iOS work on a Mac
       add: [xcodebuildmcp]
     - when: Backend is Firebase or Supabase
