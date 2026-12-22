@@ -1,5 +1,5 @@
 # Generated from the Claude Code Atlas catalog. Do not edit.
-# `left_out` lists details that are only on the tool's Atlas page.
+# left_out lists details that are only on the tool's Atlas page.
 meta:
   schema_version: 1
   last_reviewed: '2026-12-22'
@@ -114,7 +114,7 @@ tools:
   runs_on_user_machine: false
   verdict: situational
   use_when: Heavy issue/PR work across repositories.
-  avoid_when: The `gh` CLI is available and authenticated — it does the same with no always-loaded tools.
+  avoid_when: GitHub's own command-line tool is available and signed in — it does the same with no always-loaded tools.
 - id: skill-creator
   name: skill-creator
   kind: plugin
@@ -175,7 +175,7 @@ tools:
   paid: false
   runs_on_user_machine: false
   verdict: avoid
-  avoid_when: Its rules add to every turn's input to shorten the output, and replies get harder to read.
+  avoid_when: Its rules lengthen every turn's input to shorten the output, and replies get harder to read.
   conflicts:
   - ponytail
   notes: Vendor reports 65% mean output reduction (range 22–87%); only prose is compressed, not input, context or thinking.
@@ -186,7 +186,7 @@ tools:
   - context-efficiency
   maintainer: community
   author: rtk-ai
-  summary: Rewrites shell commands through a proxy that compresses their output before the model reads it.
+  summary: Routes the agent's command output through a proxy that compresses it before the model reads it.
   context_cost: high
   file_impact: project-config
   paid: false
@@ -205,7 +205,7 @@ tools:
   summary: Records what Claude does throughout a session, compresses it with an observer model into a local SQLite store,
     and injects relevant memories into later sessions.
   requires:
-  - Node 20.19+ or 22.12+
+  - a recent Node runtime (20.19 or 22.12 and later)
   - a local background worker service
   context_cost: high
   file_impact: own-folder
@@ -224,17 +224,17 @@ tools:
   - context-efficiency
   maintainer: community
   author: Headroom Labs (Tejas Chopra)
-  summary: Local proxy that compresses tool outputs, logs, JSON and files before they reach the model; Claude Code is launched
-    through it.
+  summary: Local proxy that compresses tool outputs, logs, JSON and files before they reach the model; Claude Code runs behind
+    it.
   requires:
-  - Python 3.11+
+  - a recent Python (3.11 or later)
   context_cost: low
   file_impact: project-config
   paid: optional
   runs_on_user_machine: true
   verdict: situational
   use_when: Sessions dominated by large tool outputs — logs, JSON API responses, search results — where you hit context limits.
-  avoid_when: Prose-heavy or already-compact work, or setups where every request must reach Anthropic unmodified.
+  avoid_when: Prose-heavy or already-compact work, or cases where every request must reach Anthropic unmodified.
   notes: All model traffic passes through a local proxy. Savings figures are the author's own; no independent test yet. Its
     learn command writes to project memory, optional Serena is added to Claude's user-level configuration, and anonymous telemetry
     is on by default and can be switched off.
@@ -256,8 +256,8 @@ tools:
   verdict: situational
   use_when: You build and maintain your own skills and keep correcting Claude the same way across sessions.
   avoid_when: Projects without custom skills, or tight context budgets.
-  notes: Its long core skill loads every session, plus a backlog scan that grows with open observations. Setup asks for a
-    block in project memory and writes observation logs to a folder you choose. License CC BY 4.0.
+  notes: Its long core skill loads every session, plus a backlog scan that grows with open observations. It asks for a block
+    in project memory and writes observation logs to a folder you choose. License CC BY 4.0.
 - id: graphify
   name: Graphify
   kind: skill
@@ -292,7 +292,7 @@ tools:
   paid: false
   runs_on_user_machine: false
   verdict: recommended
-  use_when: Any project in one of those languages; add only the project's own languages.
+  use_when: Any project in one of those languages; choose only the project's own languages.
 - id: security-guidance
   name: security-guidance
   kind: plugin
@@ -358,10 +358,10 @@ tools:
   - code-quality
   maintainer: community
   author: usestrix
-  summary: Multi-agent penetration testing in a container sandbox; validates every finding with a working proof of concept.
+  summary: Multi-agent penetration testing in an isolated sandbox; validates every finding with a working proof of concept.
   requires:
-  - a container runtime
-  - Python 3.12+
+  - an isolated container environment
+  - a recent Python (3.12 or later)
   - separate paid LLM API access
   context_cost: low
   file_impact: own-folder
@@ -583,8 +583,8 @@ tools:
   - motion
   maintainer: community
   author: educlopez
-  summary: Design-engineering skill with anti-slop rules, a craft checklist, 25 slash commands (build, animate, review, polish,
-    audit), two review agents and an MCP quality-gate server.
+  summary: Design-engineering skill with anti-slop rules, a craft checklist, 25 actions (build, animate, review, polish, audit),
+    two review agents and an MCP quality-gate server.
   context_cost: medium
   file_impact: own-folder
   paid: false
@@ -615,8 +615,7 @@ tools:
   verdict: situational
   use_when: Quickly giving a deck, report or one-off page a consistent look when there is no brand system.
   avoid_when: The project already has a design system or brand guidelines — use those instead.
-  notes: Ships inside the example-skills plugin, which adds 12 skills at once; on-demand skills cost little until used. Apache
-    2.0.
+  notes: Ships inside the example-skills plugin, a bundle of 12 skills; on-demand skills cost little until used. Apache 2.0.
 - id: hallmark
   name: Hallmark
   kind: skill
@@ -644,7 +643,7 @@ tools:
   summary: Searchable database of UI styles, palettes, font pairings and chart types; proposes a design system per product
     type.
   requires:
-  - Python 3
+  - Python
   context_cost: medium
   file_impact: own-folder
   paid: false
@@ -700,7 +699,7 @@ tools:
   runs_on_user_machine: false
   verdict: cherry-pick
   use_when: You need one specific skill from it (e.g. apple-hig, threejs, swiftui-design).
-  avoid_when: Adding the whole set — hundreds of skills land in the project.
+  avoid_when: Taking the whole set — hundreds of skills land in the project.
 - id: refero
   name: Refero
   kind: mcp
@@ -755,7 +754,7 @@ tools:
   - ui-design
   maintainer: vendor
   author: 21st
-  summary: Search 12,000+ React/Tailwind components and add them to the project.
+  summary: Search 12,000+ React/Tailwind components and place them in the project.
   context_cost: medium
   file_impact: project-files
   paid: true
@@ -764,7 +763,7 @@ tools:
   use_when: React/Tailwind project that wants ready components.
   conflicts:
   - magic-ui-mcp
-  notes: Needs an account with API access; adding components requires a membership.
+  notes: Needs an account with API access; using components requires a membership.
 - id: magic-ui-mcp
   name: Magic UI MCP
   kind: mcp
@@ -841,7 +840,7 @@ tools:
   author: tt-a1i
   summary: Verifiable architecture, workflow and sequence diagrams compiled from a typed JSON spec.
   requires:
-  - Node
+  - the Node runtime
   context_cost: low
   file_impact: own-folder
   paid: false
@@ -914,7 +913,7 @@ tools:
   avoid_when: A project already built on Remotion — stay on one engine.
   conflicts:
   - remotion
-  notes: Add only the workflows you need, not all of them.
+  notes: Choose only the workflows you need, not all of them.
 - id: remotion
   name: Remotion
   kind: plugin
@@ -924,7 +923,7 @@ tools:
   author: Remotion
   summary: Video as React components rendered to MP4; the official skills teach correct frame maths.
   requires:
-  - Node
+  - the Node runtime
   context_cost: low
   file_impact: project-files
   paid: false
@@ -1018,7 +1017,7 @@ tools:
   paid: false
   runs_on_user_machine: true
   verdict: avoid
-  avoid_when: Its launcher expects a Codex login and PowerShell; not packaged for Claude Code.
+  avoid_when: It expects a Codex login and a Windows command prompt; not made for Claude Code.
 - id: whisper
   name: Whisper
   kind: cli
@@ -1042,7 +1041,7 @@ tools:
   - research
   maintainer: community
   author: yt-dlp
-  summary: Downloads video and audio from YouTube and many other sites.
+  summary: Saves video and audio from YouTube and many other sites.
   context_cost: low
   file_impact: none
   paid: false
@@ -1075,7 +1074,7 @@ tools:
   summary: Local text-to-music — 10 s to 10 min, lyrics in 50+ languages, covers, stem separation, LoRA training.
   requires:
   - GPU recommended (runs under 4 GB VRAM; 24 GB+ for best quality)
-  - Python 3.11–3.12
+  - Python 3.11 or 3.12
   context_cost: low
   file_impact: none
   paid: false
@@ -1100,7 +1099,7 @@ tools:
   paid: false
   runs_on_user_machine: true
   verdict: situational
-  use_when: Speaking 3D characters. No Claude MCP or skill exists; it is set up on the engine side.
+  use_when: Speaking 3D characters. No Claude MCP or skill exists; it is configured on the engine side.
 - id: figma
   name: Figma
   kind: plugin
@@ -1175,14 +1174,14 @@ tools:
     assets, Python.
   requires:
   - Blender
-  - Python tooling
+  - Python
   context_cost: medium
   file_impact: none
   paid: false
   runs_on_user_machine: true
   verdict: recommended
   use_when: Any 3D asset work.
-  notes: Can execute arbitrary Python inside Blender.
+  notes: Can run arbitrary Python inside Blender.
 - id: blender-skills
   name: blender-skills
   kind: skill
@@ -1191,7 +1190,7 @@ tools:
   - game-dev
   maintainer: community
   author: arjun988
-  summary: 94 Blender skills — modelling, UV, texturing, rigging, animation, export to Unity/Unreal/Godot.
+  summary: 94 Blender skills — modelling, texture mapping, rigging, animation, export to Unity/Unreal/Godot.
   requires:
   - Blender MCP
   context_cost: low
@@ -1245,7 +1244,7 @@ tools:
   paid: false
   runs_on_user_machine: false
   verdict: core
-  use_when: Every game project — add the router and your engine only.
+  use_when: Every game project — use the router and your engine only.
 - id: godot-ai
   name: Godot AI
   kind: mcp
@@ -1256,7 +1255,7 @@ tools:
   summary: MCP server and editor plugin for a live Godot editor — 46 tools for scenes, nodes, scripts, signals, UI, animation.
   requires:
   - Godot 4.7+
-  - Python tooling
+  - Python
   context_cost: medium
   file_impact: own-folder
   paid: false
@@ -1292,13 +1291,13 @@ tools:
   summary: Assets, scenes, scripts and editor automation in Unity.
   requires:
   - Unity 2021.3 LTS+
-  - Python 3.10+
+  - a recent Python (3.10 or later)
   context_cost: medium
   file_impact: own-folder
   paid: false
   runs_on_user_machine: true
   verdict: core
-  use_when: Unity projects. Unity's own MCP (inside the Unity AI Assistant package) is the official alternative.
+  use_when: Unity projects. Unity's own MCP, part of Unity AI Assistant, is the official alternative.
   conflicts:
   - ai-game-developer
 - id: ai-game-developer
@@ -1327,7 +1326,7 @@ tools:
   summary: Workflows for driving the Unreal Editor over MCP, plus automatic detection of Unreal projects when a session starts.
   requires:
   - Unreal Editor running with ModelContextProtocol and AllToolsets plugins
-  - a Unix-style shell
+  - a Unix-style environment
   context_cost: low
   file_impact: none
   paid: false
@@ -1376,14 +1375,14 @@ tools:
     Unreal.
   requires:
   - Git
-  - Python 3
+  - Python
   context_cost: high
   file_impact: project-files
   paid: false
   runs_on_user_machine: false
   verdict: situational
   use_when: Starting a large game from zero and you want a full studio process.
-  avoid_when: Adding to an existing project — it is a template, not an add-on.
+  avoid_when: An existing project — it is a template, not an extension.
   notes: Its automatic rules can block commits; it also denies force-pushes, recursive deletes and reading private files.
 - id: godogen
   name: godogen
@@ -1396,7 +1395,7 @@ tools:
     and checks the result.
   requires:
   - Engine toolchain
-  - Python 3
+  - Python
   - Blender recommended
   - NVIDIA GPU or paid APIs for assets
   context_cost: medium
@@ -1416,7 +1415,7 @@ tools:
     game.
   requires:
   - Git
-  - Python 3.10+
+  - a recent Python (3.10 or later)
   - FFmpeg
   - fal account or local ComfyUI
   context_cost: high
@@ -1425,8 +1424,8 @@ tools:
   runs_on_user_machine: true
   verdict: situational
   use_when: Single-player mods for games you own.
-  notes: Can take over mouse and keyboard and add mod loaders (asks first); refuses anti-cheat and DRM work; multi-agent runs
-    multiply usage.
+  notes: Can take over mouse and keyboard and put mod loaders in place (asks first); refuses anti-cheat and DRM work; multi-agent
+    runs multiply usage.
 - id: ohmygame
   name: OhMyGame
   kind: app
@@ -1491,7 +1490,7 @@ tools:
   - mobile
   maintainer: vendor
   author: Sentry
-  summary: Build, test, run, debug and UI-automate iOS/macOS apps instead of raw xcodebuild.
+  summary: Build, test, run, debug and UI-automate iOS/macOS apps through tools instead of raw build output.
   requires:
   - macOS with Xcode
   context_cost: medium
@@ -1716,10 +1715,10 @@ tools:
   runs_on_user_machine: false
   verdict: cherry-pick
   use_when: Landing pages, pricing pages and launches that need conversion copy, honest persuasion and structured data.
-  notes: Strong picks are `copywriting` (diagnoses the brief, keeps claims supportable), `marketing-psychology` (biases and
-    persuasion, with an honesty check) and `schema` (JSON-LD and rich-result eligibility). The skills cross-reference each
-    other, so a few extra may be suggested. Overlaps with Anthropic's Marketing plugin; keep one as the default. The skills
-    CLI writes into the project's skills folder. MIT.
+  notes: Strong picks are copywriting (diagnoses the brief, keeps claims supportable), marketing-psychology (biases and persuasion,
+    with an honesty check) and schema (JSON-LD and rich-result eligibility). The skills cross-reference each other, so a few
+    extra may be suggested. Overlaps with Anthropic's Marketing plugin; keep one as the default. Writes into the project's
+    skills folder. MIT.
 - id: hyper-marketing
   name: Hyper Marketing
   kind: plugin
@@ -1749,7 +1748,7 @@ tools:
   paid: false
   runs_on_user_machine: false
   verdict: recommended
-  use_when: Add only the function you work in.
+  use_when: Choose only the function you work in.
 - id: firecrawl
   name: Firecrawl
   kind: plugin
@@ -1914,7 +1913,7 @@ tools:
   - game-dev
   maintainer: vendor
   author: Dimforge
-  summary: 2D/3D physics in Rust with JavaScript/TypeScript packages.
+  summary: 2D/3D physics in Rust, usable from JavaScript and TypeScript.
   context_cost: low
   file_impact: none
   paid: false
@@ -1991,7 +1990,7 @@ tools:
   - everything-claude-code
   - addyosmani-agent-skills
   - gstack
-  notes: 'Good single picks: grill-me, diagnosing-bugs, handoff. Listed in Anthropic''s official marketplace. MIT.'
+  notes: 'Good single picks: grill-me, diagnosing-bugs, handoff. Listed in Anthropic''s official directory. MIT.'
 - id: addyosmani-agent-skills
   name: agent-skills (Addy Osmani)
   kind: collection
@@ -2026,7 +2025,7 @@ tools:
     guard and shipping PRs.'
   requires:
   - Git
-  - Bun
+  - a separate JavaScript runtime (named on its Atlas page)
   context_cost: medium
   file_impact: project-config
   paid: false
@@ -2073,8 +2072,9 @@ tools:
   use_when: Sessions flooded by logs, big files or web pages.
   conflicts:
   - headroom
-  notes: Intercepts shell, read, search, fetch, write and edit calls. Savings figures are the author's own; no independent
-    test found. Elastic License 2.0, not open source in the OSI sense; the hosted Gateway is a separate paid service.
+  notes: 'Intercepts most tool calls: commands, reading, searching, web access, writing and editing. Savings figures are the
+    author''s own; no independent test found. Elastic License 2.0, not open source in the OSI sense; the hosted Gateway is
+    a separate paid service.'
 - id: trailofbits-skills
   name: Trail of Bits skills
   kind: collection
@@ -2090,7 +2090,7 @@ tools:
   runs_on_user_machine: false
   verdict: cherry-pick
   use_when: Security review of your own code, or code you are authorised to audit.
-  notes: Add single plugins, never the set. The gh-cli and modern-python plugins intercept commands. CC BY-SA 4.0.
+  notes: Choose single plugins, never the set. Its GitHub and Python plugins intercept commands. CC BY-SA 4.0.
 - id: cloudflare-security-audit
   name: security-audit (Cloudflare)
   kind: skill
@@ -2100,7 +2100,7 @@ tools:
   author: Cloudflare
   summary: Multi-phase security audit of a repository in which separate agents verify each finding; output is machine-readable.
   requires:
-  - Node 18+
+  - the Node runtime (18 or later)
   - Git
   context_cost: low
   file_impact: none
@@ -2117,15 +2117,15 @@ tools:
   - code-quality
   maintainer: vendor
   author: NVIDIA
-  summary: Scans an agent skill for prompt injection, hidden commands and excess permissions before you add it.
+  summary: Scans an agent skill for prompt injection, hidden commands and excess permissions before you use it.
   requires:
-  - Python 3.12+
+  - a recent Python (3.12 or later)
   context_cost: low
   file_impact: none
   paid: optional
   runs_on_user_machine: false
   verdict: recommended
-  use_when: Before adding any community skill, or in CI for a repository that ships skills.
+  use_when: Before using any community skill, or in CI for a repository that ships skills.
   notes: Static analysis can run offline. The optional LLM pass needs a provider account and sends file contents to it. Apache
     2.0.
 - id: cc-safety-net
@@ -2137,7 +2137,7 @@ tools:
   author: kenryu42
   summary: Checks each command before it runs and blocks destructive Git and file-system operations.
   requires:
-  - Node
+  - the Node runtime
   context_cost: medium
   file_impact: own-folder
   paid: false
@@ -2161,7 +2161,7 @@ tools:
   runs_on_user_machine: false
   verdict: cherry-pick
   use_when: You want a tested PR or GitHub Actions review routine.
-  notes: Some skills encode Sentry's house conventions. Separate from the `sentry` monitoring plugin. Apache 2.0.
+  notes: Some skills encode Sentry's house conventions. Separate from the sentry monitoring plugin. Apache 2.0.
 - id: open-code-review
   name: Open Code Review (Alibaba)
   kind: cli
@@ -2202,9 +2202,9 @@ tools:
   - web
   maintainer: vendor
   author: Microsoft
-  summary: Browser automation as shell commands with an on-demand skill, instead of an always-loaded MCP server.
+  summary: Browser automation through commands with an on-demand skill, instead of an always-loaded MCP server.
   requires:
-  - Node
+  - the Node runtime
   context_cost: low
   file_impact: own-folder
   paid: false
@@ -2225,14 +2225,14 @@ tools:
   author: Vercel
   summary: Browser CLI built for agents, with compact page snapshots and skills that match its version.
   requires:
-  - Node
-  - Chrome for Testing (downloaded during setup)
+  - the Node runtime
+  - its own copy of Chrome
   context_cost: low
   file_impact: none
   paid: false
   runs_on_user_machine: false
   verdict: situational
-  use_when: Repeated browser checks or exploratory QA from the shell.
+  use_when: Repeated browser checks or exploratory QA without an MCP server.
   conflicts:
   - playwright
   - playwright-cli
@@ -2273,7 +2273,7 @@ tools:
   - web
   maintainer: vendor
   author: Clerk
-  summary: 'Clerk authentication by framework: setup, custom UI, organisations, billing, webhooks and migration.'
+  summary: 'Clerk authentication by framework: configuration, custom UI, organisations, billing, webhooks and migration.'
   requires:
   - a Clerk account
   context_cost: medium
@@ -2290,7 +2290,7 @@ tools:
   - web
   maintainer: vendor
   author: Auth0
-  summary: Adds Auth0 login to web, mobile and API projects following the vendor's current SDKs.
+  summary: Brings Auth0 login to web, mobile and API projects following the vendor's current SDKs.
   requires:
   - an Auth0 tenant
   context_cost: low
@@ -2372,7 +2372,7 @@ tools:
   - web
   maintainer: community
   author: Anthony Fu
-  summary: Skills for Vite, Vitest, Nuxt, Nitro, UnoCSS, VitePress and package management, plus the author's own conventions.
+  summary: Skills for Vite, Vitest, Nuxt, Nitro, UnoCSS, VitePress and workspaces, plus the author's own conventions.
   context_cost: low
   file_impact: none
   paid: false
@@ -2414,7 +2414,7 @@ tools:
   runs_on_user_machine: true
   verdict: recommended
   use_when: Laravel projects.
-  notes: Setup writes guideline and skill files into the project. MIT.
+  notes: Writes guideline and skill files into the project. MIT.
 - id: wordpress-agent-skills
   name: WordPress agent skills
   kind: skill
@@ -2431,8 +2431,7 @@ tools:
   verdict: recommended
   use_when: WordPress plugins, themes or block development.
   notes: Choose skills by task.
-- id: dotnet-skills
-  name: .NET skills
+- name: .NET skills
   kind: collection
   categories:
   - languages
@@ -2445,7 +2444,9 @@ tools:
   runs_on_user_machine: false
   verdict: recommended
   use_when: .NET and C# projects.
-  notes: Start with `dotnet`, then add only the plugin for your workload, such as dotnet-aspnetcore. MIT.
+  notes: Start with the core plugin, then choose only the one for your workload, such as web APIs. MIT.
+  left_out:
+  - id
 - id: golang-skills
   name: cc-skills-golang
   kind: collection
@@ -2576,7 +2577,7 @@ tools:
   runs_on_user_machine: false
   verdict: recommended
   use_when: Postgres schema or query work, on Supabase or elsewhere.
-  notes: Guidance only; the `supabase` plugin connects to a live project. MIT.
+  notes: Guidance only; the supabase plugin connects to a live project. MIT.
 - id: pg-aiguide
   name: pg-aiguide
   kind: plugin
@@ -2680,7 +2681,7 @@ tools:
   - databases
   maintainer: vendor
   author: Prisma
-  summary: Prisma CLI, client API, database setup, driver adapters and version upgrades.
+  summary: Prisma tooling, client API, new databases, driver adapters and version upgrades.
   context_cost: low
   file_impact: none
   paid: false
@@ -2705,8 +2706,8 @@ tools:
   runs_on_user_machine: false
   verdict: recommended
   use_when: The project runs on AWS.
-  notes: aws-core checks shell and AWS calls to catch leaked private values. Add aws-agents or aws-data-analytics only when
-    needed. Apache 2.0; AWS usage is billed.
+  notes: aws-core checks commands and AWS calls to catch leaked private values. Use aws-agents or aws-data-analytics only
+    when needed. Apache 2.0; AWS usage is billed.
 - id: azure-skills
   name: Azure skills
   kind: plugin
@@ -2741,7 +2742,7 @@ tools:
   runs_on_user_machine: false
   verdict: cherry-pick
   use_when: The project uses a specific Google Cloud product.
-  notes: More than 240 skills; add one plugin per product. Apache 2.0.
+  notes: More than 240 skills; choose one plugin per product. Apache 2.0.
 - id: hashicorp-skills
   name: HashiCorp skills
   kind: plugin
@@ -2804,7 +2805,7 @@ tools:
   runs_on_user_machine: false
   verdict: recommended
   use_when: Monitoring runs on Grafana or Grafana Cloud.
-  notes: Start with grafana-core; add lgtm, k6 or plugins as needed. Apache 2.0.
+  notes: Start with grafana-core; the others are for specific products. Apache 2.0.
 - id: datadog-skills
   name: Datadog skills
   kind: plugin
@@ -2812,7 +2813,7 @@ tools:
   - cloud
   maintainer: vendor
   author: Datadog
-  summary: Datadog agent setup, APM, logs, monitors, LLM observability and cloud integrations.
+  summary: Datadog agent configuration, APM, logs, monitors, LLM observability and cloud integrations.
   requires:
   - a Datadog account
   context_cost: medium
@@ -3065,7 +3066,7 @@ tools:
   runs_on_user_machine: false
   verdict: situational
   use_when: Docs or tasks live in Notion and you prefer a CLI to the MCP server.
-  notes: MIT. The Notion MCP plugin is in the official marketplace as `notion`.
+  notes: MIT. Anthropic's official directory also lists a Notion MCP plugin.
 - id: stitch-skills
   name: Stitch skills (Google Labs)
   kind: skill
@@ -3160,15 +3161,15 @@ tools:
   author: AgriciDaniel
   summary: 'SEO suite: technical audits, content quality, schema, local SEO, hreflang and AI-search visibility.'
   requires:
-  - Python 3.11+
-  - Node
+  - a recent Python (3.11 or later)
+  - the Node runtime
   context_cost: medium
   file_impact: own-folder
   paid: optional
   runs_on_user_machine: false
   verdict: situational
   use_when: SEO is a main workstream, not a one-off check.
-  notes: Adds automatic guard checks. Without Google API access its Core Web Vitals are lab estimates; DataForSEO features
+  notes: Runs guard checks automatically. Without Google API access its Core Web Vitals are lab estimates; DataForSEO features
     are billed. For one task, take seo-audit from marketingskills. MIT.
 - id: claude-ads
   name: Claude Ads
@@ -3202,7 +3203,7 @@ tools:
   use_when: Publishing or growing a mobile app.
   notes: From the maker of the Appeeky data service. MIT.
 - id: pm-skills
-  name: PM Skills Marketplace
+  name: PM Skills
   kind: collection
   categories:
   - business
@@ -3215,7 +3216,7 @@ tools:
   runs_on_user_machine: false
   verdict: cherry-pick
   use_when: Product discovery, PRDs or roadmap work.
-  notes: Add one plugin at a time. MIT.
+  notes: Choose one plugin at a time. MIT.
 - id: google-workspace-cli
   name: Google Workspace CLI
   kind: cli
@@ -3223,14 +3224,14 @@ tools:
   - automation
   maintainer: community
   author: googleworkspace
-  summary: Command-line access to Gmail, Drive, Docs, Sheets, Calendar and Chat, with a skill for each service.
+  summary: Gmail, Drive, Docs, Sheets, Calendar and Chat from the command line, with a skill for each service.
   requires:
-  - a Google account with API access set up
+  - a Google account with API access
   context_cost: low
   file_impact: none
   paid: false
   runs_on_user_machine: true
   verdict: situational
-  use_when: Scripts or agents that work with Google Workspace from a terminal.
+  use_when: Scripts or agents that work with Google Workspace.
   notes: The repository describes itself as a community CLI. It can send mail and change files, so grant the narrowest scopes.
     Apache 2.0.
