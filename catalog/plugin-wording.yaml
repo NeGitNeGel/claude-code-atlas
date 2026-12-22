@@ -135,6 +135,7 @@ agent-browser:
 antfu-skills:
   summary: Skills for Vite, Vitest, Nuxt, Nitro, UnoCSS, VitePress and workspaces, plus the author's own conventions.
 dotnet-skills:
+  id: csharp-skills
   summary: 98 skills in 16 plugins for C#, web APIs, Blazor, MAUI, MSBuild, diagnostics, testing and upgrades.
   notes: Start with the core plugin, then choose only the one for your workload, such as web APIs. MIT.
 mongodb-skills:
