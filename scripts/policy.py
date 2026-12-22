@@ -11,14 +11,18 @@ import re
 
 RULES = [
     (r"(?i)\b(un|re)?install\w*", "install wording"),
-    (r"\b(npm|npx|pnpm|pnpx|yarn|bun|bunx|pip|pipx|uv|uvx|brew|cargo|composer|curl|wget|bash|zsh|sh|sudo|winget|docker)\b"
-     r"|\bDocker\b|\brm -rf\b|\bgit (clone|pull|push)\b", "a shell command or package manager"),
+    (r"(?i)\b(npm|npx|pnpm|pnpx|yarn|bun|bunx|pip|pipx|uv|uvx|brew|cargo|composer|curl|wget|bash|zsh|sh|sudo|winget|docker|homebrew|conda|nuget)\b"
+     r"|\brm -rf\b|\bgit (clone|pull|push)\b", "a shell command or package manager"),
     (r"\bclaude (plugin|mcp|-p)\b|(?<![\w/.<])/[a-z][\w-]*(:[\w-]+)?(?![\w/])", "a Claude Code command"),
     (r"(?i)(?<![a-z])(settings?|credentials?|secrets?|passwords?|api keys?|keys?|tokens?|cookies?|oauth|hook(s|ed)?|subagents?)(?![a-z])",
      "settings, credentials, hooks or agents"),
     (r"\b(Session(Start|End)|(Pre|Post)ToolUse|UserPromptSubmit)\b", "a hook name"),
     (r"(?i)\b(claude|agents|gemini|skill|readme|changelog|license)\.md\b|\b(package|settings|app|plugin)\.json\b"
      r"|(?<!\w)\.(mcp|env|claude|git|npmrc|ssh)\b|~/", "a settings or agent file"),
+    (r"(?i)\bdownload\w*|\b(gh|dotnet|powershell|xcodebuild)\b|\b(shell|slash) commands?\b|`(gh|dotnet)`",
+     "wording that reads as a setup step"),
+    (r"(?<!\w)[Aa]dd(ing|s)? (one|only|single|the whole) [^.]*\b(plugins?|skills?|set|components|workflows)\b",
+     "wording that reads as a setup step"),
     (r"(?<![\w-])--[a-z][\w-]+", "a command option"),
     (r"\$\{?\w+|&#?\w+;", "a variable or character code"),
     (r"(?i)https?://|\b[\w-]+\.(com|io|ai|dev|sh|app|org|net|co|so|me|gg|xyz|cloud|tech|run|tv|js|top)\b",

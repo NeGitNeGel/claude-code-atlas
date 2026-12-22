@@ -231,7 +231,7 @@ def write_bundled(data: dict, kits: list[dict]) -> None:
     header = "# Generated from the Claude Code Atlas catalog. Do not edit.\n"
     files = {
         "catalog.yaml": (
-            header + "# `left_out` lists details that are only on the tool's Atlas page.\n",
+            header + "# left_out lists details that are only on the tool's Atlas page.\n",
             {
                 "meta": data["meta"],
                 "categories": dict(BUNDLED_CATEGORY.get(c, (c, title)) for c, title in data["categories"].items()),

@@ -1,6 +1,6 @@
 {
   "name": "stack-atlas",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Pick, justify and audit the plugins, skills and MCP servers a project needs, using the Claude Code Atlas catalog and decision framework.",
   "author": {
     "name": "NeGitNeGel"

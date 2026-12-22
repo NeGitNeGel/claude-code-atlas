@@ -67,3 +67,7 @@
 - Source links and evidence are on each tool's Atlas page; `bootstrap` and `audit` name the tool, its maker and that page.
 - `audit` lists what is active from the session and the user instead of running commands, and leaves removals to the user.
 - The validator checks every plugin file for the wording the directory refuses.
+
+## 1.2.1 — 2026-12-22
+
+- Bundled catalog: reworded the remaining phrases that read as setup steps or match a package manager's name, such as "UV" in a 3D-modelling description. The check now ignores letter case.

@@ -7,6 +7,8 @@
 # The full text always stays in catalog.yaml and on the Atlas pages.
 
 
+
+
 find-skills:
   summary: Searches a public skills directory and ranks results by use, source reputation and stars before suggesting one.
 claude-code-setup:
@@ -18,23 +20,24 @@ hookify:
 ponytail:
   avoid_when: Cloud sessions, non-interactive runs and the VS Code chat panel — it does not run there.
 caveman:
-  avoid_when: Its rules add to every turn's input to shorten the output, and replies get harder to read.
+  avoid_when: Its rules lengthen every turn's input to shorten the output, and replies get harder to read.
 rtk:
   name: RTK
+  summary: Routes the agent's command output through a proxy that compresses it before the model reads it.
 claude-mem:
   summary: Records what Claude does throughout a session, compresses it with an observer model into a local SQLite store, and injects relevant memories into later sessions.
   avoid_when: Short or one-off projects, cloud sessions, or when the project's own docs already carry the context.
   requires:
-  - Node 20.19+ or 22.12+
+  - a recent Node runtime (20.19 or 22.12 and later)
   - a local background worker service
   notes: Runs automatically on nine session events, including every tool call. The observer model runs on a 30-day trial, then uses your own Anthropic plan or a paid provider. Stores data in your home folder. Anonymous telemetry is on by default and can be switched off.
 lsp-plugins:
-  use_when: Any project in one of those languages; add only the project's own languages.
+  use_when: Any project in one of those languages; choose only the project's own languages.
 strix:
-  summary: Multi-agent penetration testing in a container sandbox; validates every finding with a working proof of concept.
+  summary: Multi-agent penetration testing in an isolated sandbox; validates every finding with a working proof of concept.
   requires:
-  - a container runtime
-  - Python 3.12+
+  - an isolated container environment
+  - a recent Python (3.12 or later)
   - separate paid LLM API access
 cloudflare:
   summary: Remote servers with account sign-in, split by product area (Workers, DNS, R2…).
@@ -43,10 +46,11 @@ frontend-design:
 ui-craft:
   avoid_when: Another anti-slop design skill is already in use — the rule sets overlap.
   notes: Also registers an MCP server and can keep design memory in its own folder. Much smaller user base than Impeccable.
+  summary: Design-engineering skill with anti-slop rules, a craft checklist, 25 actions (build, animate, review, polish, audit), two review agents and an MCP quality-gate server.
 taste-skill:
   avoid_when: Same job as Impeccable or Hallmark with conflicting rules — use one design skill.
 open-design:
-  avoid_when: Adding the whole set — hundreds of skills land in the project.
+  avoid_when: Taking the whole set — hundreds of skills land in the project.
 taste-extractor:
   summary: Reverse-engineers a website's colours, type and spacing and the reasons behind them.
   notes: Writes a section into project memory.
@@ -54,22 +58,31 @@ ai-website-cloner:
   summary: Rebuilds a site from its address as a Next app.
 twentyfirst-mcp:
   author: 21st
-  summary: Search 12,000+ React/Tailwind components and add them to the project.
-  notes: Needs an account with API access; adding components requires a membership.
+  summary: Search 12,000+ React/Tailwind components and place them in the project.
+  notes: Needs an account with API access; using components requires a membership.
 gamedev-agent-skills:
-  use_when: Every game project — add the router and your engine only.
+  use_when: Every game project — use the router and your engine only.
 unreal-engine-skills:
   summary: Workflows for driving the Unreal Editor over MCP, plus automatic detection of Unreal projects when a session starts.
   requires:
   - Unreal Editor running with ModelContextProtocol and AllToolsets plugins
-  - a Unix-style shell
+  - a Unix-style environment
 threejs-game-skills:
   use_when: Browser games in Three.
 claude-code-game-studios:
   summary: A game-studio project template — 49 agents, 75 skills, 15 automatic rules, 62 document templates; Web, Godot, Unity, Unreal.
   notes: Its automatic rules can block commits; it also denies force-pushes, recursive deletes and reading private files.
+  avoid_when: An existing project — it is a template, not an extension.
+  requires:
+  - Git
+  - Python
 godogen:
   summary: Describe a game; it publishes a fresh repo (Godot, Bevy, Babylon or Three) where the agent builds, generates assets and checks the result.
+  requires:
+  - Engine toolchain
+  - Python
+  - Blender recommended
+  - NVIDIA GPU or paid APIs for assets
 expo:
   summary: Expo skills and the Expo MCP together — build, upgrade, web-to-native, native modules, EAS build/update/submit.
   notes: Needs an Expo sign-in. EAS Build and TestFlight are paid steps; local builds are free; iOS needs a Mac.
@@ -79,7 +92,7 @@ windsor-ai:
 composio:
   use_when: Many app integrations through one account.
 knowledge-work-plugins:
-  use_when: Add only the function you work in.
+  use_when: Choose only the function you work in.
 everything-claude-code:
   summary: 72 agents, 328 skills, automatic rules, memory and AgentShield scanning.
   avoid_when: Superpowers is in use — two full methodologies conflict.
@@ -98,25 +111,32 @@ claude-md-management:
 gstack:
   use_when: A solo builder wants one opinionated end-to-end process and no other methodology is in use.
   notes: Runs automatically at session start. Telemetry is opt-in, while the update check and second-model reviews are on by default. MIT.
+  requires:
+  - Git
+  - a separate JavaScript runtime (named on its Atlas page)
 planning-with-files:
   avoid_when: Superpowers is in use — it already writes plans to files.
   notes: Runs on every prompt and most tool calls to re-read the plan. Writes planning files into the project. MIT.
 skillspector:
-  summary: Scans an agent skill for prompt injection, hidden commands and excess permissions before you add it.
-  use_when: Before adding any community skill, or in CI for a repository that ships skills.
+  summary: Scans an agent skill for prompt injection, hidden commands and excess permissions before you use it.
+  use_when: Before using any community skill, or in CI for a repository that ships skills.
   notes: Static analysis can run offline. The optional LLM pass needs a provider account and sends file contents to it. Apache 2.0.
+  requires:
+  - a recent Python (3.12 or later)
 vercel-agent-skills:
   summary: React and Next performance rules, composition patterns, view transitions and a web interface guidelines review.
   use_when: Any React or Next project.
 agent-browser:
   summary: Browser CLI built for agents, with compact page snapshots and skills that match its version.
   requires:
-  - Node
-  - Chrome for Testing (downloaded during setup)
+  - the Node runtime
+  - its own copy of Chrome
+  use_when: Repeated browser checks or exploratory QA without an MCP server.
 antfu-skills:
-  summary: Skills for Vite, Vitest, Nuxt, Nitro, UnoCSS, VitePress and package management, plus the author's own conventions.
+  summary: Skills for Vite, Vitest, Nuxt, Nitro, UnoCSS, VitePress and workspaces, plus the author's own conventions.
 dotnet-skills:
   summary: 98 skills in 16 plugins for C#, web APIs, Blazor, MAUI, MSBuild, diagnostics, testing and upgrades.
+  notes: Start with the core plugin, then choose only the one for your workload, such as web APIs. MIT.
 mongodb-skills:
   summary: Schema design, query tuning, connection tuning, Atlas Search and natural-language queries.
 pulumi-skills:
@@ -128,17 +148,18 @@ drawio-skill:
   notes: jgraph, the maker of drawio, publishes its own plugin; compare first. MIT.
 archify:
   requires:
-  - Node
+  - the Node runtime
 remotion:
   requires:
-  - Node
+  - the Node runtime
 cc-safety-net:
   requires:
-  - Node
+  - the Node runtime
   notes: 'Checks every tool call but adds no text unless it blocks something. A guard, not a sandbox: the author documents known bypasses. MIT.'
 playwright-cli:
   requires:
-  - Node
+  - the Node runtime
+  summary: Browser automation through commands with an on-demand skill, instead of an always-loaded MCP server.
 ghost-editor:
   requires:
   - HyperFrames
@@ -146,26 +167,27 @@ ghost-editor:
 blender-mcp:
   requires:
   - Blender
-  - Python tooling
-  notes: Can execute arbitrary Python inside Blender.
+  - Python
+  notes: Can run arbitrary Python inside Blender.
 godot-ai:
   requires:
   - Godot 4.7+
-  - Python tooling
+  - Python
 unity-mcp:
   requires:
   - Unity 2021.3 LTS+
-  - Python 3.10+
+  - a recent Python (3.10 or later)
+  use_when: Unity projects. Unity's own MCP, part of Unity AI Assistant, is the official alternative.
 universal-modder:
   requires:
   - Git
-  - Python 3.10+
+  - a recent Python (3.10 or later)
   - FFmpeg
   - fal account or local ComfyUI
-  notes: Can take over mouse and keyboard and add mod loaders (asks first); refuses anti-cheat and DRM work; multi-agent runs multiply usage.
+  notes: Can take over mouse and keyboard and put mod loaders in place (asks first); refuses anti-cheat and DRM work; multi-agent runs multiply usage.
 cloudflare-security-audit:
   requires:
-  - Node 18+
+  - the Node runtime (18 or later)
   - Git
   notes: 'Slow and heavy on usage by design: about 40 minutes for one small repository. MIT.'
 resend-skills:
@@ -178,7 +200,7 @@ aws-agent-toolkit:
   requires:
   - an AWS account
   - Python
-  notes: aws-core checks shell and AWS calls to catch leaked private values. Add aws-agents or aws-data-analytics only when needed. Apache 2.0; AWS usage is billed.
+  notes: aws-core checks commands and AWS calls to catch leaked private values. Use aws-agents or aws-data-analytics only when needed. Apache 2.0; AWS usage is billed.
 huggingface-skills:
   requires:
   - a Hugging Face account
@@ -191,17 +213,22 @@ stitch-skills:
   - a Stitch account
 claude-seo:
   requires:
-  - Python 3.11+
-  - Node
-  notes: Adds automatic guard checks. Without Google API access its Core Web Vitals are lab estimates; DataForSEO features are billed. For one task, take seo-audit from marketingskills. MIT.
+  - a recent Python (3.11 or later)
+  - the Node runtime
+  notes: Runs guard checks automatically. Without Google API access its Core Web Vitals are lab estimates; DataForSEO features are billed. For one task, take seo-audit from marketingskills. MIT.
 google-workspace-cli:
   requires:
-  - a Google account with API access set up
+  - a Google account with API access
+  summary: Gmail, Drive, Docs, Sheets, Calendar and Chat from the command line, with a skill for each service.
+  use_when: Scripts or agents that work with Google Workspace.
 headroom:
-  summary: Local proxy that compresses tool outputs, logs, JSON and files before they reach the model; Claude Code is launched through it.
+  summary: Local proxy that compresses tool outputs, logs, JSON and files before they reach the model; Claude Code runs behind it.
   notes: All model traffic passes through a local proxy. Savings figures are the author's own; no independent test yet. Its learn command writes to project memory, optional Serena is added to Claude's user-level configuration, and anonymous telemetry is on by default and can be switched off.
+  avoid_when: Prose-heavy or already-compact work, or cases where every request must reach Anthropic unmodified.
+  requires:
+  - a recent Python (3.11 or later)
 task-observer:
-  notes: Its long core skill loads every session, plus a backlog scan that grows with open observations. Setup asks for a block in project memory and writes observation logs to a folder you choose. License CC BY 4.0.
+  notes: Its long core skill loads every session, plus a backlog scan that grows with open observations. It asks for a block in project memory and writes observation logs to a folder you choose. License CC BY 4.0.
 graphify:
   notes: Writes a section into project memory and runs automatically before tool calls; document extraction sends file contents to the model.
 backend-design:
@@ -211,9 +238,9 @@ stripe:
 impeccable:
   notes: Writes product and design notes into the project; its main skill stays in context once loaded.
 theme-factory:
-  notes: Ships inside the example-skills plugin, which adds 12 skills at once; on-demand skills cost little until used. Apache 2.0.
+  notes: Ships inside the example-skills plugin, a bundle of 12 skills; on-demand skills cost little until used. Apache 2.0.
 hyperframes:
-  notes: Add only the workflows you need, not all of them.
+  notes: Choose only the workflows you need, not all of them.
 shopify-ai-toolkit:
   notes: Can change the live store when mutations are allowed — try a development store first. Sends telemetry automatically.
 databricks:
@@ -221,26 +248,65 @@ databricks:
 addyosmani-agent-skills:
   notes: Pick skills by name; the full set overlaps with Superpowers. MIT.
 context-mode:
-  notes: Intercepts shell, read, search, fetch, write and edit calls. Savings figures are the author's own; no independent test found. Elastic License 2.0, not open source in the OSI sense; the hosted Gateway is a separate paid service.
+  notes: 'Intercepts most tool calls: commands, reading, searching, web access, writing and editing. Savings figures are the author''s own; no independent test found. Elastic License 2.0, not open source in the OSI sense; the hosted Gateway is a separate paid service.'
 trailofbits-skills:
-  notes: Add single plugins, never the set. The gh-cli and modern-python plugins intercept commands. CC BY-SA 4.0.
+  notes: Choose single plugins, never the set. Its GitHub and Python plugins intercept commands. CC BY-SA 4.0.
 open-code-review:
   notes: The delegate skill uses Claude's own model; the standalone CLI needs a model provider account. Apache 2.0.
 laravel-boost:
-  notes: Setup writes guideline and skill files into the project. MIT.
+  notes: Writes guideline and skill files into the project. MIT.
 wordpress-agent-skills:
   notes: Choose skills by task.
 redis-skills:
   notes: The plugin includes a documentation MCP server; the skills alone do not. MIT.
 google-skills:
-  notes: More than 240 skills; add one plugin per product. Apache 2.0.
+  notes: More than 240 skills; choose one plugin per product. Apache 2.0.
 grafana-skills:
-  notes: Start with grafana-core; add lgtm, k6 or plugins as needed. Apache 2.0.
+  notes: Start with grafana-core; the others are for specific products. Apache 2.0.
 datadog-skills:
   notes: Large set (about 100 skills); prefer single skills. MIT.
+  summary: Datadog agent configuration, APM, logs, monitors, LLM observability and cloud integrations.
 last30days:
   notes: Several sources work without an account. Searching as a logged-in user is optional and uses your browser session; decline it unless you need it. A preview mode shows what a run would read. MIT.
 academic-research-skills:
   notes: 'CC BY-NC 4.0: non-commercial use only. Runs some checks automatically. Check your institution''s and journal''s AI policy.'
 pm-skills:
-  notes: Add one plugin at a time. MIT.
+  notes: Choose one plugin at a time. MIT.
+  name: PM Skills
+github:
+  avoid_when: GitHub's own command-line tool is available and signed in — it does the same with no always-loaded tools.
+ui-ux-pro-max:
+  requires:
+  - Python
+motionclone:
+  avoid_when: It expects a Codex login and a Windows command prompt; not made for Claude Code.
+yt-dlp:
+  summary: Saves video and audio from YouTube and many other sites.
+ace-step:
+  requires:
+  - GPU recommended (runs under 4 GB VRAM; 24 GB+ for best quality)
+  - Python 3.11 or 3.12
+audio2face:
+  use_when: Speaking 3D characters. No Claude MCP or skill exists; it is configured on the engine side.
+xcodebuildmcp:
+  summary: Build, test, run, debug and UI-automate iOS/macOS apps through tools instead of raw build output.
+marketingskills:
+  notes: Strong picks are copywriting (diagnoses the brief, keeps claims supportable), marketing-psychology (biases and persuasion, with an honesty check) and schema (JSON-LD and rich-result eligibility). The skills cross-reference each other, so a few extra may be suggested. Overlaps with Anthropic's Marketing plugin; keep one as the default. Writes into the project's skills folder. MIT.
+rapier:
+  summary: 2D/3D physics in Rust, usable from JavaScript and TypeScript.
+mattpocock-skills:
+  notes: 'Good single picks: grill-me, diagnosing-bugs, handoff. Listed in Anthropic''s official directory. MIT.'
+getsentry-skills:
+  notes: Some skills encode Sentry's house conventions. Separate from the sentry monitoring plugin. Apache 2.0.
+clerk-skills:
+  summary: 'Clerk authentication by framework: configuration, custom UI, organisations, billing, webhooks and migration.'
+auth0-skills:
+  summary: Brings Auth0 login to web, mobile and API projects following the vendor's current SDKs.
+supabase-agent-skills:
+  notes: Guidance only; the supabase plugin connects to a live project. MIT.
+prisma-skills:
+  summary: Prisma tooling, client API, new databases, driver adapters and version upgrades.
+notion-skills:
+  notes: MIT. Anthropic's official directory also lists a Notion MCP plugin.
+blender-skills:
+  summary: 94 Blender skills — modelling, texture mapping, rigging, animation, export to Unity/Unreal/Godot.
