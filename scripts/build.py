@@ -207,6 +207,9 @@ def bundled_tool(tool: dict, wording: dict) -> dict:
             left_out.append(field)
         else:
             out[field] = value
+    missing = {"id", "name", "summary", "verdict", "categories"} - out.keys()
+    if missing:
+        raise SystemExit(f"{tool['id']}: add plain wording for {sorted(missing)} in catalog/plugin-wording.yaml")
     if left_out:
         out["left_out"] = left_out
     return out

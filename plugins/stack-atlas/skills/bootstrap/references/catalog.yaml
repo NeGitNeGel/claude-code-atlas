@@ -2431,7 +2431,8 @@ tools:
   verdict: recommended
   use_when: WordPress plugins, themes or block development.
   notes: Choose skills by task.
-- name: .NET skills
+- id: csharp-skills
+  name: .NET skills
   kind: collection
   categories:
   - languages
@@ -2445,8 +2446,6 @@ tools:
   verdict: recommended
   use_when: .NET and C# projects.
   notes: Start with the core plugin, then choose only the one for your workload, such as web APIs. MIT.
-  left_out:
-  - id
 - id: golang-skills
   name: cc-skills-golang
   kind: collection
