@@ -1,6 +1,6 @@
 # Data analysis and documents
 
-<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-22 · [how verdicts are decided](../decision-framework.md)</sub>
+<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-23 · [how verdicts are decided](../decision-framework.md)</sub>
 
 | Tool | Verdict | Kind | Context cost | Writes to |
 | --- | --- | --- | --- | --- |

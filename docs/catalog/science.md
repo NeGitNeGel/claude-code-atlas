@@ -1,12 +1,37 @@
 # Science and academic research
 
-<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-22 · [how verdicts are decided](../decision-framework.md)</sub>
+<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-23 · [how verdicts are decided](../decision-framework.md)</sub>
 
 | Tool | Verdict | Kind | Context cost | Writes to |
 | --- | --- | --- | --- | --- |
+| [Manim skills](#manim-skills) | 🔵 recommended | skill | low | none |
 | [Academic Research Skills](#academic-research-skills) | 🟡 situational | plugin | medium | own folder |
 | [Google DeepMind science skills](#google-deepmind-science-skills) | 🧺 cherry-pick | collection | low | none |
 | [Scientific Agent Skills (K-Dense)](#scientific-agent-skills-k-dense) | 🧺 cherry-pick | collection | medium | none |
+| [Manim Community](#manim-community) | 📦 dependency | library | low | project files |
+
+### Manim skills
+
+🔵 recommended · skill · community (adithya-s-k) · ★ 1.5k (2026-12)
+
+Three skills for maths and science animation: planning the scenes, then writing Manim code for either Manim Community or ManimGL.
+
+| | |
+| --- | --- |
+| Use when | Maths, physics or algorithm explainers in the 3Blue1Brown style. |
+| Context cost | low |
+| Writes to | none |
+| Paid | no |
+| Needs your own machine | no |
+| Requires | Manim, FFmpeg |
+| Notes | Manim Community and ManimGL are not compatible; pick one before writing code. MIT. |
+| Source | <https://github.com/adithya-s-k/manim_skill> |
+
+```text
+npx skills add adithya-s-k/manim_skill
+```
+
+<sub>Evidence: [1](https://github.com/adithya-s-k/manim_skill)</sub>
 
 ### Academic Research Skills
 
@@ -74,3 +99,26 @@ npx skills add K-Dense-AI/scientific-agent-skills --skill scanpy biopython -a cl
 ```
 
 <sub>Evidence: [1](https://github.com/K-Dense-AI/scientific-agent-skills)</sub>
+
+### Manim Community
+
+📦 dependency · library · community (Manim Community) · ★ 44.7k (2026-12)
+
+Python engine for precise mathematical animation: equations, graphs and geometry rendered to video.
+
+| | |
+| --- | --- |
+| Use when | The video explains maths, physics or algorithms. |
+| Context cost | low |
+| Writes to | **project files** |
+| Paid | no |
+| Needs your own machine | no |
+| Requires | Python 3.11+, FFmpeg |
+| Notes | Formulas also need a LaTeX distribution. 3Blue1Brown's own version is a separate, incompatible project (3b1b/manim). MIT. |
+| Source | <https://github.com/ManimCommunity/manim> |
+
+```text
+pip install manim
+```
+
+<sub>Evidence: [1](https://github.com/ManimCommunity/manim)</sub>

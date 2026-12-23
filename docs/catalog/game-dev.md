@@ -1,6 +1,6 @@
 # Game development
 
-<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-22 · [how verdicts are decided](../decision-framework.md)</sub>
+<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-23 · [how verdicts are decided](../decision-framework.md)</sub>
 
 | Tool | Verdict | Kind | Context cost | Writes to |
 | --- | --- | --- | --- | --- |
@@ -131,7 +131,7 @@ Drives a live Blender — modelling, materials, scene inspection, viewport scree
 | Needs your own machine | yes |
 | Requires | Blender, uv |
 | Notes | Can execute arbitrary Python inside Blender. New installs use the package name mcp-for-blender. |
-| Source | <https://github.com/ahujasid/blender-mcp> |
+| Source | <https://github.com/ahujasid/mcp-for-blender> |
 
 ```text
 claude mcp add blender uvx mcp-for-blender

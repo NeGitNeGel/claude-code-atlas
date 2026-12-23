@@ -19,7 +19,7 @@
 
 meta:
   schema_version: 1
-  last_reviewed: "2026-12-22"
+  last_reviewed: "2026-12-23"
 
 categories:
   essentials: Essentials for any project
@@ -1520,7 +1520,7 @@ tools:
   categories: [3d, game-dev]
   maintainer: community
   author: Siddharth Ahuja
-  source: https://github.com/ahujasid/blender-mcp
+  source: https://github.com/ahujasid/mcp-for-blender
   summary: Drives a live Blender — modelling, materials, scene inspection, viewport screenshots, Poly Haven and Sketchfab assets, Python.
   install:
     - claude mcp add blender uvx mcp-for-blender
@@ -4384,6 +4384,140 @@ tools:
   notes: The repository describes itself as a community CLI. It can send mail and change files, so grant the narrowest scopes. Apache 2.0.
   evidence:
   - https://github.com/googleworkspace/cli
+
+- id: video-shotcraft
+  name: video-shotcraft
+  kind: skill
+  categories:
+  - video
+  - motion
+  maintainer: community
+  author: Vincentwei1021
+  source: https://github.com/Vincentwei1021/video-shotcraft
+  stars: 28.5k (2026-12)
+  summary: 'Product promo videos from your own app or web page with Remotion: real page captures, a library of shot recipes, beat sync and sound design.'
+  install:
+  - npx skills add Vincentwei1021/video-shotcraft
+  requires:
+  - Node.js
+  context_cost: medium
+  file_impact: project-files
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: A polished promo or launch film for a web or desktop product.
+  avoid_when: Projects committed to HyperFrames — it builds on Remotion.
+  notes: The main skill file is long and written in Chinese; the README is also in English and Turkish. Can publish finished videos to social platforms through Upload-Post, which needs its own API key; leave that unset unless you want it. Remotion has its own licence terms for companies. Apache 2.0.
+  evidence:
+  - https://github.com/Vincentwei1021/video-shotcraft
+
+- id: lemo-opuscar
+  name: Lemo-Opuscar
+  kind: plugin
+  categories:
+  - video
+  - motion
+  maintainer: community
+  author: Lemomo
+  source: https://github.com/lemomo-ai/lemo-opuscar
+  stars: 32.1k (2026-12)
+  summary: Short films made entirely in code in one of about a hundred ready visual styles, or a style of your own.
+  install:
+  - claude plugin marketplace add lemomo-ai/lemo-opuscar
+  - claude plugin install lemo-opuscar@lemolab
+  requires:
+  - Node.js 20+
+  - FFmpeg 7+
+  - Python 3.11+
+  context_cost: low
+  file_impact: project-files
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: A short film or explainer where the visual style matters most.
+  avoid_when: Editing footage you already have.
+  notes: On first use it downloads its library into your home folder, updates it on later runs and installs packages and a headless browser. Code is MIT; the guides and style prompts are CC BY-NC 4.0, so selling them or building them into a commercial product needs a separate licence. Films you make are yours.
+  evidence:
+  - https://github.com/lemomo-ai/lemo-opuscar
+
+- id: manim-skills
+  name: Manim skills
+  kind: skill
+  categories:
+  - video
+  - science
+  maintainer: community
+  author: adithya-s-k
+  source: https://github.com/adithya-s-k/manim_skill
+  stars: 1.5k (2026-12)
+  summary: 'Three skills for maths and science animation: planning the scenes, then writing Manim code for either Manim Community or ManimGL.'
+  install:
+  - npx skills add adithya-s-k/manim_skill
+  requires:
+  - Manim
+  - FFmpeg
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: Maths, physics or algorithm explainers in the 3Blue1Brown style.
+  notes: Manim Community and ManimGL are not compatible; pick one before writing code. MIT.
+  evidence:
+  - https://github.com/adithya-s-k/manim_skill
+
+- id: manim
+  name: Manim Community
+  kind: library
+  categories:
+  - video
+  - science
+  - libraries
+  maintainer: community
+  author: Manim Community
+  source: https://github.com/ManimCommunity/manim
+  stars: 44.7k (2026-12)
+  summary: 'Python engine for precise mathematical animation: equations, graphs and geometry rendered to video.'
+  install:
+  - pip install manim
+  requires:
+  - Python 3.11+
+  - FFmpeg
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: dependency
+  use_when: The video explains maths, physics or algorithms.
+  notes: Formulas also need a LaTeX distribution. 3Blue1Brown's own version is a separate, incompatible project (3b1b/manim). MIT.
+  evidence:
+  - https://github.com/ManimCommunity/manim
+
+- id: librosa
+  name: librosa
+  kind: library
+  categories:
+  - audio
+  - libraries
+  maintainer: community
+  author: librosa team
+  source: https://github.com/librosa/librosa
+  stars: 10.4k (2026-12)
+  summary: 'Python library for audio and music analysis: tempo and beat tracking, onsets, spectrograms and pitch features.'
+  install:
+  - pip install librosa
+  requires:
+  - Python
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: dependency
+  use_when: Code has to analyse sound, for example cutting a video to the beat.
+  avoid_when: You need to generate music or speech — it only analyses and processes audio.
+  notes: ISC licence.
+  evidence:
+  - https://github.com/librosa/librosa
 
 unverified:
   - navbar gallery

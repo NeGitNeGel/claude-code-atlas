@@ -311,3 +311,13 @@ notion-skills:
   notes: MIT. Anthropic's official directory also lists a Notion MCP plugin.
 blender-skills:
   summary: 94 Blender skills — modelling, texture mapping, rigging, animation, export to Unity/Unreal/Godot.
+video-shotcraft:
+  requires:
+  - the Node runtime
+  notes: The main skill file is long and written in Chinese; the README is also in English and Turkish. Can publish finished videos to social platforms through Upload-Post, which needs its own account; leave that unused unless you want it. Remotion has its own licence terms for companies. Apache 2.0.
+lemo-opuscar:
+  requires:
+  - the Node runtime (20 or later)
+  - FFmpeg 7+
+  - a recent Python (3.11 or later)
+  notes: On first use it fetches its library into your home folder, updates it on later runs and adds packages and a headless browser. Code is MIT; the guides and style prompts are CC BY-NC 4.0, so selling them or building them into a commercial product needs a separate licence. Films you make are yours.

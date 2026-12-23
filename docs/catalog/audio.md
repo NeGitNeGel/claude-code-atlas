@@ -1,6 +1,6 @@
 # Voice, music and sound
 
-<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-22 · [how verdicts are decided](../decision-framework.md)</sub>
+<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-23 · [how verdicts are decided](../decision-framework.md)</sub>
 
 | Tool | Verdict | Kind | Context cost | Writes to |
 | --- | --- | --- | --- | --- |
@@ -12,6 +12,7 @@
 | [fal MCP](#fal-mcp) | 🟡 situational | mcp | medium | none |
 | [NVIDIA Audio2Face-3D](#nvidia-audio2face-3d) | 🟡 situational | library | low | none |
 | [Whisper](#whisper) | 🟡 situational | cli | low | none |
+| [librosa](#librosa) | 📦 dependency | library | low | project files |
 
 ### ElevenLabs
 
@@ -184,3 +185,27 @@ pip install openai-whisper
 ```
 
 <sub>Evidence: [1](https://github.com/openai/whisper)</sub>
+
+### librosa
+
+📦 dependency · library · community (librosa team) · ★ 10.4k (2026-12)
+
+Python library for audio and music analysis: tempo and beat tracking, onsets, spectrograms and pitch features.
+
+| | |
+| --- | --- |
+| Use when | Code has to analyse sound, for example cutting a video to the beat. |
+| Avoid when | You need to generate music or speech — it only analyses and processes audio. |
+| Context cost | low |
+| Writes to | **project files** |
+| Paid | no |
+| Needs your own machine | no |
+| Requires | Python |
+| Notes | ISC licence. |
+| Source | <https://github.com/librosa/librosa> |
+
+```text
+pip install librosa
+```
+
+<sub>Evidence: [1](https://github.com/librosa/librosa)</sub>

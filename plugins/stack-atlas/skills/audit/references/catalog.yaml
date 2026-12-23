@@ -2,7 +2,7 @@
 # left_out lists details that are only on the tool's Atlas page.
 meta:
   schema_version: 1
-  last_reviewed: '2026-12-22'
+  last_reviewed: '2026-12-23'
 categories:
   essentials: Essentials for any project
   context-efficiency: Context efficiency and output style
@@ -3234,3 +3234,108 @@ tools:
   use_when: Scripts or agents that work with Google Workspace.
   notes: The repository describes itself as a community CLI. It can send mail and change files, so grant the narrowest scopes.
     Apache 2.0.
+- id: video-shotcraft
+  name: video-shotcraft
+  kind: skill
+  categories:
+  - video
+  - motion
+  maintainer: community
+  author: Vincentwei1021
+  summary: 'Product promo videos from your own app or web page with Remotion: real page captures, a library of shot recipes,
+    beat sync and sound design.'
+  requires:
+  - the Node runtime
+  context_cost: medium
+  file_impact: project-files
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: A polished promo or launch film for a web or desktop product.
+  avoid_when: Projects committed to HyperFrames — it builds on Remotion.
+  notes: The main skill file is long and written in Chinese; the README is also in English and Turkish. Can publish finished
+    videos to social platforms through Upload-Post, which needs its own account; leave that unused unless you want it. Remotion
+    has its own licence terms for companies. Apache 2.0.
+- id: lemo-opuscar
+  name: Lemo-Opuscar
+  kind: plugin
+  categories:
+  - video
+  - motion
+  maintainer: community
+  author: Lemomo
+  summary: Short films made entirely in code in one of about a hundred ready visual styles, or a style of your own.
+  requires:
+  - the Node runtime (20 or later)
+  - FFmpeg 7+
+  - a recent Python (3.11 or later)
+  context_cost: low
+  file_impact: project-files
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: A short film or explainer where the visual style matters most.
+  avoid_when: Editing footage you already have.
+  notes: On first use it fetches its library into your home folder, updates it on later runs and adds packages and a headless
+    browser. Code is MIT; the guides and style prompts are CC BY-NC 4.0, so selling them or building them into a commercial
+    product needs a separate licence. Films you make are yours.
+- id: manim-skills
+  name: Manim skills
+  kind: skill
+  categories:
+  - video
+  - science
+  maintainer: community
+  author: adithya-s-k
+  summary: 'Three skills for maths and science animation: planning the scenes, then writing Manim code for either Manim Community
+    or ManimGL.'
+  requires:
+  - Manim
+  - FFmpeg
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: Maths, physics or algorithm explainers in the 3Blue1Brown style.
+  notes: Manim Community and ManimGL are not compatible; pick one before writing code. MIT.
+- id: manim
+  name: Manim Community
+  kind: library
+  categories:
+  - video
+  - science
+  - libraries
+  maintainer: community
+  author: Manim Community
+  summary: 'Python engine for precise mathematical animation: equations, graphs and geometry rendered to video.'
+  requires:
+  - Python 3.11+
+  - FFmpeg
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: dependency
+  use_when: The video explains maths, physics or algorithms.
+  notes: Formulas also need a LaTeX distribution. 3Blue1Brown's own version is a separate, incompatible project (3b1b/manim).
+    MIT.
+- id: librosa
+  name: librosa
+  kind: library
+  categories:
+  - audio
+  - libraries
+  maintainer: community
+  author: librosa team
+  summary: 'Python library for audio and music analysis: tempo and beat tracking, onsets, spectrograms and pitch features.'
+  requires:
+  - Python
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: dependency
+  use_when: Code has to analyse sound, for example cutting a video to the beat.
+  avoid_when: You need to generate music or speech — it only analyses and processes audio.
+  notes: ISC licence.

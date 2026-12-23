@@ -117,6 +117,12 @@ kits:
       add: [remotion]
     - when: Generated imagery
       add: [fal]
+    - when: Maths, physics or algorithm topics
+      add: [manim-skills, manim]
+    - when: A promo film for a web or desktop product, built on Remotion
+      add: [video-shotcraft]
+    - when: The visual style matters more than the engine
+      add: [lemo-opuscar]
 
 - id: shopify-store
   name: Shopify store

@@ -273,6 +273,9 @@ Animated product or explainer videos made from code.
 
 - The team writes React and prefers it → Remotion
 - Generated imagery → fal MCP
+- Maths, physics or algorithm topics → Manim skills, Manim Community
+- A promo film for a web or desktop product, built on Remotion → video-shotcraft
+- The visual style matters more than the engine → Lemo-Opuscar
 
 <details><summary>Copy-paste install commands</summary>
 
