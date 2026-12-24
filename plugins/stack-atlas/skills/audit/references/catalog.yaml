@@ -3359,5 +3359,6 @@ tools:
   use_when: A team on Google Cloud that wants one shared index across many or large repositories.
   avoid_when: A single developer or a small project — the built-in search or a local graph tool is simpler and costs nothing
     to host.
-  left_out:
-  - notes
+  notes: Spanner is billed by Google Cloud; the shared setup uses an Enterprise edition instance. The local Spanner Omni route
+    is meant for trying it out and has its own edition terms. Derived from CodeGraph; the savings figures Google publishes
+    come from its own tests. MIT.
