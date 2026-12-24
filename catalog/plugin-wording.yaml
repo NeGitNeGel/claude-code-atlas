@@ -321,3 +321,8 @@ lemo-opuscar:
   - FFmpeg 7+
   - a recent Python (3.11 or later)
   notes: On first use it fetches its library into your home folder, updates it on later runs and adds packages and a headless browser. Code is MIT; the guides and style prompts are CC BY-NC 4.0, so selling them or building them into a commercial product needs a separate licence. Films you make are yours.
+spannercg:
+  requires:
+  - a recent Node runtime (22.16 or later)
+  - a Cloud Spanner instance or a local Spanner Omni container
+  notes: Spanner is billed by Google Cloud; the shared setup uses an Enterprise edition instance. The local Spanner Omni route is meant for trying it out and has its own edition terms. Derived from CodeGraph; Google's token savings figures are its own tests. MIT.

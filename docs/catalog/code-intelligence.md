@@ -1,6 +1,6 @@
 # Code intelligence (language servers, codebase graphs)
 
-<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-23 · [how verdicts are decided](../decision-framework.md)</sub>
+<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-24 · [how verdicts are decided](../decision-framework.md)</sub>
 
 | Tool | Verdict | Kind | Context cost | Writes to |
 | --- | --- | --- | --- | --- |
@@ -8,6 +8,7 @@
 | [Language server plugins (11 languages)](#language-server-plugins-11-languages) | 🔵 recommended | plugin | low | none |
 | [Archify](#archify) | 🟡 situational | skill | low | own folder |
 | [Graphify](#graphify) | 🟡 situational | skill | medium | settings / hooks / CLAUDE.md |
+| [SpannerCG](#spannercg) | 🟡 situational | plugin | low | settings / hooks / CLAUDE.md |
 
 ### Context7
 
@@ -100,3 +101,28 @@ pip install graphifyy && graphify install
 ```
 
 <sub>Evidence: [1](https://pypi.org/project/graphifyy/0.3.0/) · [2](https://github.com/Graphify-Labs/graphify)</sub>
+
+### SpannerCG
+
+🟡 situational · plugin · official vendor (Google Cloud) · ★ 3.5k (2026-12)
+
+One code graph shared by a whole team, held in Google Cloud Spanner: source, call paths and change impact in a single query.
+
+| | |
+| --- | --- |
+| Use when | A team on Google Cloud that wants one shared index across many or large repositories. |
+| Avoid when | A single developer or a small project — the built-in search or a local graph tool is simpler and costs nothing to host. |
+| Context cost | low |
+| Writes to | **settings / hooks / CLAUDE.md** |
+| Paid | yes |
+| Needs your own machine | no |
+| Requires | Node.js 22.16+, A Cloud Spanner instance or a local Spanner Omni container |
+| Notes | Spanner is billed by Google Cloud; the shared setup uses an Enterprise edition instance. The local Spanner Omni route is meant for trying it out and has its own edition terms. Derived from CodeGraph; Google's token savings figures are its own tests. MIT. |
+| Source | <https://github.com/cloudspannerecosystem/spannercg> |
+
+```text
+claude plugin marketplace add cloudspannerecosystem/spannercg
+claude plugin install spannercg@spannercg
+```
+
+<sub>Evidence: [1](https://github.com/cloudspannerecosystem/spannercg) · [2](https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner)</sub>

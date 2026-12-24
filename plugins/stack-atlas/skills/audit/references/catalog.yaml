@@ -2,7 +2,7 @@
 # left_out lists details that are only on the tool's Atlas page.
 meta:
   schema_version: 1
-  last_reviewed: '2026-12-23'
+  last_reviewed: '2026-12-24'
 categories:
   essentials: Essentials for any project
   context-efficiency: Context efficiency and output style
@@ -3339,3 +3339,25 @@ tools:
   use_when: Code has to analyse sound, for example cutting a video to the beat.
   avoid_when: You need to generate music or speech — it only analyses and processes audio.
   notes: ISC licence.
+- id: spannercg
+  name: SpannerCG
+  kind: plugin
+  categories:
+  - code-intelligence
+  maintainer: vendor
+  author: Google Cloud
+  summary: 'One code graph shared by a whole team, held in Google Cloud Spanner: source, call paths and change impact in a
+    single query.'
+  requires:
+  - a recent Node runtime (22.16 or later)
+  - a Cloud Spanner instance or a local Spanner Omni container
+  context_cost: low
+  file_impact: project-config
+  paid: true
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: A team on Google Cloud that wants one shared index across many or large repositories.
+  avoid_when: A single developer or a small project — the built-in search or a local graph tool is simpler and costs nothing
+    to host.
+  left_out:
+  - notes

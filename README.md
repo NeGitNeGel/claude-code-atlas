@@ -13,7 +13,7 @@ a decision framework, starter kits for common projects, and a plugin that applie
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/NeGitNeGel/claude-code-atlas/badge)](https://scorecard.dev/viewer/?uri=github.com/NeGitNeGel/claude-code-atlas)
 
 <!-- atlas:count -->
-**199 tools** · last reviewed **2026-12-23**
+**200 tools** · last reviewed **2026-12-24**
 <!-- /stack-atlas:count -->
 
 [Türkçe](README.tr.md)
@@ -72,7 +72,7 @@ The atlas answers a narrower question: **for the project in front of you, what i
 | --- | --- | --- |
 | [Essentials for any project](docs/catalog/essentials.md) | 16 | find-skills, claude-code-setup, Superpowers |
 | [Token efficiency and output style](docs/catalog/token-efficiency.md) | 7 | — |
-| [Code intelligence (language servers, codebase graphs)](docs/catalog/code-intelligence.md) | 4 | Context7, Language server plugins (11 languages) |
+| [Code intelligence (language servers, codebase graphs)](docs/catalog/code-intelligence.md) | 5 | Context7, Language server plugins (11 languages) |
 | [Code review, security and repo workflow](docs/catalog/code-quality.md) | 17 | security-guidance, Superpowers, code-review |
 | [Web apps, backends and deployment](docs/catalog/web.md) | 29 | Playwright, Vercel agent-skills, Web Quality Skills |
 | [Databases](docs/catalog/databases.md) | 9 | Supabase agent skills, Neon skills, MongoDB skills |

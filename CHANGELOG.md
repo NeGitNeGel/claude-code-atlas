@@ -72,7 +72,8 @@
 
 - Bundled catalog: reworded the remaining phrases that read as setup steps or match a package manager's name, such as "UV" in a 3D-modelling description. The check now ignores letter case.
 
-## 1.3.0 — 2026-12-23
+## 1.3.0 — 2026-12-24
 
-- Catalog: added video-shotcraft, Lemo-Opuscar, Manim skills, Manim Community and librosa (199 tools). The explainer-video kit offers the first four as optional additions where they fit.
+- Catalog: added video-shotcraft, Lemo-Opuscar, Manim skills, Manim Community and librosa. The explainer-video kit offers the first four as optional additions where they fit.
 - Blender MCP's source link follows the repository's new name.
+- Catalog: added Google Cloud's SpannerCG (200 tools).
