@@ -61,6 +61,12 @@ kits:
   add_if:
     - when: Pixel-art or 2D effects
       add: [pixelfx]
+    - when: Large outdoor 3D ground
+      add: [terrain3d]
+    - when: Diggable or destructible voxel terrain
+      add: [godot-voxel]
+    - when: Procedural materials
+      add: [material-maker]
     - when: Custom 3D assets
       add: [blender-mcp, blender-skills]
     - when: Music and sound

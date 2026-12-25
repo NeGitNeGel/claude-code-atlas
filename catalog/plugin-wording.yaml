@@ -326,3 +326,5 @@ spannercg:
   - a recent Node runtime (22.16 or later)
   - a Cloud Spanner instance or a local Spanner Omni container
   notes: Spanner is billed by Google Cloud; the shared setup uses an Enterprise edition instance. The local Spanner Omni route is meant for trying it out and has its own edition terms. Derived from CodeGraph; the savings figures Google publishes come from its own tests. MIT.
+meshoptimizer:
+  notes: The gltfpack tool is also published ready built. Keep the original models, since simplification loses detail. MIT.

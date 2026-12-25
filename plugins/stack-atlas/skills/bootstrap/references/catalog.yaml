@@ -2,7 +2,7 @@
 # left_out lists details that are only on the tool's Atlas page.
 meta:
   schema_version: 1
-  last_reviewed: '2026-12-24'
+  last_reviewed: '2026-12-25'
 categories:
   essentials: Essentials for any project
   context-efficiency: Context efficiency and output style
@@ -3362,3 +3362,188 @@ tools:
   notes: Spanner is billed by Google Cloud; the shared setup uses an Enterprise edition instance. The local Spanner Omni route
     is meant for trying it out and has its own edition terms. Derived from CodeGraph; the savings figures Google publishes
     come from its own tests. MIT.
+- id: jolt-physics
+  name: Jolt Physics
+  kind: library
+  categories:
+  - libraries
+  - game-dev
+  maintainer: community
+  author: Jorrit Rouwe
+  summary: Rigid body physics and collision detection library in C++, built to use many cores.
+  requires:
+  - A C++ toolchain
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: dependency
+  use_when: A C++ game or engine that needs 3D physics.
+  notes: Godot 4.4 and later include Jolt as a built-in physics engine, so nothing extra is needed there; the separate godot-jolt
+    extension is in maintenance mode. MIT.
+- id: terrain3d
+  name: Terrain3D
+  kind: library
+  categories:
+  - game-dev
+  - 3d
+  - libraries
+  maintainer: community
+  author: Tokisan Games
+  summary: 'Editable terrain system for Godot 4: sculpting, texture painting, foliage and levels of detail.'
+  requires:
+  - Godot 4
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: dependency
+  use_when: A Godot 3D game with large outdoor ground.
+  avoid_when: 2D games, or terrain that needs caves and overhangs — use a voxel tool.
+  notes: Added to a Godot project as an add-on; sculpting is done by hand in the editor. MIT.
+- id: godot-voxel
+  name: Voxel Tools for Godot
+  kind: library
+  categories:
+  - game-dev
+  - 3d
+  - libraries
+  maintainer: community
+  author: Zylann
+  summary: Voxel terrain for Godot 4, blocky or smooth, that can be edited while the game runs.
+  requires:
+  - Godot 4
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: dependency
+  use_when: A Godot game with diggable, destructible or endless terrain.
+  notes: Ships as an engine module or an extension; check which build matches your Godot version before starting. MIT.
+- id: effekseer
+  name: Effekseer
+  kind: app
+  categories:
+  - game-dev
+  maintainer: community
+  author: Effekseer Project
+  summary: Particle effect editor with runtimes that play the effects inside your game engine or application.
+  context_cost: low
+  file_impact: own-folder
+  paid: false
+  runs_on_user_machine: true
+  verdict: dependency
+  use_when: A game that needs hand-designed effects such as fire, magic or explosions.
+  notes: Effects are authored in the editor; the game needs the matching runtime or engine plug-in. MIT.
+- id: recast-navigation
+  name: Recast Navigation
+  kind: library
+  categories:
+  - libraries
+  - game-dev
+  maintainer: community
+  author: Recast Navigation
+  summary: Navigation mesh generation, pathfinding and crowd movement for games, in C++.
+  requires:
+  - A C++ toolchain
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: dependency
+  use_when: Characters in a custom engine that must find their way around 3D levels.
+  avoid_when: The engine already offers navigation — Unity, Unreal and Godot build on Recast.
+  notes: Zlib licence.
+- id: material-maker
+  name: Material Maker
+  kind: app
+  categories:
+  - game-dev
+  - 3d
+  maintainer: community
+  author: RodZill4
+  summary: Node-based app that makes procedural textures and paints 3D models.
+  context_cost: low
+  file_impact: own-folder
+  paid: false
+  runs_on_user_machine: true
+  verdict: dependency
+  use_when: A 3D game that needs its own materials without paid software.
+  notes: A separate desktop application built on Godot; this entry does not connect it to Claude. MIT.
+- id: ozz-animation
+  name: ozz-animation
+  kind: library
+  categories:
+  - libraries
+  - game-dev
+  - 3d
+  maintainer: community
+  author: Guillaume Blanc
+  summary: C++ library and converter tools for playing and blending 3D skeletal animation.
+  requires:
+  - A C++17 toolchain
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: dependency
+  use_when: A custom C++ engine that needs character animation.
+  avoid_when: The engine already animates skeletons, as Unity, Unreal and Godot do.
+  notes: MIT.
+- id: meshoptimizer
+  name: meshoptimizer
+  kind: library
+  categories:
+  - libraries
+  - game-dev
+  - 3d
+  maintainer: community
+  author: Arseny Kapoulkine
+  summary: Library that shrinks and reorders 3D meshes so they load and render faster; includes the gltfpack tool for glTF
+    files.
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: dependency
+  use_when: 3D models are too heavy for the web or a phone.
+  notes: The gltfpack tool is also published ready built. Keep the original models, since simplification loses detail. MIT.
+- id: fastnoise2
+  name: FastNoise2
+  kind: library
+  categories:
+  - libraries
+  - game-dev
+  maintainer: community
+  author: Auburn
+  summary: Node-based noise generation library in C++ for terrain and textures, using the processor vector instructions.
+  requires:
+  - A C++17 toolchain
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: dependency
+  use_when: A C++ project that generates large worlds procedurally and needs speed.
+  avoid_when: Small maps, where the engine's built-in noise is enough.
+  notes: Includes a visual node editor. MIT.
+- id: the-forge
+  name: The Forge
+  kind: library
+  categories:
+  - libraries
+  - game-dev
+  maintainer: community
+  author: Confetti
+  summary: Cross-platform C++ rendering framework for DirectX 12, Vulkan and Metal.
+  requires:
+  - A C++ toolchain
+  - Deep graphics programming experience
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: dependency
+  use_when: Building your own renderer or engine for several platforms.
+  avoid_when: Making a game rather than a renderer — use a game engine.
+  notes: Apache 2.0; console support needs a separate licence from the authors.

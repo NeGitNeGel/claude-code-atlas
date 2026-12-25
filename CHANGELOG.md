@@ -72,8 +72,9 @@
 
 - Bundled catalog: reworded the remaining phrases that read as setup steps or match a package manager's name, such as "UV" in a 3D-modelling description. The check now ignores letter case.
 
-## 1.3.0 — 2026-12-24
+## 1.3.0 — 2026-12-25
 
 - Catalog: added video-shotcraft, Lemo-Opuscar, Manim skills, Manim Community and librosa. The explainer-video kit offers the first four as optional additions where they fit.
 - Blender MCP's source link follows the repository's new name.
-- Catalog: added Google Cloud's SpannerCG (200 tools).
+- Catalog: added Google Cloud's SpannerCG.
+- Catalog: added ten game development libraries and apps, from Jolt Physics to The Forge (210 tools). The Godot kit offers Terrain3D, Voxel Tools and Material Maker where they fit.

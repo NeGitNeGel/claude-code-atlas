@@ -13,7 +13,7 @@ a decision framework, starter kits for common projects, and a plugin that applie
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/NeGitNeGel/claude-code-atlas/badge)](https://scorecard.dev/viewer/?uri=github.com/NeGitNeGel/claude-code-atlas)
 
 <!-- atlas:count -->
-**200 tools** · last reviewed **2026-12-24**
+**210 tools** · last reviewed **2026-12-25**
 <!-- /stack-atlas:count -->
 
 [Türkçe](README.tr.md)
@@ -83,8 +83,8 @@ The atlas answers a narrower question: **for the project in front of you, what i
 | [Video production and editing](docs/catalog/video.md) | 16 | HyperFrames, Remotion, ffmpeg-skill |
 | [Voice, music and sound](docs/catalog/audio.md) | 9 | ffmpeg-skill, ElevenLabs, LiveKit skills |
 | [Image generation and graphic design](docs/catalog/image.md) | 4 | — |
-| [3D modelling and assets](docs/catalog/3d.md) | 8 | Blender MCP, threejs-game-skills |
-| [Game development](docs/catalog/game-dev.md) | 20 | awesome-gamedev-agent-skills, Godot AI, MCP for Unity (CoplayDev) |
+| [3D modelling and assets](docs/catalog/3d.md) | 13 | Blender MCP, threejs-game-skills |
+| [Game development](docs/catalog/game-dev.md) | 30 | awesome-gamedev-agent-skills, Godot AI, MCP for Unity (CoplayDev) |
 | [Mobile apps](docs/catalog/mobile.md) | 12 | Expo, react-native-skills (Vercel), app-store-review |
 | [E-commerce](docs/catalog/ecommerce.md) | 4 | Shopify AI Toolkit |
 | [Data analysis and documents](docs/catalog/data.md) | 10 | data (Anthropic), document-skills (docx, pptx, xlsx, pdf), ClickHouse skills |
@@ -96,7 +96,7 @@ The atlas answers a narrower question: **for the project in front of you, what i
 | [Science and academic research](docs/catalog/science.md) | 5 | Manim skills |
 | [Writing, notes and documentation](docs/catalog/writing.md) | 5 | Obsidian skills |
 | [Large collections (cherry-pick only)](docs/catalog/collections.md) | 11 | — |
-| [Libraries and engines (project dependencies)](docs/catalog/libraries.md) | 6 | — |
+| [Libraries and engines (project dependencies)](docs/catalog/libraries.md) | 14 | — |
 <!-- /stack-atlas:categories -->
 
 ## What the evidence says

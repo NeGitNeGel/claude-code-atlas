@@ -1,15 +1,43 @@
 # Libraries and engines (project dependencies)
 
-<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-24 · [how verdicts are decided](../decision-framework.md)</sub>
+<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-25 · [how verdicts are decided](../decision-framework.md)</sub>
 
 | Tool | Verdict | Kind | Context cost | Writes to |
 | --- | --- | --- | --- | --- |
+| [FastNoise2](#fastnoise2) | 📦 dependency | library | low | project files |
 | [Godot Engine](#godot-engine) | 📦 dependency | library | low | none |
+| [Jolt Physics](#jolt-physics) | 📦 dependency | library | low | project files |
 | [librosa](#librosa) | 📦 dependency | library | low | project files |
 | [Manim Community](#manim-community) | 📦 dependency | library | low | project files |
+| [meshoptimizer](#meshoptimizer) | 📦 dependency | library | low | project files |
+| [ozz-animation](#ozz-animation) | 📦 dependency | library | low | project files |
 | [Phaser](#phaser) | 📦 dependency | library | low | none |
 | [Rapier](#rapier) | 📦 dependency | library | low | none |
+| [Recast Navigation](#recast-navigation) | 📦 dependency | library | low | project files |
+| [Terrain3D](#terrain3d) | 📦 dependency | library | low | project files |
+| [The Forge](#the-forge) | 📦 dependency | library | low | project files |
 | [three.js](#threejs) | 📦 dependency | library | low | none |
+| [Voxel Tools for Godot](#voxel-tools-for-godot) | 📦 dependency | library | low | project files |
+
+### FastNoise2
+
+📦 dependency · library · community (Auburn) · ★ 1.7k (2026-12)
+
+Node-based noise generation library in C++ for terrain and textures, using the processor vector instructions.
+
+| | |
+| --- | --- |
+| Use when | A C++ project that generates large worlds procedurally and needs speed. |
+| Avoid when | Small maps, where the engine's built-in noise is enough. |
+| Context cost | low |
+| Writes to | **project files** |
+| Paid | no |
+| Needs your own machine | no |
+| Requires | A C++17 toolchain |
+| Notes | Includes a visual node editor. MIT. |
+| Source | <https://github.com/Auburn/FastNoise2> |
+
+<sub>Evidence: [1](https://github.com/Auburn/FastNoise2)</sub>
 
 ### Godot Engine
 
@@ -26,6 +54,25 @@ Open-source 2D/3D engine; lean for 2D and pixel-art games.
 | Source | <https://github.com/godotengine/godot> |
 
 <sub>Evidence: [1](https://mcp.directory/blog/godot-vs-unity-vs-blender-mcp-skills-2026)</sub>
+
+### Jolt Physics
+
+📦 dependency · library · community (Jorrit Rouwe) · ★ 13.6k (2026-12)
+
+Rigid body physics and collision detection library in C++, built to use many cores.
+
+| | |
+| --- | --- |
+| Use when | A C++ game or engine that needs 3D physics. |
+| Context cost | low |
+| Writes to | **project files** |
+| Paid | no |
+| Needs your own machine | no |
+| Requires | A C++ toolchain |
+| Notes | Godot 4.4 and later include Jolt as a built-in physics engine, so nothing extra is needed there; the separate godot-jolt extension is in maintenance mode. MIT. |
+| Source | <https://github.com/jrouwe/JoltPhysics> |
+
+<sub>Evidence: [1](https://github.com/jrouwe/JoltPhysics)</sub>
 
 ### librosa
 
@@ -74,6 +121,44 @@ pip install manim
 
 <sub>Evidence: [1](https://github.com/ManimCommunity/manim)</sub>
 
+### meshoptimizer
+
+📦 dependency · library · community (Arseny Kapoulkine) · ★ 9.7k (2026-12)
+
+Library that shrinks and reorders 3D meshes so they load and render faster; includes the gltfpack tool for glTF files.
+
+| | |
+| --- | --- |
+| Use when | 3D models are too heavy for the web or a phone. |
+| Context cost | low |
+| Writes to | **project files** |
+| Paid | no |
+| Needs your own machine | no |
+| Notes | gltfpack is also published as a prebuilt download and an npm package. Keep the original models, since simplification loses detail. MIT. |
+| Source | <https://github.com/zeux/meshoptimizer> |
+
+<sub>Evidence: [1](https://github.com/zeux/meshoptimizer)</sub>
+
+### ozz-animation
+
+📦 dependency · library · community (Guillaume Blanc) · ★ 3.5k (2026-12)
+
+C++ library and converter tools for playing and blending 3D skeletal animation.
+
+| | |
+| --- | --- |
+| Use when | A custom C++ engine that needs character animation. |
+| Avoid when | The engine already animates skeletons, as Unity, Unreal and Godot do. |
+| Context cost | low |
+| Writes to | **project files** |
+| Paid | no |
+| Needs your own machine | no |
+| Requires | A C++17 toolchain |
+| Notes | MIT. |
+| Source | <https://github.com/guillaumeblanc/ozz-animation> |
+
+<sub>Evidence: [1](https://github.com/guillaumeblanc/ozz-animation)</sub>
+
 ### Phaser
 
 📦 dependency · library · official vendor (Phaser Studio)
@@ -110,6 +195,66 @@ npm install phaser
 
 <sub>Evidence: [1](https://github.com/dimforge/rapier)</sub>
 
+### Recast Navigation
+
+📦 dependency · library · community (Recast Navigation) · ★ 8.9k (2026-12)
+
+Navigation mesh generation, pathfinding and crowd movement for games, in C++.
+
+| | |
+| --- | --- |
+| Use when | Characters in a custom engine that must find their way around 3D levels. |
+| Avoid when | The engine already offers navigation — Unity, Unreal and Godot build on Recast. |
+| Context cost | low |
+| Writes to | **project files** |
+| Paid | no |
+| Needs your own machine | no |
+| Requires | A C++ toolchain |
+| Notes | Zlib licence. |
+| Source | <https://github.com/recastnavigation/recastnavigation> |
+
+<sub>Evidence: [1](https://github.com/recastnavigation/recastnavigation)</sub>
+
+### Terrain3D
+
+📦 dependency · library · community (Tokisan Games) · ★ 5.6k (2026-12)
+
+Editable terrain system for Godot 4: sculpting, texture painting, foliage and levels of detail.
+
+| | |
+| --- | --- |
+| Use when | A Godot 3D game with large outdoor ground. |
+| Avoid when | 2D games, or terrain that needs caves and overhangs — use a voxel tool. |
+| Context cost | low |
+| Writes to | **project files** |
+| Paid | no |
+| Needs your own machine | no |
+| Requires | Godot 4 |
+| Notes | Added to a Godot project as an add-on; sculpting is done by hand in the editor. MIT. |
+| Source | <https://github.com/TokisanGames/Terrain3D> |
+
+<sub>Evidence: [1](https://github.com/TokisanGames/Terrain3D)</sub>
+
+### The Forge
+
+📦 dependency · library · community (Confetti) · ★ 5.9k (2026-12)
+
+Cross-platform C++ rendering framework for DirectX 12, Vulkan and Metal.
+
+| | |
+| --- | --- |
+| Use when | Building your own renderer or engine for several platforms. |
+| Avoid when | Making a game rather than a renderer — use a game engine. |
+| Context cost | low |
+| Writes to | **project files** |
+| Paid | no |
+| Needs your own machine | no |
+| Requires | A C++ toolchain, Deep graphics programming experience |
+| Notes | Apache 2.0; console support needs a separate licence from the authors. |
+| Source | <https://github.com/ConfettiFX/The-Forge> |
+
+<sub>Evidence: [1](https://github.com/ConfettiFX/The-Forge)</sub>
+
 ### three.js
 
 📦 dependency · library · official vendor (mrdoob)
@@ -129,3 +274,22 @@ npm install three
 ```
 
 <sub>Evidence: [1](https://github.com/mrdoob/three.js)</sub>
+
+### Voxel Tools for Godot
+
+📦 dependency · library · community (Zylann) · ★ 4.5k (2026-12)
+
+Voxel terrain for Godot 4, blocky or smooth, that can be edited while the game runs.
+
+| | |
+| --- | --- |
+| Use when | A Godot game with diggable, destructible or endless terrain. |
+| Context cost | low |
+| Writes to | **project files** |
+| Paid | no |
+| Needs your own machine | no |
+| Requires | Godot 4 |
+| Notes | Ships as an engine module or an extension; check which build matches your Godot version before starting. MIT. |
+| Source | <https://github.com/Zylann/godot_voxel> |
+
+<sub>Evidence: [1](https://github.com/Zylann/godot_voxel)</sub>

@@ -126,6 +126,9 @@ npx skills add vercel-labs/agent-skills
 **Add only if:**
 
 - Pixel-art or 2D effects → pixelfx
+- Large outdoor 3D ground → Terrain3D
+- Diggable or destructible voxel terrain → Voxel Tools for Godot
+- Procedural materials → Material Maker
 - Custom 3D assets → Blender MCP, blender-skills
 - Music and sound → ElevenLabs, ACE-Step 1.5
 
