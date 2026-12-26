@@ -14,9 +14,13 @@
 | [AI Game Developer (ivanmurzak/unity-mcp)](#ai-game-developer-ivanmurzakunity-mcp) | 🟡 situational | mcp | medium | own folder |
 | [blender-skills](#blender-skills) | 🟡 situational | skill | low | own folder |
 | [Claude Code Game Studios](#claude-code-game-studios) | 🟡 situational | template | high | project files |
+| [Co-op Anything](#co-op-anything) | 🟡 situational | collection | medium | own folder |
 | [Craft Anything](#craft-anything) | 🟡 situational | app | medium | project files |
 | [godogen](#godogen) | 🟡 situational | template | medium | project files |
 | [NVIDIA Audio2Face-3D](#nvidia-audio2face-3d) | 🟡 situational | library | low | none |
+| [OpenGame (nexu-io)](#opengame-nexu-io) | 🟡 situational | app | medium | own folder |
+| [ply2d (sprite-stacking)](#ply2d-sprite-stacking) | 🟡 situational | library | low | project files |
+| [rea-games](#rea-games) | 🟡 situational | plugin | low | project files |
 | [universal-modder](#universal-modder) | 🟡 situational | plugin | high | project files |
 | [Effekseer](#effekseer) | 📦 dependency | app | low | own folder |
 | [FastNoise2](#fastnoise2) | 📦 dependency | library | low | project files |
@@ -262,6 +266,31 @@ git clone https://github.com/Donchitos/Claude-Code-Game-Studios.git my-game
 
 <sub>Evidence: [1](https://github.com/Donchitos/Claude-Code-Game-Studios)</sub>
 
+### Co-op Anything
+
+🟡 situational · collection · community (cranebeaker) · ★ 2.4k (2026-12)
+
+Playbook, skills and a small MCP server for adding co-op to a single-player PC game, by reviving an existing mod or building one. Includes sync-test tools and a directory of 230+ co-op mods and gaps.
+
+| | |
+| --- | --- |
+| Use when | Co-op mods for single-player games you own. |
+| Avoid when | Adding multiplayer to your own game — use your engine's networking instead. |
+| Context cost | medium |
+| Writes to | own folder |
+| Paid | no |
+| Needs your own machine | yes |
+| Requires | the game installed on every player's PC, Python 3.9+ and PyYAML for the MCP server, often: a reverse-engineering tool such as REA or Ghidra |
+| Notes | Its rules tell the agent to ask before installing software or using accounts, to work on a copy of the game, and to leave anti-cheat alone; these are instructions, not a sandbox. It also tells the agent to send what it learned back as a pull request, opened as a draft for you to review. Building from nothing means reverse engineering and can take many agent hours. MIT. |
+| Source | <https://github.com/cranebeaker/coop-anything> |
+
+```text
+git clone https://github.com/cranebeaker/coop-anything
+# open the clone in Claude Code: its project skills and MCP server are offered there
+```
+
+<sub>Evidence: [1](https://github.com/cranebeaker/coop-anything) · [2](https://github.com/cranebeaker/coop-anything/blob/main/AGENTS.md) · [3](https://github.com/cranebeaker/coop-anything/blob/main/playbook/mcp.md)</sub>
+
 ### Craft Anything
 
 🟡 situational · app · community (ArtCraft (storytold)) · ★ 56.1k (2026-12)
@@ -326,6 +355,81 @@ Facial animation and lip-sync from audio; Unreal Engine 5 and Maya plugins.
 | Source | <https://github.com/NVIDIA/Audio2Face-3D> |
 
 <sub>Evidence: [1](https://raw.githubusercontent.com/NVIDIA/Audio2Face-3D/release/README.md)</sub>
+
+### OpenGame (nexu-io)
+
+🟡 situational · app · community (nexu-io) · ★ 7.8k (2026-12)
+
+Local studio and MCP server for making browser games with your agent, with 25 playable templates to remix, headless playtests, trailers and export for web portals and playable ads.
+
+| | |
+| --- | --- |
+| Use when | Small browser games, portrait mini-games or playable ads that start from a template. |
+| Avoid when | Unity, Unreal or Godot projects — it makes HTML5 and three.js games, despite the "Unity & Unreal" tagline. |
+| Context cost | medium |
+| Writes to | own folder |
+| Paid | optional |
+| Needs your own machine | yes |
+| Requires | Git, Git LFS and Node.js 22.18+, Chrome or Chromium for playtests; FFmpeg for trailers, optional: provider keys or an OpenDesign account for generated media and hosting |
+| Notes | Usage reporting is on by default, local builds included; turn it off in the studio's Privacy settings or with DO_NOT_TRACK=1. Chats started in its studio approve the agent's permission requests automatically unless switched to on-request. Its skill can also extract models from installed games; those assets keep their owner's terms. The built-in templates may contain third-party engine files, so do not ship one unchanged. Apache 2.0. |
+| Source | <https://github.com/nexu-io/opengame> |
+
+```text
+npx skills add https://github.com/nexu-io/opengame/tree/skills --skill opengame
+# then run the studio and MCP server from a source checkout: https://github.com/nexu-io/opengame/blob/main/docs/opengame-setup.md
+```
+
+<sub>Evidence: [1](https://github.com/nexu-io/opengame) · [2](https://github.com/nexu-io/opengame/blob/main/docs/opengame-setup.md) · [3](https://github.com/nexu-io/opengame/blob/main/tracking/README.md)</sub>
+
+### ply2d (sprite-stacking)
+
+🟡 situational · library · community (Daniel White (danielwh2)) · ★ 3.2k (2026-12)
+
+Rotatable fake-3D pixel art from stacked slices, drawn on a plain 2D canvas. Imports common 3D and voxel files, has adapters for React, Godot, Phaser and Unity, and a skill that builds models from four drawn views.
+
+| | |
+| --- | --- |
+| Use when | Top-down or 2.5D pixel-art games where vehicles, props or buildings must turn. |
+| Avoid when | Perspective cameras, realistic materials, or a page that already loads a 3D engine. |
+| Context cost | low |
+| Writes to | **project files** |
+| Paid | no |
+| Needs your own machine | yes |
+| Requires | Node.js 20+ for the library and converter, for the skill's four-view slicer: Python 3 with Pillow and NumPy |
+| Notes | Formerly the sprite-stacking repository. Young project (created November 2026, version 0.1). No runtime dependencies. MIT. |
+| Source | <https://github.com/danielwh2/ply2d> |
+
+```text
+npm i ply2d
+# the skill: npx skills add danielwh2/ply2d
+```
+
+<sub>Evidence: [1](https://github.com/danielwh2/ply2d)</sub>
+
+### rea-games
+
+🟡 situational · plugin · community (erkamyaman) · ★ 949 (2026-12)
+
+Records how a game behaves, writes a behaviour spec, rebuilds it in another engine (web, Godot, Bevy, Unity) and compares the two frame by frame.
+
+| | |
+| --- | --- |
+| Use when | Porting a small game that you own, or whose licence allows it, to another engine with proof that the rules match. |
+| Avoid when | Network games, or games whose clock and random numbers cannot be controlled. |
+| Context cost | low |
+| Writes to | **project files** |
+| Paid | no |
+| Needs your own machine | yes |
+| Requires | Node.js 22+, Playwright with Chromium for browser games, for engine ports: Godot 4.4, Rust or the .NET 11 SDK |
+| Notes | Matches behaviour, not looks; the rebuild needs its own art, sound and name. The ten bundled examples are small open-source browser games; only some have Godot or Bevy ports, and Unity is shown for 2048 alone. No hooks. MIT. |
+| Source | <https://github.com/erkamyaman/rea-games> |
+
+```text
+/plugin marketplace add erkamyaman/rea-games
+/plugin install rea-games@rea-games
+```
+
+<sub>Evidence: [1](https://github.com/erkamyaman/rea-games) · [2](https://github.com/erkamyaman/rea-games/blob/main/docs/STATUS.md)</sub>
 
 ### universal-modder
 

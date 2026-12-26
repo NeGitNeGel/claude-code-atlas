@@ -362,3 +362,26 @@ craft-anything:
   - a signed-in Claude Code for building; inspecting needs no AI
   - "optional: Ghidra for deeper study of programs; a paid fal account for generated pictures and 3D models"
   notes: Early alpha. Auto mode is on by default, so the builder runs most commands without asking; turn it off in the app's safety options to be asked. The default clean-room mode works only from what is visible from outside, but it is a rule and not a sandbox; Deep mode reads the original's code. Has 320 tools, offered to an agent in groups; Deep builds load them all. Connecting it to Claude Code adds an MCP server and a skill to the user's configuration. MIT or Apache 2.0.
+coop-anything:
+  requires:
+  - the game on every player's PC
+  - Python 3.9+ and PyYAML for the MCP server
+  - "often: a reverse-engineering tool such as REA or Ghidra"
+  notes: Its rules tell the agent to ask before putting software on the computer or using accounts, to work on a copy of the game, and to leave anti-cheat alone; these are instructions, not a sandbox. It also tells the agent to send what it learned back as a pull request, opened as a draft for you to review. Building from nothing means reverse engineering and can take many agent hours. MIT.
+opengame:
+  avoid_when: Unity, Unreal or Godot projects — it makes browser games, despite the "Unity & Unreal" tagline.
+  requires:
+  - Git, Git LFS and Node 22.18+
+  - Chrome or Chromium for playtests; FFmpeg for trailers
+  - "optional: a paid media provider or an OpenDesign account for generated media and hosting"
+  notes: Usage reporting is on by default, local builds included; it can be turned off in the studio's privacy options. Chats started in its studio approve the agent's permission requests automatically unless switched to on-request. Its skill can also extract models from games on the computer; those assets keep their owner's terms. The built-in templates may contain third-party engine files, so do not ship one unchanged. Apache 2.0.
+rea-games:
+  requires:
+  - Node 22+
+  - Playwright with Chromium for browser games
+  - "for engine ports: Godot 4.4, Rust or the .NET 11 SDK"
+  notes: Matches behaviour, not looks; the rebuild needs its own art, sound and name. The ten bundled examples are small open-source browser games; only some have Godot or Bevy ports, and Unity is shown for 2048 alone. MIT.
+ply2d:
+  requires:
+  - Node 20+ for the library and converter
+  - "for the skill's four-view slicer: Python 3 with Pillow and NumPy"

@@ -170,6 +170,9 @@ kits:
   - when: 2D / pixel art
     add:
     - pixelfx
+  - when: Pixel-art objects that must rotate
+    add:
+    - ply2d
   - when: Starting from a one-line idea
     add:
     - godogen

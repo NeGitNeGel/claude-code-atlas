@@ -1558,6 +1558,98 @@ tools:
   use_when: Single-player mods for games you own.
   notes: Can take over mouse and keyboard and put mod loaders in place (asks first); refuses anti-cheat and DRM work; multi-agent
     runs multiply usage.
+- id: coop-anything
+  name: Co-op Anything
+  kind: collection
+  categories:
+  - game-dev
+  maintainer: community
+  author: cranebeaker
+  summary: Playbook, skills and a small MCP server for adding co-op to a single-player PC game, by reviving an existing mod
+    or building one. Includes sync-test tools and a directory of 230+ co-op mods and gaps.
+  requires:
+  - the game on every player's PC
+  - Python 3.9+ and PyYAML for the MCP server
+  - 'often: a reverse-engineering tool such as REA or Ghidra'
+  context_cost: medium
+  file_impact: own-folder
+  paid: false
+  runs_on_user_machine: true
+  verdict: situational
+  use_when: Co-op mods for single-player games you own.
+  avoid_when: Adding multiplayer to your own game — use your engine's networking instead.
+  notes: Its rules tell the agent to ask before putting software on the computer or using accounts, to work on a copy of the
+    game, and to leave anti-cheat alone; these are instructions, not a sandbox. It also tells the agent to send what it learned
+    back as a pull request, opened as a draft for you to review. Building from nothing means reverse engineering and can take
+    many agent hours. MIT.
+- id: ply2d
+  name: ply2d (sprite-stacking)
+  kind: library
+  categories:
+  - game-dev
+  - libraries
+  maintainer: community
+  author: Daniel White (danielwh2)
+  summary: Rotatable fake-3D pixel art from stacked slices, drawn on a plain 2D canvas. Imports common 3D and voxel files,
+    has adapters for React, Godot, Phaser and Unity, and a skill that builds models from four drawn views.
+  requires:
+  - Node 20+ for the library and converter
+  - 'for the skill''s four-view slicer: Python 3 with Pillow and NumPy'
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: true
+  verdict: situational
+  use_when: Top-down or 2.5D pixel-art games where vehicles, props or buildings must turn.
+  avoid_when: Perspective cameras, realistic materials, or a page that already loads a 3D engine.
+  notes: Formerly the sprite-stacking repository. Young project (created November 2026, version 0.1). No runtime dependencies.
+    MIT.
+- id: rea-games
+  name: rea-games
+  kind: plugin
+  categories:
+  - game-dev
+  maintainer: community
+  author: erkamyaman
+  summary: Records how a game behaves, writes a behaviour spec, rebuilds it in another engine (web, Godot, Bevy, Unity) and
+    compares the two frame by frame.
+  requires:
+  - Node 22+
+  - Playwright with Chromium for browser games
+  - 'for engine ports: Godot 4.4, Rust or the .NET 11 SDK'
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: true
+  verdict: situational
+  use_when: Porting a small game that you own, or whose licence allows it, to another engine with proof that the rules match.
+  avoid_when: Network games, or games whose clock and random numbers cannot be controlled.
+  notes: Matches behaviour, not looks; the rebuild needs its own art, sound and name. The ten bundled examples are small open-source
+    browser games; only some have Godot or Bevy ports, and Unity is shown for 2048 alone. MIT.
+- id: opengame
+  name: OpenGame (nexu-io)
+  kind: app
+  categories:
+  - game-dev
+  maintainer: community
+  author: nexu-io
+  summary: Local studio and MCP server for making browser games with your agent, with 25 playable templates to remix, headless
+    playtests, trailers and export for web portals and playable ads.
+  requires:
+  - Git, Git LFS and Node 22.18+
+  - Chrome or Chromium for playtests; FFmpeg for trailers
+  - 'optional: a paid media provider or an OpenDesign account for generated media and hosting'
+  context_cost: medium
+  file_impact: own-folder
+  paid: optional
+  runs_on_user_machine: true
+  verdict: situational
+  use_when: Small browser games, portrait mini-games or playable ads that start from a template.
+  avoid_when: Unity, Unreal or Godot projects — it makes browser games, despite the "Unity & Unreal" tagline.
+  notes: Usage reporting is on by default, local builds included; it can be turned off in the studio's privacy options. Chats
+    started in its studio approve the agent's permission requests automatically unless switched to on-request. Its skill can
+    also extract models from games on the computer; those assets keep their owner's terms. The built-in templates may contain
+    third-party engine files, so do not ship one unchanged. Apache 2.0.
 - id: ohmygame
   name: OhMyGame
   kind: app

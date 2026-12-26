@@ -218,6 +218,7 @@ A game that runs in the browser (three.js or Phaser).
 **Add only if:**
 
 - 2D / pixel art → pixelfx
+- Pixel-art objects that must rotate → ply2d (sprite-stacking)
 - Starting from a one-line idea → godogen
 
 <details><summary>Copy-paste install commands</summary>

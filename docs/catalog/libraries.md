@@ -4,6 +4,7 @@
 
 | Tool | Verdict | Kind | Context cost | Writes to |
 | --- | --- | --- | --- | --- |
+| [ply2d (sprite-stacking)](#ply2d-sprite-stacking) | 🟡 situational | library | low | project files |
 | [FastNoise2](#fastnoise2) | 📦 dependency | library | low | project files |
 | [Godot Engine](#godot-engine) | 📦 dependency | library | low | none |
 | [Jolt Physics](#jolt-physics) | 📦 dependency | library | low | project files |
@@ -18,6 +19,31 @@
 | [The Forge](#the-forge) | 📦 dependency | library | low | project files |
 | [three.js](#threejs) | 📦 dependency | library | low | none |
 | [Voxel Tools for Godot](#voxel-tools-for-godot) | 📦 dependency | library | low | project files |
+
+### ply2d (sprite-stacking)
+
+🟡 situational · library · community (Daniel White (danielwh2)) · ★ 3.2k (2026-12)
+
+Rotatable fake-3D pixel art from stacked slices, drawn on a plain 2D canvas. Imports common 3D and voxel files, has adapters for React, Godot, Phaser and Unity, and a skill that builds models from four drawn views.
+
+| | |
+| --- | --- |
+| Use when | Top-down or 2.5D pixel-art games where vehicles, props or buildings must turn. |
+| Avoid when | Perspective cameras, realistic materials, or a page that already loads a 3D engine. |
+| Context cost | low |
+| Writes to | **project files** |
+| Paid | no |
+| Needs your own machine | yes |
+| Requires | Node.js 20+ for the library and converter, for the skill's four-view slicer: Python 3 with Pillow and NumPy |
+| Notes | Formerly the sprite-stacking repository. Young project (created November 2026, version 0.1). No runtime dependencies. MIT. |
+| Source | <https://github.com/danielwh2/ply2d> |
+
+```text
+npm i ply2d
+# the skill: npx skills add danielwh2/ply2d
+```
+
+<sub>Evidence: [1](https://github.com/danielwh2/ply2d)</sub>
 
 ### FastNoise2
 
