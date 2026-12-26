@@ -82,3 +82,4 @@
 - Catalog: added Unslop (heydamir), Claude HUD, session-report, Codex for Claude Code, Elephant-Goldfish Model and Understand Anything, all `situational`, and Agent Reach as `avoid` (218 tools).
 - Catalog: verified Craft Anything and moved it from the unverified list to a `situational` entry (219 tools, #3).
 - Catalog: added Co-op Anything, ply2d (sprite-stacking), rea-games and OpenGame (nexu-io), all `situational` (223 tools). The browser-game kit offers ply2d for pixel-art objects that must rotate.
+- Catalog: added flare-redact, `situational` (224 tools). The web app kit offers it when the app logs customer data or sends it to an AI provider.

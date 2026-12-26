@@ -14,6 +14,7 @@
 | [commit-commands](#commit-commands) | 🟡 situational | plugin | low | none |
 | [Elephant-Goldfish Model (EGM)](#elephant-goldfish-model-egm) | 🟡 situational | plugin | low | project files |
 | [feature-dev](#feature-dev) | 🟡 situational | plugin | low | none |
+| [flare-redact](#flare-redact) | 🟡 situational | library | low | project files |
 | [GitHub](#github) | 🟡 situational | plugin | medium | none |
 | [Open Code Review (Alibaba)](#open-code-review-alibaba) | 🟡 situational | cli | low | none |
 | [plugin-dev / agent-sdk-dev](#plugin-dev--agent-sdk-dev) | 🟡 situational | plugin | low | none |
@@ -253,6 +254,32 @@ Feature workflow with separate agents for exploring the codebase, designing the 
 ```
 
 <sub>Evidence: [1](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/feature-dev)</sub>
+
+### flare-redact
+
+🟡 situational · library · community (Umud Hasanli (flare-collection)) · ★ 57 (2026-12)
+
+Masks API keys and personal data in logs, error reports, LLM prompts and commits by reading the values. Also runs as a local gateway that masks what Claude Code sends to the model.
+
+| | |
+| --- | --- |
+| Use when | Apps that log or send customer data to an AI provider, or repositories where keys could be committed. |
+| Avoid when | You need guaranteed anonymisation or legal compliance from the tool alone. |
+| Context cost | low |
+| Writes to | **project files** |
+| Paid | no |
+| Needs your own machine | yes |
+| Requires | Node.js 20+; Python, Go, Rust, Java and .NET versions exist |
+| Notes | Detection is best effort. National IDs, and names in free text, are only caught when those groups are switched on. With the gateway, all model traffic including your login passes through a local process; it listens only on your own machine by default and its code is written not to log request contents. New project with few stars. No runtime dependencies or install scripts. MIT. |
+| Source | <https://github.com/flare-collection/flare-redact> |
+
+```text
+npm install flare-redact
+# optional pre-commit check: npx flare-redact init --hook
+# optional gateway for Claude Code: npx flare-redact gateway --upstream https://api.anthropic.com, then follow the README's coding-agents section
+```
+
+<sub>Evidence: [1](https://github.com/flare-collection/flare-redact) · [2](https://github.com/flare-collection/flare-redact/blob/main/docs/guide.md) · [3](https://github.com/flare-collection/flare-redact/blob/main/docker/README.md)</sub>
 
 ### GitHub
 

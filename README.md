@@ -13,7 +13,7 @@ a decision framework, starter kits for common projects, and a plugin that applie
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/NeGitNeGel/claude-code-atlas/badge)](https://scorecard.dev/viewer/?uri=github.com/NeGitNeGel/claude-code-atlas)
 
 <!-- atlas:count -->
-**223 tools** · last reviewed **2026-12-26**
+**224 tools** · last reviewed **2026-12-26**
 <!-- /stack-atlas:count -->
 
 [Türkçe](README.tr.md)
@@ -73,8 +73,8 @@ The atlas answers a narrower question: **for the project in front of you, what i
 | [Essentials for any project](docs/catalog/essentials.md) | 17 | find-skills, claude-code-setup, Superpowers |
 | [Token efficiency and output style](docs/catalog/token-efficiency.md) | 9 | — |
 | [Code intelligence (language servers, codebase graphs)](docs/catalog/code-intelligence.md) | 6 | Context7, Language server plugins (11 languages) |
-| [Code review, security and repo workflow](docs/catalog/code-quality.md) | 19 | security-guidance, Superpowers, code-review |
-| [Web apps, backends and deployment](docs/catalog/web.md) | 31 | Playwright, Vercel agent-skills, Web Quality Skills |
+| [Code review, security and repo workflow](docs/catalog/code-quality.md) | 20 | security-guidance, Superpowers, code-review |
+| [Web apps, backends and deployment](docs/catalog/web.md) | 32 | Playwright, Vercel agent-skills, Web Quality Skills |
 | [Databases](docs/catalog/databases.md) | 9 | Supabase agent skills, Neon skills, MongoDB skills |
 | [Cloud, infrastructure and observability](docs/catalog/cloud.md) | 10 | AWS Agent Toolkit, Azure skills, HashiCorp skills |
 | [Languages and frameworks](docs/catalog/languages.md) | 9 | Angular skills, Vue skills, Svelte plugin |
@@ -96,7 +96,7 @@ The atlas answers a narrower question: **for the project in front of you, what i
 | [Science and academic research](docs/catalog/science.md) | 5 | Manim skills |
 | [Writing, notes and documentation](docs/catalog/writing.md) | 5 | Obsidian skills |
 | [Large collections (cherry-pick only)](docs/catalog/collections.md) | 11 | — |
-| [Libraries and engines (project dependencies)](docs/catalog/libraries.md) | 15 | — |
+| [Libraries and engines (project dependencies)](docs/catalog/libraries.md) | 16 | — |
 <!-- /stack-atlas:categories -->
 
 ## What the evidence says

@@ -24,6 +24,7 @@ A React/Next.js (or similar) app with a backend and a UI.
 - The interface uses shadcn/ui, for example a dashboard or admin panel → shadcn/ui skill
 - The schema and queries are Postgres → Supabase agent skills
 - It is public and must load fast and be accessible → Web Quality Skills
+- It logs customer data or sends it to an AI provider → flare-redact
 - You want planned, test-driven work on a long project → Superpowers
 
 **Skip:** Caveman, RTK (Rust Token Killer), taste-skill, unslop-anything

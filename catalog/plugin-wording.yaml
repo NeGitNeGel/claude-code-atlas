@@ -385,3 +385,9 @@ ply2d:
   requires:
   - Node 20+ for the library and converter
   - "for the skill's four-view slicer: Python 3 with Pillow and NumPy"
+flare-redact:
+  summary: Masks sensitive access data and personal data in logs, error reports, LLM prompts and commits by reading the values. Also runs as a local gateway that masks what Claude Code sends to the model.
+  requires:
+  - Node 20+; Python, Go, Rust, Java and .NET versions exist
+  use_when: Apps that log or send customer data to an AI provider, or repositories where sensitive access data could be committed.
+  notes: Detection is best effort. National IDs, and names in free text, are only caught when those groups are switched on. With the gateway, all model traffic including your login passes through a local process; it listens only on your own machine by default and its code is written not to log request contents. New project with few stars. No runtime dependencies. MIT.

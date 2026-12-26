@@ -33,6 +33,9 @@ kits:
   - when: It is public and must load fast and be accessible
     add:
     - web-quality-skills
+  - when: It logs customer data or sends it to an AI provider
+    add:
+    - flare-redact
   - when: You want planned, test-driven work on a long project
     add:
     - superpowers

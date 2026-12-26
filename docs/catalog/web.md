@@ -25,6 +25,7 @@
 | [Cloudflare MCP servers](#cloudflare-mcp-servers) | 🟡 situational | mcp | medium | none |
 | [Craft Anything](#craft-anything) | 🟡 situational | app | medium | project files |
 | [Firebase](#firebase) | 🟡 situational | plugin | medium | none |
+| [flare-redact](#flare-redact) | 🟡 situational | library | low | project files |
 | [modern-web-guidance](#modern-web-guidance) | 🟡 situational | plugin | low | none |
 | [Playwright CLI](#playwright-cli) | 🟡 situational | cli | low | own folder |
 | [Scrolltide AI Studio](#scrolltide-ai-studio) | 🟡 situational | plugin | low | project files |
@@ -512,6 +513,32 @@ Manage a Firebase project.
 ```
 
 <sub>Evidence: [1](https://designrevision.com/blog/official-claude-code-plugins.md)</sub>
+
+### flare-redact
+
+🟡 situational · library · community (Umud Hasanli (flare-collection)) · ★ 57 (2026-12)
+
+Masks API keys and personal data in logs, error reports, LLM prompts and commits by reading the values. Also runs as a local gateway that masks what Claude Code sends to the model.
+
+| | |
+| --- | --- |
+| Use when | Apps that log or send customer data to an AI provider, or repositories where keys could be committed. |
+| Avoid when | You need guaranteed anonymisation or legal compliance from the tool alone. |
+| Context cost | low |
+| Writes to | **project files** |
+| Paid | no |
+| Needs your own machine | yes |
+| Requires | Node.js 20+; Python, Go, Rust, Java and .NET versions exist |
+| Notes | Detection is best effort. National IDs, and names in free text, are only caught when those groups are switched on. With the gateway, all model traffic including your login passes through a local process; it listens only on your own machine by default and its code is written not to log request contents. New project with few stars. No runtime dependencies or install scripts. MIT. |
+| Source | <https://github.com/flare-collection/flare-redact> |
+
+```text
+npm install flare-redact
+# optional pre-commit check: npx flare-redact init --hook
+# optional gateway for Claude Code: npx flare-redact gateway --upstream https://api.anthropic.com, then follow the README's coding-agents section
+```
+
+<sub>Evidence: [1](https://github.com/flare-collection/flare-redact) · [2](https://github.com/flare-collection/flare-redact/blob/main/docs/guide.md) · [3](https://github.com/flare-collection/flare-redact/blob/main/docker/README.md)</sub>
 
 ### modern-web-guidance
 
