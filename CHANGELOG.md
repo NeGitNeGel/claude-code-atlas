@@ -71,3 +71,18 @@
 ## 1.2.1 — 2026-12-22
 
 - Bundled catalog: reworded the remaining phrases that read as setup steps or match a package manager's name, such as "UV" in a 3D-modelling description. The check now ignores letter case.
+
+## 1.3.0 — 2026-12-25
+
+- Catalog: added video-shotcraft, Lemo-Opuscar, Manim skills, Manim Community and librosa. The explainer-video kit offers the first four as optional additions where they fit.
+- Blender MCP's source link follows the repository's new name.
+- Catalog: added Google Cloud's SpannerCG.
+- Catalog: added ten game development libraries and apps, from Jolt Physics to The Forge (210 tools). The Godot kit offers Terrain3D, Voxel Tools and Material Maker where they fit.
+- Catalog: added the official shadcn/ui skill (211 tools). The web app kit offers it when the interface uses shadcn/ui.
+- Catalog: added Unslop (heydamir), Claude HUD, session-report, Codex for Claude Code, Elephant-Goldfish Model and Understand Anything, all `situational`, and Agent Reach as `avoid` (218 tools).
+- Catalog: verified Craft Anything and moved it from the unverified list to a `situational` entry (219 tools, #3).
+- Catalog: added Co-op Anything, ply2d (sprite-stacking), rea-games and OpenGame (nexu-io), all `situational` (223 tools). The browser-game kit offers ply2d for pixel-art objects that must rotate.
+- Catalog: added flare-redact, `situational` (224 tools). The web app kit offers it when the app logs customer data or sends it to an AI provider.
+- Catalog: added Blender-anything, Bob (bndrwe) and C++ 3D Styles, all `situational` (227 tools).
+- Catalog: added Agency Agents, `cherry-pick` (228 tools).
+- Catalog: added Wicked Engine and FastNoise Lite (230 tools). The browser-game kit offers FastNoise Lite for procedurally generated worlds.

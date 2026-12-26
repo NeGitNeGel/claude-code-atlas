@@ -21,8 +21,10 @@ A React/Next.js (or similar) app with a backend and a UI.
 - Backend is Supabase, Firebase or deploys to Vercel/Cloudflare → Supabase, Firebase, Vercel, Cloudflare MCP servers
 - It takes payments → Stripe
 - It is built with React or Next.js → Vercel agent-skills
+- The interface uses shadcn/ui, for example a dashboard or admin panel → shadcn/ui skill
 - The schema and queries are Postgres → Supabase agent skills
 - It is public and must load fast and be accessible → Web Quality Skills
+- It logs customer data or sends it to an AI provider → flare-redact
 - You want planned, test-driven work on a long project → Superpowers
 
 **Skip:** Caveman, RTK (Rust Token Killer), taste-skill, unslop-anything
@@ -126,6 +128,9 @@ npx skills add vercel-labs/agent-skills
 **Add only if:**
 
 - Pixel-art or 2D effects → pixelfx
+- Large outdoor 3D ground → Terrain3D
+- Diggable or destructible voxel terrain → Voxel Tools for Godot
+- Procedural materials → Material Maker
 - Custom 3D assets → Blender MCP, blender-skills
 - Music and sound → ElevenLabs, ACE-Step 1.5
 
@@ -214,6 +219,8 @@ A game that runs in the browser (three.js or Phaser).
 **Add only if:**
 
 - 2D / pixel art → pixelfx
+- Pixel-art objects that must rotate → ply2d (sprite-stacking)
+- Procedurally generated worlds or textures → FastNoise Lite
 - Starting from a one-line idea → godogen
 
 <details><summary>Copy-paste install commands</summary>
@@ -273,6 +280,9 @@ Animated product or explainer videos made from code.
 
 - The team writes React and prefers it → Remotion
 - Generated imagery → fal MCP
+- Maths, physics or algorithm topics → Manim skills, Manim Community
+- A promo film for a web or desktop product, built on Remotion → video-shotcraft
+- The visual style matters more than the engine → Lemo-Opuscar
 
 <details><summary>Copy-paste install commands</summary>
 

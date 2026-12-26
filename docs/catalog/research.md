@@ -1,6 +1,6 @@
 # Web research and scraping
 
-<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-22 · [how verdicts are decided](../decision-framework.md)</sub>
+<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-26 · [how verdicts are decided](../decision-framework.md)</sub>
 
 | Tool | Verdict | Kind | Context cost | Writes to |
 | --- | --- | --- | --- | --- |
@@ -10,6 +10,7 @@
 | [Exa](#exa) | 🟡 situational | mcp | medium | none |
 | [last30days](#last30days) | 🟡 situational | skill | low | none |
 | [yt-dlp](#yt-dlp) | 🟡 situational | cli | low | none |
+| [Agent Reach](#agent-reach) | 🔴 avoid | cli | low | own folder |
 
 ### Firecrawl
 
@@ -145,3 +146,27 @@ pip install yt-dlp
 ```
 
 <sub>Evidence: [1](https://github.com/yt-dlp/yt-dlp)</sub>
+
+### Agent Reach
+
+🔴 avoid · cli · community (Neo Reid (Panniantong)) · ★ 124k (2026-12)
+
+Read-only search and reading across the web, GitHub, YouTube, Reddit, LinkedIn, X, Instagram and Chinese platforms.
+
+| | |
+| --- | --- |
+| Avoid when | Any account you care about. Its login channels copy site sessions from Chrome into an automated background browser, and its own README warns that platforms may restrict accounts used this way. Use last30days, Exa or Firecrawl, and yt-dlp for transcripts. |
+| Context cost | low |
+| Writes to | own folder |
+| Paid | optional |
+| Needs your own machine | yes |
+| Requires | uv, optional: your own logins for Reddit, X, Instagram and similar sites |
+| Notes | The channels that need no login (web, GitHub, YouTube) do not carry that risk, but other entries here already cover them. The project itself recommends a secondary account. The PyPI package of the same name is unrelated. MIT. |
+| Source | <https://github.com/Panniantong/Agent-Reach> |
+
+```text
+uv tool install https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip
+agent-reach setup
+```
+
+<sub>Evidence: [1](https://github.com/Panniantong/Agent-Reach/blob/main/docs/README_en.md) · [2](https://github.com/Panniantong/Agent-Reach/blob/main/agent_reach/runtime/session_reuse.py)</sub>
