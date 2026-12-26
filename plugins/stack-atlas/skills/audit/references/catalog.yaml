@@ -2387,6 +2387,31 @@ tools:
   - playwright
   - agent-browser
   notes: Same engine as the Playwright MCP entry; use one. Apache 2.0.
+- id: craft-anything
+  name: Craft Anything
+  kind: app
+  categories:
+  - web
+  - game-dev
+  - automation
+  maintainer: community
+  author: ArtCraft (storytold)
+  summary: Studies a website, app or game, has Claude Code build a new version of it, then compares the result with the original
+    and refines it. Desktop app, terminal program and MCP server.
+  requires:
+  - a signed-in Claude Code for building; inspecting needs no AI
+  - 'optional: Ghidra for deeper study of programs; a paid fal account for generated pictures and 3D models'
+  context_cost: medium
+  file_impact: project-files
+  paid: optional
+  runs_on_user_machine: true
+  verdict: situational
+  use_when: Rebuilding or migrating a website, app or game that you own or have permission to examine.
+  avoid_when: Copying someone else's product — copyright, trademark and licence-terms risk.
+  notes: Early alpha. Auto mode is on by default, so the builder runs most commands without asking; turn it off in the app's
+    safety options to be asked. The default clean-room mode works only from what is visible from outside, but it is a rule
+    and not a sandbox; Deep mode reads the original's code. Has 320 tools, offered to an agent in groups; Deep builds load
+    them all. Connecting it to Claude Code adds an MCP server and a skill to the user's configuration. MIT or Apache 2.0.
 - id: agent-browser
   name: agent-browser (Vercel)
   kind: cli

@@ -3109,6 +3109,34 @@ tools:
   evidence:
   - https://github.com/microsoft/playwright-cli
 
+- id: craft-anything
+  name: Craft Anything
+  kind: app
+  categories: [web, game-dev, automation]
+  maintainer: community
+  author: ArtCraft (storytold)
+  source: https://github.com/storytold/craft-anything
+  stars: "56.1k (2026-12)"
+  summary: Studies a website, app or game, has Claude Code build a new version of it, then compares the result with the original and refines it. Desktop app, CLI and MCP server.
+  install:
+    - "# app for Windows, macOS or Linux: https://github.com/storytold/craft-anything/releases"
+    - "# optional, connects it to Claude Code: craft-anything-cli setup"
+  requires:
+    - a signed-in Claude Code for building; inspecting needs no AI
+    - "optional: Ghidra for deeper study of programs; a fal.ai key for generated pictures and 3D models"
+  context_cost: medium
+  file_impact: project-files
+  paid: optional
+  runs_on_user_machine: true
+  verdict: situational
+  use_when: Rebuilding or migrating a website, app or game that you own or have permission to examine.
+  avoid_when: Copying someone else's product — copyright, trademark and licence-terms risk.
+  notes: Early alpha. Auto mode is on by default, so the builder runs most commands without asking; turn it off in Settings → Safety to be asked. The default clean-room mode works only from what is visible from outside, but it is a rule and not a sandbox; Deep mode reads the original's code. Has 320 tools, offered to an agent in groups; Deep builds load them all. Connecting it to Claude Code adds an MCP server and a skill to the user's configuration. MIT or Apache 2.0.
+  evidence:
+    - https://github.com/storytold/craft-anything
+    - https://github.com/storytold/craft-anything/blob/main/docs/claude-code.md
+    - https://github.com/storytold/craft-anything/blob/main/docs/STATUS.md
+
 - id: agent-browser
   name: agent-browser (Vercel)
   kind: cli
@@ -5003,5 +5031,4 @@ unverified:
   - motion design (as a single named skill)
   - wrong-nebula/forma
   - Clips Kitty
-  - storytold/craft-anything
   - "e-commerce agent pack: product-hunter, ad-factory, store-builder, order-shipper, support-agent, copycat, supplier-finder, pricing, email-flows, reviews, analytics"

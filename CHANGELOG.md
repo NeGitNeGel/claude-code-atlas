@@ -80,3 +80,4 @@
 - Catalog: added ten game development libraries and apps, from Jolt Physics to The Forge (210 tools). The Godot kit offers Terrain3D, Voxel Tools and Material Maker where they fit.
 - Catalog: added the official shadcn/ui skill (211 tools). The web app kit offers it when the interface uses shadcn/ui.
 - Catalog: added Unslop (heydamir), Claude HUD, session-report, Codex for Claude Code, Elephant-Goldfish Model and Understand Anything, all `situational`, and Agent Reach as `avoid` (218 tools).
+- Catalog: verified Craft Anything and moved it from the unverified list to a `situational` entry (219 tools, #3).

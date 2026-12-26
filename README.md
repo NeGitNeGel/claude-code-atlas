@@ -13,7 +13,7 @@ a decision framework, starter kits for common projects, and a plugin that applie
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/NeGitNeGel/claude-code-atlas/badge)](https://scorecard.dev/viewer/?uri=github.com/NeGitNeGel/claude-code-atlas)
 
 <!-- atlas:count -->
-**218 tools** · last reviewed **2026-12-26**
+**219 tools** · last reviewed **2026-12-26**
 <!-- /stack-atlas:count -->
 
 [Türkçe](README.tr.md)
@@ -74,7 +74,7 @@ The atlas answers a narrower question: **for the project in front of you, what i
 | [Token efficiency and output style](docs/catalog/token-efficiency.md) | 9 | — |
 | [Code intelligence (language servers, codebase graphs)](docs/catalog/code-intelligence.md) | 6 | Context7, Language server plugins (11 languages) |
 | [Code review, security and repo workflow](docs/catalog/code-quality.md) | 19 | security-guidance, Superpowers, code-review |
-| [Web apps, backends and deployment](docs/catalog/web.md) | 30 | Playwright, Vercel agent-skills, Web Quality Skills |
+| [Web apps, backends and deployment](docs/catalog/web.md) | 31 | Playwright, Vercel agent-skills, Web Quality Skills |
 | [Databases](docs/catalog/databases.md) | 9 | Supabase agent skills, Neon skills, MongoDB skills |
 | [Cloud, infrastructure and observability](docs/catalog/cloud.md) | 10 | AWS Agent Toolkit, Azure skills, HashiCorp skills |
 | [Languages and frameworks](docs/catalog/languages.md) | 9 | Angular skills, Vue skills, Svelte plugin |
@@ -84,12 +84,12 @@ The atlas answers a narrower question: **for the project in front of you, what i
 | [Voice, music and sound](docs/catalog/audio.md) | 9 | ffmpeg-skill, ElevenLabs, LiveKit skills |
 | [Image generation and graphic design](docs/catalog/image.md) | 4 | — |
 | [3D modelling and assets](docs/catalog/3d.md) | 13 | Blender MCP, threejs-game-skills |
-| [Game development](docs/catalog/game-dev.md) | 30 | awesome-gamedev-agent-skills, Godot AI, MCP for Unity (CoplayDev) |
+| [Game development](docs/catalog/game-dev.md) | 31 | awesome-gamedev-agent-skills, Godot AI, MCP for Unity (CoplayDev) |
 | [Mobile apps](docs/catalog/mobile.md) | 12 | Expo, react-native-skills (Vercel), app-store-review |
 | [E-commerce](docs/catalog/ecommerce.md) | 4 | Shopify AI Toolkit |
 | [Data analysis and documents](docs/catalog/data.md) | 10 | data (Anthropic), document-skills (docx, pptx, xlsx, pdf), ClickHouse skills |
 | [AI and machine-learning engineering](docs/catalog/ai-engineering.md) | 7 | claude-api, Hugging Face skills, LangChain skills |
-| [Automation and integrations](docs/catalog/automation.md) | 7 | — |
+| [Automation and integrations](docs/catalog/automation.md) | 8 | — |
 | [Marketing, SEO and social](docs/catalog/marketing.md) | 7 | Marketing (Anthropic) |
 | [Business functions (sales, finance, legal, product, support)](docs/catalog/business.md) | 5 | Knowledge-work plugins (Anthropic) |
 | [Web research and scraping](docs/catalog/research.md) | 7 | Playwright, Firecrawl |

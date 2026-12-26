@@ -356,3 +356,9 @@ agent-reach:
   requires:
   - a Python tool runner
   - "optional: your own logins for Reddit, X, Instagram and similar sites"
+craft-anything:
+  summary: Studies a website, app or game, has Claude Code build a new version of it, then compares the result with the original and refines it. Desktop app, terminal program and MCP server.
+  requires:
+  - a signed-in Claude Code for building; inspecting needs no AI
+  - "optional: Ghidra for deeper study of programs; a paid fal account for generated pictures and 3D models"
+  notes: Early alpha. Auto mode is on by default, so the builder runs most commands without asking; turn it off in the app's safety options to be asked. The default clean-room mode works only from what is visible from outside, but it is a rule and not a sandbox; Deep mode reads the original's code. Has 320 tools, offered to an agent in groups; Deep builds load them all. Connecting it to Claude Code adds an MCP server and a skill to the user's configuration. MIT or Apache 2.0.

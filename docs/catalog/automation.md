@@ -6,6 +6,7 @@
 | --- | --- | --- | --- | --- |
 | [CLI-Anything](#cli-anything) | 🟡 situational | plugin | low | own folder |
 | [Composio](#composio) | 🟡 situational | mcp | medium | none |
+| [Craft Anything](#craft-anything) | 🟡 situational | app | medium | project files |
 | [Google Workspace CLI](#google-workspace-cli) | 🟡 situational | cli | low | none |
 | [n8n-MCP](#n8n-mcp) | 🟡 situational | mcp | medium | none |
 | [Notion skills](#notion-skills) | 🟡 situational | skill | low | none |
@@ -55,6 +56,31 @@ claude --plugin-dir ./connect-apps
 ```
 
 <sub>Evidence: [1](https://github.com/ComposioHQ/awesome-claude-plugins)</sub>
+
+### Craft Anything
+
+🟡 situational · app · community (ArtCraft (storytold)) · ★ 56.1k (2026-12)
+
+Studies a website, app or game, has Claude Code build a new version of it, then compares the result with the original and refines it. Desktop app, CLI and MCP server.
+
+| | |
+| --- | --- |
+| Use when | Rebuilding or migrating a website, app or game that you own or have permission to examine. |
+| Avoid when | Copying someone else's product — copyright, trademark and licence-terms risk. |
+| Context cost | medium |
+| Writes to | **project files** |
+| Paid | optional |
+| Needs your own machine | yes |
+| Requires | a signed-in Claude Code for building; inspecting needs no AI, optional: Ghidra for deeper study of programs; a fal.ai key for generated pictures and 3D models |
+| Notes | Early alpha. Auto mode is on by default, so the builder runs most commands without asking; turn it off in Settings → Safety to be asked. The default clean-room mode works only from what is visible from outside, but it is a rule and not a sandbox; Deep mode reads the original's code. Has 320 tools, offered to an agent in groups; Deep builds load them all. Connecting it to Claude Code adds an MCP server and a skill to the user's configuration. MIT or Apache 2.0. |
+| Source | <https://github.com/storytold/craft-anything> |
+
+```text
+# app for Windows, macOS or Linux: https://github.com/storytold/craft-anything/releases
+# optional, connects it to Claude Code: craft-anything-cli setup
+```
+
+<sub>Evidence: [1](https://github.com/storytold/craft-anything) · [2](https://github.com/storytold/craft-anything/blob/main/docs/claude-code.md) · [3](https://github.com/storytold/craft-anything/blob/main/docs/STATUS.md)</sub>
 
 ### Google Workspace CLI
 
