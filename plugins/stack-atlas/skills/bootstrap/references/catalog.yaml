@@ -616,6 +616,28 @@ tools:
   use_when: Quickly giving a deck, report or one-off page a consistent look when there is no brand system.
   avoid_when: The project already has a design system or brand guidelines — use those instead.
   notes: Ships inside the example-skills plugin, a bundle of 12 skills; on-demand skills cost little until used. Apache 2.0.
+- id: shadcn
+  name: shadcn/ui skill
+  kind: skill
+  categories:
+  - ui-design
+  - web
+  maintainer: vendor
+  author: shadcn
+  summary: Searches shadcn/ui registries for existing components before writing custom UI, adds them as source files, and
+    applies the library's composition, form, styling and theming rules.
+  requires:
+  - a recent Node runtime
+  - a project that uses shadcn/ui, or a new one created with its command-line tool
+  context_cost: medium
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: The interface is built with shadcn/ui, such as a dashboard or admin panel made of tables, charts, cards and forms.
+  notes: 'When it loads, the skill runs the latest shadcn command-line tool to read the project''s setup, and it pre-approves
+    that tool''s commands. It keeps components consistent but does not give the project a look of its own: in one author''s
+    informal dashboard comparison the skill alone changed little, while a detailed brief and a brand file changed more. MIT.'
 - id: hallmark
   name: Hallmark
   kind: skill

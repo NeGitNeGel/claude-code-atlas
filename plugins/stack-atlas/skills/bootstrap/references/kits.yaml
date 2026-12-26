@@ -24,6 +24,9 @@ kits:
   - when: It is built with React or Next
     add:
     - vercel-agent-skills
+  - when: The interface uses shadcn/ui, for example a dashboard or admin panel
+    add:
+    - shadcn
   - when: The schema and queries are Postgres
     add:
     - supabase-agent-skills

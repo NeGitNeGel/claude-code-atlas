@@ -78,3 +78,4 @@
 - Blender MCP's source link follows the repository's new name.
 - Catalog: added Google Cloud's SpannerCG.
 - Catalog: added ten game development libraries and apps, from Jolt Physics to The Forge (210 tools). The Godot kit offers Terrain3D, Voxel Tools and Material Maker where they fit.
+- Catalog: added the official shadcn/ui skill (211 tools). The web app kit offers it when the interface uses shadcn/ui.

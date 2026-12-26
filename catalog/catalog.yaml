@@ -825,6 +825,32 @@ tools:
   notes: Ships inside the example-skills plugin, which installs 12 skills at once; on-demand skills cost little until used. Apache 2.0.
   evidence:
   - https://github.com/anthropics/skills/blob/main/skills/theme-factory/SKILL.md
+- id: shadcn
+  name: shadcn/ui skill
+  kind: skill
+  categories: [ui-design, web]
+  maintainer: vendor
+  author: shadcn
+  source: https://github.com/shadcn-ui/ui
+  stars: "132k (2026-12)"
+  summary: Searches shadcn/ui registries for existing components before writing custom UI, adds them as source files, and applies the library's composition, form, styling and theming rules.
+  install:
+    - npx skills add shadcn-ui/ui --skill shadcn -a claude-code
+  requires:
+    - Node.js
+    - a project that uses shadcn/ui, or a new one created with its CLI
+  context_cost: medium
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: The interface is built with shadcn/ui, such as a dashboard or admin panel made of tables, charts, cards and forms.
+  notes: "When it loads, the skill runs the latest shadcn CLI to read the project's setup, and it pre-approves that CLI's commands. It keeps components consistent but does not give the project a look of its own: in one author's informal dashboard comparison the skill alone changed little, while a detailed brief and a brand file changed more. MIT."
+  evidence:
+    - https://github.com/shadcn-ui/ui/blob/main/skills/shadcn/SKILL.md
+    - https://ui.shadcn.com/docs/skills
+    - https://dorukyalcinsoy.com/blog/claude-ile-panel-yapma/
+
 - id: hallmark
   name: Hallmark
   kind: skill

@@ -328,3 +328,8 @@ spannercg:
   notes: Spanner is billed by Google Cloud; the shared setup uses an Enterprise edition instance. The local Spanner Omni route is meant for trying it out and has its own edition terms. Derived from CodeGraph; the savings figures Google publishes come from its own tests. MIT.
 meshoptimizer:
   notes: The gltfpack tool is also published ready built. Keep the original models, since simplification loses detail. MIT.
+shadcn:
+  requires:
+  - a recent Node runtime
+  - a project that uses shadcn/ui, or a new one created with its command-line tool
+  notes: "When it loads, the skill runs the latest shadcn command-line tool to read the project's setup, and it pre-approves that tool's commands. It keeps components consistent but does not give the project a look of its own: in one author's informal dashboard comparison the skill alone changed little, while a detailed brief and a brand file changed more. MIT."

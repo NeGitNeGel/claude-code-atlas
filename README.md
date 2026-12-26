@@ -13,7 +13,7 @@ a decision framework, starter kits for common projects, and a plugin that applie
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/NeGitNeGel/claude-code-atlas/badge)](https://scorecard.dev/viewer/?uri=github.com/NeGitNeGel/claude-code-atlas)
 
 <!-- atlas:count -->
-**210 tools** · last reviewed **2026-12-25**
+**211 tools** · last reviewed **2026-12-25**
 <!-- /stack-atlas:count -->
 
 [Türkçe](README.tr.md)
@@ -74,11 +74,11 @@ The atlas answers a narrower question: **for the project in front of you, what i
 | [Token efficiency and output style](docs/catalog/token-efficiency.md) | 7 | — |
 | [Code intelligence (language servers, codebase graphs)](docs/catalog/code-intelligence.md) | 5 | Context7, Language server plugins (11 languages) |
 | [Code review, security and repo workflow](docs/catalog/code-quality.md) | 17 | security-guidance, Superpowers, code-review |
-| [Web apps, backends and deployment](docs/catalog/web.md) | 29 | Playwright, Vercel agent-skills, Web Quality Skills |
+| [Web apps, backends and deployment](docs/catalog/web.md) | 30 | Playwright, Vercel agent-skills, Web Quality Skills |
 | [Databases](docs/catalog/databases.md) | 9 | Supabase agent skills, Neon skills, MongoDB skills |
 | [Cloud, infrastructure and observability](docs/catalog/cloud.md) | 10 | AWS Agent Toolkit, Azure skills, HashiCorp skills |
 | [Languages and frameworks](docs/catalog/languages.md) | 9 | Angular skills, Vue skills, Svelte plugin |
-| [UI design and front-end craft](docs/catalog/ui-design.md) | 25 | Impeccable, frontend-design, Vercel agent-skills |
+| [UI design and front-end craft](docs/catalog/ui-design.md) | 26 | Impeccable, frontend-design, Vercel agent-skills |
 | [Web animation and motion](docs/catalog/motion.md) | 12 | GSAP skills (official), HyperFrames, pixelfx |
 | [Video production and editing](docs/catalog/video.md) | 16 | HyperFrames, Remotion, ffmpeg-skill |
 | [Voice, music and sound](docs/catalog/audio.md) | 9 | ffmpeg-skill, ElevenLabs, LiveKit skills |

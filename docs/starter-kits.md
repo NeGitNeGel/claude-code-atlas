@@ -21,6 +21,7 @@ A React/Next.js (or similar) app with a backend and a UI.
 - Backend is Supabase, Firebase or deploys to Vercel/Cloudflare → Supabase, Firebase, Vercel, Cloudflare MCP servers
 - It takes payments → Stripe
 - It is built with React or Next.js → Vercel agent-skills
+- The interface uses shadcn/ui, for example a dashboard or admin panel → shadcn/ui skill
 - The schema and queries are Postgres → Supabase agent skills
 - It is public and must load fast and be accessible → Web Quality Skills
 - You want planned, test-driven work on a long project → Superpowers

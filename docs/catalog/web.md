@@ -28,6 +28,7 @@
 | [Playwright CLI](#playwright-cli) | 🟡 situational | cli | low | own folder |
 | [Scrolltide AI Studio](#scrolltide-ai-studio) | 🟡 situational | plugin | low | project files |
 | [Sentry](#sentry) | 🟡 situational | plugin | medium | none |
+| [shadcn/ui skill](#shadcnui-skill) | 🟡 situational | skill | medium | project files |
 | [Stripe](#stripe) | 🟡 situational | mcp | medium | none |
 | [Supabase](#supabase) | 🟡 situational | plugin | medium | none |
 | [Vercel](#vercel) | 🟡 situational | plugin | medium | none |
@@ -574,6 +575,29 @@ Production errors and traces inside the session.
 ```
 
 <sub>Evidence: [1](https://designrevision.com/blog/official-claude-code-plugins.md)</sub>
+
+### shadcn/ui skill
+
+🟡 situational · skill · official vendor (shadcn) · ★ 132k (2026-12)
+
+Searches shadcn/ui registries for existing components before writing custom UI, adds them as source files, and applies the library's composition, form, styling and theming rules.
+
+| | |
+| --- | --- |
+| Use when | The interface is built with shadcn/ui, such as a dashboard or admin panel made of tables, charts, cards and forms. |
+| Context cost | medium |
+| Writes to | **project files** |
+| Paid | no |
+| Needs your own machine | no |
+| Requires | Node.js, a project that uses shadcn/ui, or a new one created with its CLI |
+| Notes | When it loads, the skill runs the latest shadcn CLI to read the project's setup, and it pre-approves that CLI's commands. It keeps components consistent but does not give the project a look of its own: in one author's informal dashboard comparison the skill alone changed little, while a detailed brief and a brand file changed more. MIT. |
+| Source | <https://github.com/shadcn-ui/ui> |
+
+```text
+npx skills add shadcn-ui/ui --skill shadcn -a claude-code
+```
+
+<sub>Evidence: [1](https://github.com/shadcn-ui/ui/blob/main/skills/shadcn/SKILL.md) · [2](https://ui.shadcn.com/docs/skills) · [3](https://dorukyalcinsoy.com/blog/claude-ile-panel-yapma/)</sub>
 
 ### Stripe
 
