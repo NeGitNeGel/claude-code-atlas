@@ -106,6 +106,8 @@ kits:
       add: [pixelfx]
     - when: Pixel-art objects that must rotate
       add: [ply2d]
+    - when: Procedurally generated worlds or textures
+      add: [fastnoise-lite]
     - when: Starting from a one-line idea
       add: [godogen]
 

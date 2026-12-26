@@ -24,6 +24,7 @@
 | [rea-games](#rea-games) | 🟡 situational | plugin | low | project files |
 | [universal-modder](#universal-modder) | 🟡 situational | plugin | high | project files |
 | [Effekseer](#effekseer) | 📦 dependency | app | low | own folder |
+| [FastNoise Lite](#fastnoise-lite) | 📦 dependency | library | low | project files |
 | [FastNoise2](#fastnoise2) | 📦 dependency | library | low | project files |
 | [Godot Engine](#godot-engine) | 📦 dependency | library | low | none |
 | [Jolt Physics](#jolt-physics) | 📦 dependency | library | low | project files |
@@ -37,6 +38,7 @@
 | [The Forge](#the-forge) | 📦 dependency | library | low | project files |
 | [three.js](#threejs) | 📦 dependency | library | low | none |
 | [Voxel Tools for Godot](#voxel-tools-for-godot) | 📦 dependency | library | low | project files |
+| [Wicked Engine](#wicked-engine) | 📦 dependency | library | low | project files |
 | [better-godot-mcp](#better-godot-mcp) | 🔴 avoid | mcp | medium | none |
 | [dsh-game-studio](#dsh-game-studio) | 🔴 avoid | plugin | low | none |
 | [OhMyGame](#ohmygame) | 🔴 avoid | app | low | none |
@@ -499,6 +501,31 @@ Particle effect editor with runtimes that play the effects inside your game engi
 
 <sub>Evidence: [1](https://github.com/effekseer/Effekseer)</sub>
 
+### FastNoise Lite
+
+📦 dependency · library · community (Auburn) · ★ 3.7k (2026-12)
+
+Small noise generation library for terrain, caves and textures in 16 languages, including JavaScript, C#, C++, Rust, Go, GLSL and HLSL.
+
+| | |
+| --- | --- |
+| Use when | Procedural worlds or textures outside C++, or in C++ when a single header is enough. |
+| Avoid when | Godot 4, which already has this noise built in, or C++ worlds so large that noise speed is the bottleneck — use FastNoise2. |
+| Context cost | low |
+| Writes to | **project files** |
+| Paid | no |
+| Needs your own machine | no |
+| Conflicts with | fastnoise2 |
+| Notes | 2D and 3D noise only. In the author's own C++ benchmark FastNoise2 is roughly 4 to 8 times faster. A web preview lets you tune the values before coding. MIT. |
+| Source | <https://github.com/Auburn/FastNoiseLite> |
+
+```text
+npm install fastnoise-lite  # JavaScript / TypeScript
+# other languages: copy the file for your language from the repository
+```
+
+<sub>Evidence: [1](https://github.com/Auburn/FastNoiseLite) · [2](https://docs.godotengine.org/en/stable/classes/class_fastnoiselite.html)</sub>
+
 ### FastNoise2
 
 📦 dependency · library · community (Auburn) · ★ 1.7k (2026-12)
@@ -514,6 +541,7 @@ Node-based noise generation library in C++ for terrain and textures, using the p
 | Paid | no |
 | Needs your own machine | no |
 | Requires | A C++17 toolchain |
+| Conflicts with | fastnoise-lite |
 | Notes | Includes a visual node editor. MIT. |
 | Source | <https://github.com/Auburn/FastNoise2> |
 
@@ -744,6 +772,26 @@ Voxel terrain for Godot 4, blocky or smooth, that can be edited while the game r
 | Source | <https://github.com/Zylann/godot_voxel> |
 
 <sub>Evidence: [1](https://github.com/Zylann/godot_voxel)</sub>
+
+### Wicked Engine
+
+📦 dependency · library · community (Turánszki János) · ★ 7.5k (2026-12)
+
+Open-source 3D engine in C++ with its own editor, Lua scripting, real-time ray tracing, physics, terrain and pathfinding.
+
+| | |
+| --- | --- |
+| Use when | A 3D game or graphics project in C++ or Lua where high-end lighting matters and you accept building the engine from source. |
+| Avoid when | A first game, a browser or Android game, or when you want a large community and ready-made assets — use Godot or Unreal. |
+| Context cost | low |
+| Writes to | **project files** |
+| Paid | no |
+| Needs your own machine | yes |
+| Requires | Visual Studio on Windows, Xcode on macOS, or CMake with a C++17 compiler and SDL2 on Linux, A modern graphics card; ray tracing needs one that supports it |
+| Notes | Has no Claude skill or MCP server of its own; Claude works through its C++ and Lua documentation. Jolt Physics is already inside, so do not add it separately. Console builds need extension files that are not public. MIT. |
+| Source | <https://github.com/turanszkij/WickedEngine> |
+
+<sub>Evidence: [1](https://github.com/turanszkij/WickedEngine) · [2](https://github.com/turanszkij/WickedEngine/blob/master/features.txt)</sub>
 
 ### better-godot-mcp
 

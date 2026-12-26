@@ -5243,9 +5243,61 @@ tools:
   verdict: dependency
   use_when: A C++ project that generates large worlds procedurally and needs speed.
   avoid_when: Small maps, where the engine's built-in noise is enough.
+  conflicts:
+  - fastnoise-lite
   notes: Includes a visual node editor. MIT.
   evidence:
   - https://github.com/Auburn/FastNoise2
+
+- id: fastnoise-lite
+  name: FastNoise Lite
+  kind: library
+  categories: [libraries, game-dev]
+  maintainer: community
+  author: Auburn
+  source: https://github.com/Auburn/FastNoiseLite
+  stars: "3.7k (2026-12)"
+  summary: Small noise generation library for terrain, caves and textures in 16 languages, including JavaScript, C#, C++, Rust, Go, GLSL and HLSL.
+  install:
+    - "npm install fastnoise-lite  # JavaScript / TypeScript"
+    - "# other languages: copy the file for your language from the repository"
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: dependency
+  use_when: Procedural worlds or textures outside C++, or in C++ when a single header is enough.
+  avoid_when: Godot 4, which already has this noise built in, or C++ worlds so large that noise speed is the bottleneck — use FastNoise2.
+  conflicts: [fastnoise2]
+  notes: 2D and 3D noise only. In the author's own C++ benchmark FastNoise2 is roughly 4 to 8 times faster. A web preview lets you tune the values before coding. MIT.
+  evidence:
+    - https://github.com/Auburn/FastNoiseLite
+    - https://docs.godotengine.org/en/stable/classes/class_fastnoiselite.html
+
+- id: wicked-engine
+  name: Wicked Engine
+  kind: library
+  categories: [libraries, game-dev]
+  maintainer: community
+  author: Turánszki János
+  source: https://github.com/turanszkij/WickedEngine
+  stars: "7.5k (2026-12)"
+  summary: Open-source 3D engine in C++ with its own editor, Lua scripting, real-time ray tracing, physics, terrain and pathfinding.
+  install: []
+  requires:
+    - Visual Studio on Windows, Xcode on macOS, or CMake with a C++17 compiler and SDL2 on Linux
+    - A modern graphics card; ray tracing needs one that supports it
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: true
+  verdict: dependency
+  use_when: A 3D game or graphics project in C++ or Lua where high-end lighting matters and you accept building the engine from source.
+  avoid_when: A first game, a browser or Android game, or when you want a large community and ready-made assets — use Godot or Unreal.
+  notes: Has no Claude skill or MCP server of its own; Claude works through its C++ and Lua documentation. Jolt Physics is already inside, so do not add it separately. Console builds need extension files that are not public. MIT.
+  evidence:
+    - https://github.com/turanszkij/WickedEngine
+    - https://github.com/turanszkij/WickedEngine/blob/master/features.txt
 
 - id: the-forge
   name: The Forge
