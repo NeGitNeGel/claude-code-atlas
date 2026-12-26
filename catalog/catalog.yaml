@@ -1740,6 +1740,85 @@ tools:
   evidence:
     - https://github.com/arjun988/blender-skills
 
+- id: blender-anything
+  name: Blender-anything
+  kind: plugin
+  categories: [3d]
+  maintainer: community
+  author: TiElixir
+  source: https://github.com/TiElixir/blender-anything
+  stars: "2.4k (2026-12)"
+  summary: Rebuilds a filmed room, facade or courtyard in Blender from a phone video, with real sizes, the camera path and matched light, and marks each object as measured, estimated or guessed.
+  install:
+    - /plugin marketplace add TiElixir/blender-anything
+    - /plugin install blender-anything@blender-anything
+  requires: [Blender 5, FFmpeg, Python 3.10+]
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: true
+  verdict: situational
+  use_when: You have a video of a real place and want an editable, true-to-scale Blender scene or measurements from it.
+  avoid_when: Trees, terrain, water, crowds, mirrors or glass walls — its README points to photogrammetry or Gaussian splatting for those.
+  notes: Not one-click; a detailed room can take an hour or more of agent work. Give it one known size, or sizes are only relative. The scripts run locally, but the model sees the frames it looks at, so film only places you may film. Installs its Python packages in a .venv inside the project. New project (December 2026). No hooks. MIT.
+  evidence:
+    - https://github.com/TiElixir/blender-anything
+
+- id: bob
+  name: Bob (bndrwe)
+  kind: cli
+  categories: [3d, game-dev]
+  maintainer: community
+  author: bndrwe
+  source: https://github.com/bndrwe/bob
+  stars: "4.3k (2026-12)"
+  summary: Small modelling and rendering program for agents. Builds parts, scenes and animations from short scripts, checks that they are closed solids, and exports GLB, STL, 3MF, STEP and more.
+  install:
+    - "# read the installer for your system, then run it: https://github.com/bndrwe/bob#how-to-use-it"
+    - "# optional: the installer prints the line that adds its MCP server"
+  requires:
+    - 64-bit Windows, Linux or macOS
+    - "optional: Python 3 for the MCP server and live preview"
+  context_cost: low
+  file_impact: own-folder
+  paid: false
+  runs_on_user_machine: true
+  verdict: situational
+  use_when: Printable parts, simple game models or product renders described in words, without opening Blender.
+  avoid_when: Hand sculpting or work on existing textured or animated models — it imports shapes and plain materials only.
+  notes: The Windows and macOS programs are marked experimental; the Linux one is the main build. The installer checks the program against the release's checksums, adds a user-level skill and, on Windows, extends the user PATH. Procedural materials reach other tools as a plain base colour unless its Blender add-on is used. Speed figures are its own benchmarks. New project (December 2026). MIT.
+  evidence:
+    - https://github.com/bndrwe/bob
+    - https://github.com/bndrwe/bob/blob/main/tools/install.ps1
+    - https://github.com/bndrwe/bob/blob/main/tools/mcp/README.md
+
+- id: cpp-3d-styles
+  name: C++ 3D Styles
+  kind: skill
+  categories: [video, motion, 3d]
+  maintainer: community
+  author: petergpt (Peter Gostev)
+  source: https://github.com/petergpt/cpp-3d-styles
+  stars: "3.0k (2026-12)"
+  summary: Library of 630 animation looks, each with a short clip, a recipe and its C++ code, plus a skill that adapts one to your story and renders the film frame by frame.
+  install:
+    - git clone https://github.com/petergpt/cpp-3d-styles
+    - "# open the clone in Claude Code and ask it to read AGENTS.md"
+  requires:
+    - Python 3.9+
+    - "for rendering: Bash, a C++20 compiler and FFmpeg"
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: true
+  verdict: situational
+  use_when: Short stylised 3D films made entirely from code, or finding a look to adapt.
+  avoid_when: Editing real footage, or quick explainer videos — HyperFrames or Remotion fit better.
+  notes: Written with OpenAI's tools in mind. Its workflow asks for a final review by a GPT model with a video plugin; in Claude Code that step is not available as written, so check picture and sound yourself. The render scripts expect Bash, so Windows needs WSL or Git Bash. The skill folder is about 50 MB. MIT; third-party footage it refers to is excluded.
+  evidence:
+    - https://github.com/petergpt/cpp-3d-styles
+    - https://github.com/petergpt/cpp-3d-styles/blob/main/skills/code-to-video-cpp/SKILL.md
+
 - id: trellis-2
   name: TRELLIS.2
   kind: library

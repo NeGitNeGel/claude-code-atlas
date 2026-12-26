@@ -13,6 +13,7 @@
 | [threejs-game-skills](#threejs-game-skills) | 🔵 recommended | skill | low | none |
 | [AI Game Developer (ivanmurzak/unity-mcp)](#ai-game-developer-ivanmurzakunity-mcp) | 🟡 situational | mcp | medium | own folder |
 | [blender-skills](#blender-skills) | 🟡 situational | skill | low | own folder |
+| [Bob (bndrwe)](#bob-bndrwe) | 🟡 situational | cli | low | own folder |
 | [Claude Code Game Studios](#claude-code-game-studios) | 🟡 situational | template | high | project files |
 | [Co-op Anything](#co-op-anything) | 🟡 situational | collection | medium | own folder |
 | [Craft Anything](#craft-anything) | 🟡 situational | app | medium | project files |
@@ -241,6 +242,31 @@ One MCP server for Unity, Unreal and Godot editors; generates skills from the ed
 ```
 
 <sub>Evidence: [1](https://github.com/arjun988/blender-skills)</sub>
+
+### Bob (bndrwe)
+
+🟡 situational · cli · community (bndrwe) · ★ 4.3k (2026-12)
+
+Small modelling and rendering program for agents. Builds parts, scenes and animations from short scripts, checks that they are closed solids, and exports GLB, STL, 3MF, STEP and more.
+
+| | |
+| --- | --- |
+| Use when | Printable parts, simple game models or product renders described in words, without opening Blender. |
+| Avoid when | Hand sculpting or work on existing textured or animated models — it imports shapes and plain materials only. |
+| Context cost | low |
+| Writes to | own folder |
+| Paid | no |
+| Needs your own machine | yes |
+| Requires | 64-bit Windows, Linux or macOS, optional: Python 3 for the MCP server and live preview |
+| Notes | The Windows and macOS programs are marked experimental; the Linux one is the main build. The installer checks the program against the release's checksums, adds a user-level skill and, on Windows, extends the user PATH. Procedural materials reach other tools as a plain base colour unless its Blender add-on is used. Speed figures are its own benchmarks. New project (December 2026). MIT. |
+| Source | <https://github.com/bndrwe/bob> |
+
+```text
+# read the installer for your system, then run it: https://github.com/bndrwe/bob#how-to-use-it
+# optional: the installer prints the line that adds its MCP server
+```
+
+<sub>Evidence: [1](https://github.com/bndrwe/bob) · [2](https://github.com/bndrwe/bob/blob/main/tools/install.ps1) · [3](https://github.com/bndrwe/bob/blob/main/tools/mcp/README.md)</sub>
 
 ### Claude Code Game Studios
 

@@ -391,3 +391,12 @@ flare-redact:
   - Node 20+; Python, Go, Rust, Java and .NET versions exist
   use_when: Apps that log or send customer data to an AI provider, or repositories where sensitive access data could be committed.
   notes: Detection is best effort. National IDs, and names in free text, are only caught when those groups are switched on. With the gateway, all model traffic including your login passes through a local process; it listens only on your own machine by default and its code is written not to log request contents. New project with few stars. No runtime dependencies. MIT.
+blender-anything:
+  notes: Not one-click; a detailed room can take an hour or more of agent work. Give it one known size, or sizes are only relative. The scripts run locally, but the model sees the frames it looks at, so film only places you may film. Its Python packages stay inside the project. New project (December 2026). MIT.
+bob:
+  notes: The Windows and macOS programs are marked experimental; the Linux one is the main build. Setup checks the program against the release's checksums and also puts a skill in the user's own Claude folder. Procedural materials reach other tools as a plain base colour unless its Blender add-on is used. Speed figures are its own benchmarks. New project (December 2026). MIT.
+cpp-3d-styles:
+  requires:
+  - Python 3.9+
+  - "for rendering: a Unix-style terminal, a C++20 compiler and FFmpeg"
+  notes: Written with OpenAI's tools in mind. Its workflow asks for a final review by a GPT model with a video plugin; in Claude Code that step is not available as written, so check picture and sound yourself. The render scripts expect a Unix-style terminal, so Windows needs a Linux layer. The skill folder is about 50 MB. MIT; third-party footage it refers to is excluded.

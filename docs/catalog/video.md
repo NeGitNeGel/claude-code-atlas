@@ -9,6 +9,7 @@
 | [HyperFrames](#hyperframes) | 🔵 recommended | plugin | low | project files |
 | [Manim skills](#manim-skills) | 🔵 recommended | skill | low | none |
 | [Remotion](#remotion) | 🔵 recommended | plugin | low | project files |
+| [C++ 3D Styles](#c-3d-styles) | 🟡 situational | skill | low | project files |
 | [Claude Shorts](#claude-shorts) | 🟡 situational | skill | low | own folder |
 | [claude-code-video-toolkit](#claude-code-video-toolkit) | 🟡 situational | template | medium | project files |
 | [CoDesign (IMG.LY)](#codesign-imgly) | 🟡 situational | plugin | medium | own folder |
@@ -138,6 +139,31 @@ claude plugin install remotion@remotion
 ```
 
 <sub>Evidence: [1](https://www.tella.com/blog/how-to-use-remotion-agent-skills-with-claude-code)</sub>
+
+### C++ 3D Styles
+
+🟡 situational · skill · community (petergpt (Peter Gostev)) · ★ 3.0k (2026-12)
+
+Library of 630 animation looks, each with a short clip, a recipe and its C++ code, plus a skill that adapts one to your story and renders the film frame by frame.
+
+| | |
+| --- | --- |
+| Use when | Short stylised 3D films made entirely from code, or finding a look to adapt. |
+| Avoid when | Editing real footage, or quick explainer videos — HyperFrames or Remotion fit better. |
+| Context cost | low |
+| Writes to | **project files** |
+| Paid | no |
+| Needs your own machine | yes |
+| Requires | Python 3.9+, for rendering: Bash, a C++20 compiler and FFmpeg |
+| Notes | Written with OpenAI's tools in mind. Its workflow asks for a final review by a GPT model with a video plugin; in Claude Code that step is not available as written, so check picture and sound yourself. The render scripts expect Bash, so Windows needs WSL or Git Bash. The skill folder is about 50 MB. MIT; third-party footage it refers to is excluded. |
+| Source | <https://github.com/petergpt/cpp-3d-styles> |
+
+```text
+git clone https://github.com/petergpt/cpp-3d-styles
+# open the clone in Claude Code and ask it to read AGENTS.md
+```
+
+<sub>Evidence: [1](https://github.com/petergpt/cpp-3d-styles) · [2](https://github.com/petergpt/cpp-3d-styles/blob/main/skills/code-to-video-cpp/SKILL.md)</sub>
 
 ### Claude Shorts
 

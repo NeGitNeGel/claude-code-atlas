@@ -1354,6 +1354,78 @@ tools:
   runs_on_user_machine: true
   verdict: situational
   use_when: Serious asset production on top of Blender MCP.
+- id: blender-anything
+  name: Blender-anything
+  kind: plugin
+  categories:
+  - 3d
+  maintainer: community
+  author: TiElixir
+  summary: Rebuilds a filmed room, facade or courtyard in Blender from a phone video, with real sizes, the camera path and
+    matched light, and marks each object as measured, estimated or guessed.
+  requires:
+  - Blender 5
+  - FFmpeg
+  - Python 3.10+
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: true
+  verdict: situational
+  use_when: You have a video of a real place and want an editable, true-to-scale Blender scene or measurements from it.
+  avoid_when: Trees, terrain, water, crowds, mirrors or glass walls — its README points to photogrammetry or Gaussian splatting
+    for those.
+  notes: Not one-click; a detailed room can take an hour or more of agent work. Give it one known size, or sizes are only
+    relative. The scripts run locally, but the model sees the frames it looks at, so film only places you may film. Its Python
+    packages stay inside the project. New project (December 2026). MIT.
+- id: bob
+  name: Bob (bndrwe)
+  kind: cli
+  categories:
+  - 3d
+  - game-dev
+  maintainer: community
+  author: bndrwe
+  summary: Small modelling and rendering program for agents. Builds parts, scenes and animations from short scripts, checks
+    that they are closed solids, and exports GLB, STL, 3MF, STEP and more.
+  requires:
+  - 64-bit Windows, Linux or macOS
+  - 'optional: Python 3 for the MCP server and live preview'
+  context_cost: low
+  file_impact: own-folder
+  paid: false
+  runs_on_user_machine: true
+  verdict: situational
+  use_when: Printable parts, simple game models or product renders described in words, without opening Blender.
+  avoid_when: Hand sculpting or work on existing textured or animated models — it imports shapes and plain materials only.
+  notes: The Windows and macOS programs are marked experimental; the Linux one is the main build. Setup checks the program
+    against the release's checksums and also puts a skill in the user's own Claude folder. Procedural materials reach other
+    tools as a plain base colour unless its Blender add-on is used. Speed figures are its own benchmarks. New project (December
+    2026). MIT.
+- id: cpp-3d-styles
+  name: C++ 3D Styles
+  kind: skill
+  categories:
+  - video
+  - motion
+  - 3d
+  maintainer: community
+  author: petergpt (Peter Gostev)
+  summary: Library of 630 animation looks, each with a short clip, a recipe and its C++ code, plus a skill that adapts one
+    to your story and renders the film frame by frame.
+  requires:
+  - Python 3.9+
+  - 'for rendering: a Unix-style terminal, a C++20 compiler and FFmpeg'
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: true
+  verdict: situational
+  use_when: Short stylised 3D films made entirely from code, or finding a look to adapt.
+  avoid_when: Editing real footage, or quick explainer videos — HyperFrames or Remotion fit better.
+  notes: Written with OpenAI's tools in mind. Its workflow asks for a final review by a GPT model with a video plugin; in
+    Claude Code that step is not available as written, so check picture and sound yourself. The render scripts expect a Unix-style
+    terminal, so Windows needs a Linux layer. The skill folder is about 50 MB. MIT; third-party footage it refers to is excluded.
 - id: trellis-2
   name: TRELLIS.2
   kind: library
