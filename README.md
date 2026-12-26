@@ -13,7 +13,7 @@ a decision framework, starter kits for common projects, and a plugin that applie
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/NeGitNeGel/claude-code-atlas/badge)](https://scorecard.dev/viewer/?uri=github.com/NeGitNeGel/claude-code-atlas)
 
 <!-- atlas:count -->
-**227 tools** · last reviewed **2026-12-26**
+**228 tools** · last reviewed **2026-12-26**
 <!-- /stack-atlas:count -->
 
 [Türkçe](README.tr.md)
@@ -91,11 +91,11 @@ The atlas answers a narrower question: **for the project in front of you, what i
 | [AI and machine-learning engineering](docs/catalog/ai-engineering.md) | 7 | claude-api, Hugging Face skills, LangChain skills |
 | [Automation and integrations](docs/catalog/automation.md) | 8 | — |
 | [Marketing, SEO and social](docs/catalog/marketing.md) | 7 | Marketing (Anthropic) |
-| [Business functions (sales, finance, legal, product, support)](docs/catalog/business.md) | 5 | Knowledge-work plugins (Anthropic) |
+| [Business functions (sales, finance, legal, product, support)](docs/catalog/business.md) | 6 | Knowledge-work plugins (Anthropic) |
 | [Web research and scraping](docs/catalog/research.md) | 7 | Playwright, Firecrawl |
 | [Science and academic research](docs/catalog/science.md) | 5 | Manim skills |
 | [Writing, notes and documentation](docs/catalog/writing.md) | 5 | Obsidian skills |
-| [Large collections (cherry-pick only)](docs/catalog/collections.md) | 11 | — |
+| [Large collections (cherry-pick only)](docs/catalog/collections.md) | 12 | — |
 | [Libraries and engines (project dependencies)](docs/catalog/libraries.md) | 16 | — |
 <!-- /stack-atlas:categories -->
 

@@ -2189,6 +2189,31 @@ tools:
   paid: false
   runs_on_user_machine: false
   verdict: cherry-pick
+- id: agency-agents
+  name: Agency Agents
+  kind: collection
+  categories:
+  - collections
+  - business
+  maintainer: community
+  author: Michael Sitarzewski
+  summary: 284 specialist agent prompts in 18 groups, from engineering, security and testing to marketing, sales and finance.
+    Each file gives Claude a role, a workflow and example deliverables.
+  requires:
+  - A Unix-style terminal on Windows, or copy the agent files by hand
+  context_cost: high
+  file_impact: own-folder
+  paid: false
+  runs_on_user_machine: false
+  verdict: cherry-pick
+  use_when: You want two or three specific roles, such as a code reviewer or a codebase onboarding guide, and will read and
+    trim the files first.
+  notes: Never take the whole collection. Claude sees every added agent's name and description, about 69,000 characters for
+    all 284, and overlapping roles make its choice hard to predict. With two or three agents the cost is low. 267 of the 284
+    files set no tool limit, so those agents can edit files and run commands; limit the tools of any that should only read.
+    By default they are added for all projects, not one. Some files assume a Laravel project and a capture script the repository
+    does not include. One tester found a separate reviewer role useful, but the character voice wasted context and the desktop
+    app's automatic updates changed prompts outside code review. MIT.
 - id: plugins-plus-skills
   name: claude-code-plugins-plus-skills
   kind: collection

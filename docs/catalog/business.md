@@ -7,6 +7,7 @@
 | [Knowledge-work plugins (Anthropic)](#knowledge-work-plugins-anthropic) | 🔵 recommended | plugin | low | none |
 | [doc-coauthoring (Anthropic example skill)](#doc-coauthoring-anthropic-example-skill) | 🟡 situational | skill | low | none |
 | [Slack, Notion, Linear, Asana, Atlassian](#slack-notion-linear-asana-atlassian) | 🟡 situational | plugin | medium | none |
+| [Agency Agents](#agency-agents) | 🧺 cherry-pick | collection | high | own folder |
 | [alirezarezvani/claude-skills](#alirezarezvaniclaude-skills) | 🧺 cherry-pick | collection | low | none |
 | [PM Skills Marketplace](#pm-skills-marketplace) | 🧺 cherry-pick | collection | low | none |
 
@@ -75,6 +76,31 @@ Official integrations for team chat, notes, tasks and tickets.
 ```
 
 <sub>Evidence: [1](https://designrevision.com/blog/official-claude-code-plugins.md)</sub>
+
+### Agency Agents
+
+🧺 cherry-pick · collection · community (Michael Sitarzewski) · ★ 178k (2026-12)
+
+284 subagent prompts in 18 groups, from engineering, security and testing to marketing, sales and finance. Each file gives Claude a role, a workflow and example deliverables.
+
+| | |
+| --- | --- |
+| Use when | You want two or three specific roles, such as a code reviewer or a codebase onboarding guide, and will read and trim the files first. |
+| Context cost | **high** |
+| Writes to | own folder |
+| Paid | no |
+| Needs your own machine | no |
+| Requires | Bash (Git Bash or WSL on Windows), or copy the agent files by hand |
+| Notes | Never install the whole set. Claude sees every installed agent's name and description, about 17,000 tokens for all 284 (estimated from their length), and overlapping roles make its choice hard to predict. With two or three agents the cost is low. 267 of the 284 files set no tool limit, so those agents can edit files and run commands; add a tools line to any that should only read. By default the script installs for all projects; add --path .claude/agents to keep them in one. Some files assume a Laravel project and a capture script the repository does not include. One tester found a separate reviewer role useful, but the character voice wasted context and the desktop app's automatic updates changed prompts outside code review. The installer copies files and keeps your edits. MIT. |
+| Source | <https://github.com/msitarzewski/agency-agents> |
+
+```text
+git clone https://github.com/msitarzewski/agency-agents
+# from the clone; pick only the agents you need
+./scripts/install.sh --tool claude-code --agent engineering-code-reviewer,engineering-codebase-onboarding-engineer
+```
+
+<sub>Evidence: [1](https://github.com/msitarzewski/agency-agents) · [2](https://dev.to/chloe_chen/i-tried-agency-agents-on-a-tailwind-v4-component-library-and-hit-two-snags-2f17) · [3](https://buildladder.com/blog/agency-agents-github)</sub>
 
 ### alirezarezvani/claude-skills
 

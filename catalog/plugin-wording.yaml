@@ -400,3 +400,8 @@ cpp-3d-styles:
   - Python 3.9+
   - "for rendering: a Unix-style terminal, a C++20 compiler and FFmpeg"
   notes: Written with OpenAI's tools in mind. Its workflow asks for a final review by a GPT model with a video plugin; in Claude Code that step is not available as written, so check picture and sound yourself. The render scripts expect a Unix-style terminal, so Windows needs a Linux layer. The skill folder is about 50 MB. MIT; third-party footage it refers to is excluded.
+agency-agents:
+  summary: 284 specialist agent prompts in 18 groups, from engineering, security and testing to marketing, sales and finance. Each file gives Claude a role, a workflow and example deliverables.
+  requires:
+  - A Unix-style terminal on Windows, or copy the agent files by hand
+  notes: Never take the whole collection. Claude sees every added agent's name and description, about 69,000 characters for all 284, and overlapping roles make its choice hard to predict. With two or three agents the cost is low. 267 of the 284 files set no tool limit, so those agents can edit files and run commands; limit the tools of any that should only read. By default they are added for all projects, not one. Some files assume a Laravel project and a capture script the repository does not include. One tester found a separate reviewer role useful, but the character voice wasted context and the desktop app's automatic updates changed prompts outside code review. MIT.

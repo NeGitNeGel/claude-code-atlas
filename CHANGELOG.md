@@ -84,3 +84,4 @@
 - Catalog: added Co-op Anything, ply2d (sprite-stacking), rea-games and OpenGame (nexu-io), all `situational` (223 tools). The browser-game kit offers ply2d for pixel-art objects that must rotate.
 - Catalog: added flare-redact, `situational` (224 tools). The web app kit offers it when the app logs customer data or sends it to an AI provider.
 - Catalog: added Blender-anything, Bob (bndrwe) and C++ 3D Styles, all `situational` (227 tools).
+- Catalog: added Agency Agents, `cherry-pick` (228 tools).
