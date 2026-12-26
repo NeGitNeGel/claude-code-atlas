@@ -1,6 +1,6 @@
 # Code review, security and repo workflow
 
-<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-22 · [how verdicts are decided](../decision-framework.md)</sub>
+<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-26 · [how verdicts are decided](../decision-framework.md)</sub>
 
 | Tool | Verdict | Kind | Context cost | Writes to |
 | --- | --- | --- | --- | --- |
@@ -10,7 +10,9 @@
 | [Superpowers](#superpowers) | 🔵 recommended | plugin | medium | none |
 | [Backend Design](#backend-design) | 🟡 situational | plugin | medium | settings / hooks / CLAUDE.md |
 | [cc-safety-net](#cc-safety-net) | 🟡 situational | plugin | medium | own folder |
+| [Codex for Claude Code](#codex-for-claude-code) | 🟡 situational | plugin | low | project files |
 | [commit-commands](#commit-commands) | 🟡 situational | plugin | low | none |
+| [Elephant-Goldfish Model (EGM)](#elephant-goldfish-model-egm) | 🟡 situational | plugin | low | project files |
 | [feature-dev](#feature-dev) | 🟡 situational | plugin | low | none |
 | [GitHub](#github) | 🟡 situational | plugin | medium | none |
 | [Open Code Review (Alibaba)](#open-code-review-alibaba) | 🟡 situational | cli | low | none |
@@ -159,6 +161,31 @@ Checks each command before it runs and blocks destructive Git and file-system op
 
 <sub>Evidence: [1](https://github.com/kenryu42/cc-safety-net) · [2](https://github.com/kenryu42/cc-safety-net/blob/main/docs/secret-protection-known-limitations.md)</sub>
 
+### Codex for Claude Code
+
+🟡 situational · plugin · official vendor (OpenAI) · ★ 36.2k (2026-12)
+
+Runs OpenAI's Codex from Claude Code for a second code review, a review that challenges the design, or a delegated task.
+
+| | |
+| --- | --- |
+| Use when | A risky change deserves a second opinion from a different model family. |
+| Context cost | low |
+| Writes to | **project files** |
+| Paid | optional |
+| Needs your own machine | no |
+| Requires | Node.js 18.18+, a ChatGPT account (the free plan works) or an OpenAI API key |
+| Notes | Sends the code under review to OpenAI and counts against Codex limits. The two review commands are read-only; a delegated task can edit files. An optional review gate at the end of every turn is off by default, and OpenAI warns it can loop and drain limits. Apache 2.0. |
+| Source | <https://github.com/openai/codex-plugin-cc> |
+
+```text
+/plugin marketplace add openai/codex-plugin-cc
+/plugin install codex@openai-codex
+# then, inside Claude Code: /codex:setup
+```
+
+<sub>Evidence: [1](https://github.com/openai/codex-plugin-cc)</sub>
+
 ### commit-commands
 
 🟡 situational · plugin · Anthropic (Anthropic)
@@ -179,6 +206,30 @@ Conventional commit messages from staged changes.
 ```
 
 <sub>Evidence: [1](https://designrevision.com/blog/official-claude-code-plugins.md)</sub>
+
+### Elephant-Goldfish Model (EGM)
+
+🟡 situational · plugin · community (Google (not an officially supported product)) · ★ 28.3k (2026-12)
+
+Drafts a design document with full context, then has fresh reviewers that never saw the conversation check it against the code before anything is built.
+
+| | |
+| --- | --- |
+| Use when | A change is large or costly enough to deserve a written design reviewed before coding. |
+| Avoid when | Small changes — several reviewers read the document and code separately, which uses many tokens. |
+| Context cost | low |
+| Writes to | **project files** |
+| Paid | no |
+| Needs your own machine | no |
+| Notes | Each review stage writes a report file and waits for your decision. Its own README says it does not replace code review or tests. Superpowers also plans before coding; use one planning workflow per task. Apache 2.0. |
+| Source | <https://github.com/google/elephant-goldfish-model> |
+
+```text
+claude plugin marketplace add google/elephant-goldfish-model
+claude plugin install egm@egm
+```
+
+<sub>Evidence: [1](https://github.com/google/elephant-goldfish-model)</sub>
 
 ### feature-dev
 

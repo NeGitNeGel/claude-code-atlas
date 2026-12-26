@@ -19,7 +19,7 @@
 
 meta:
   schema_version: 1
-  last_reviewed: "2026-12-22"
+  last_reviewed: "2026-12-26"
 
 categories:
   essentials: Essentials for any project
@@ -219,6 +219,54 @@ tools:
     - https://blog.jetbrains.com/ai/2026/07/ponytail-skill-claude-tested/
     - https://gitee.com/devai/ponytail
 
+- id: claude-hud
+  name: Claude HUD
+  kind: plugin
+  categories: [token-efficiency]
+  maintainer: community
+  author: Jarrod Watts
+  source: https://github.com/jarrodwatts/claude-hud
+  stars: "29.4k (2026-12)"
+  summary: Status line that shows context use and subscription limits, with optional lines for tools, agents and todos.
+  install:
+    - /plugin marketplace add jarrodwatts/claude-hud
+    - /plugin install claude-hud@claude-hud
+    - "# then, inside Claude Code: /hud"
+  requires:
+    - Node.js 22.18+
+    - Claude Code 2.1.260+
+  context_cost: low
+  file_impact: project-config
+  paid: false
+  runs_on_user_machine: true
+  verdict: situational
+  use_when: You work in the terminal and want to see context and limits filling up while you work.
+  notes: It measures usage and does not reduce it. Replaces the current status line, after asking. Reads the session transcript locally; its README describes a restricted process without access to credentials or the network. MIT.
+  evidence:
+    - https://github.com/jarrodwatts/claude-hud
+
+- id: session-report
+  name: session-report
+  kind: plugin
+  categories: [token-efficiency]
+  maintainer: anthropic
+  author: Anthropic
+  source: https://github.com/anthropics/claude-plugins-official/tree/main/plugins/session-report
+  summary: Builds an HTML report of recent Claude Code usage from local transcripts, by project, skill, subagent and most expensive prompts.
+  install:
+    - /plugin install session-report@claude-plugins-official
+  requires:
+    - Node.js
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: true
+  verdict: situational
+  use_when: Usage is higher than expected and you want to see which projects, skills or prompts cause it.
+  notes: Covers the last seven days unless told otherwise. Saves the report in the current folder; it can quote your prompts, so keep it out of the repository.
+  evidence:
+    - https://github.com/anthropics/claude-plugins-official/tree/main/plugins/session-report
+
 - id: caveman
   name: Caveman
   kind: plugin
@@ -371,6 +419,31 @@ tools:
 
 # ───────────────────────── code intelligence ─────────────────────────
 
+- id: understand-anything
+  name: Understand Anything
+  kind: plugin
+  categories: [code-intelligence]
+  maintainer: community
+  author: Egonex / KnowifyLab
+  source: https://github.com/KnowifyLab/Understand-Anything
+  stars: "97.7k (2026-12)"
+  summary: Analyses a codebase into an interactive map of files, functions and dependencies, with guided tours, plain-language explanations and change-impact views.
+  install:
+    - /plugin marketplace add KnowifyLab/Understand-Anything
+    - /plugin install understand-anything@understand-anything
+  requires:
+    - Node.js
+  context_cost: low
+  file_impact: own-folder
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: People need to learn a large, unfamiliar codebase or explain it to newcomers.
+  avoid_when: Small projects, or when only the agent needs the graph — Graphify is aimed at that.
+  notes: The first analysis reads the whole codebase and can use many tokens; later runs cover changed files only. Hooks run at session start and after shell commands, but updating the map after commits is off until you enable it. Checks for a new release once a day. Formerly at Egonex-AI. The hosted sharing service is paid. MIT.
+  evidence:
+    - https://github.com/KnowifyLab/Understand-Anything
+
 - id: lsp-plugins
   name: Language server plugins (11 languages)
   kind: plugin
@@ -433,6 +506,32 @@ tools:
   - open-code-review
   evidence:
     - https://designrevision.com/blog/official-claude-code-plugins.md
+
+- id: codex-plugin-cc
+  name: Codex for Claude Code
+  kind: plugin
+  categories: [code-quality]
+  maintainer: vendor
+  author: OpenAI
+  source: https://github.com/openai/codex-plugin-cc
+  stars: "36.2k (2026-12)"
+  summary: Runs OpenAI's Codex from Claude Code for a second code review, a review that challenges the design, or a delegated task.
+  install:
+    - /plugin marketplace add openai/codex-plugin-cc
+    - /plugin install codex@openai-codex
+    - "# then, inside Claude Code: /codex:setup"
+  requires:
+    - Node.js 18.18+
+    - a ChatGPT account (the free plan works) or an OpenAI API key
+  context_cost: low
+  file_impact: project-files
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: A risky change deserves a second opinion from a different model family.
+  notes: Sends the code under review to OpenAI and counts against Codex limits. The two review commands are read-only; a delegated task can edit files. An optional review gate at the end of every turn is off by default, and OpenAI warns it can loop and drain limits. Apache 2.0.
+  evidence:
+    - https://github.com/openai/codex-plugin-cc
 
 - id: pr-review-toolkit
   name: pr-review-toolkit
@@ -744,6 +843,7 @@ tools:
   - unslop-anything
   - interfaces-skills
   - ui-craft
+  - unslop
   notes: "`init` writes PRODUCT.md and `document` writes DESIGN.md; the SKILL.md stays in context once loaded."
   evidence:
     - https://claudemarketplaces.com/plugins/pbakaus-impeccable/impeccable
@@ -799,6 +899,7 @@ tools:
   - hallmark
   - taste-skill
   - unslop-anything
+  - unslop
   notes: The plugin also registers an MCP server (check_anti_slop, tokens_lint, acceptance_bar, score_ui) and can keep design memory in a `.ui-craft/` folder. Much smaller user base than Impeccable.
   evidence:
   - https://github.com/educlopez/ui-craft
@@ -825,6 +926,32 @@ tools:
   notes: Ships inside the example-skills plugin, which installs 12 skills at once; on-demand skills cost little until used. Apache 2.0.
   evidence:
   - https://github.com/anthropics/skills/blob/main/skills/theme-factory/SKILL.md
+- id: shadcn
+  name: shadcn/ui skill
+  kind: skill
+  categories: [ui-design, web]
+  maintainer: vendor
+  author: shadcn
+  source: https://github.com/shadcn-ui/ui
+  stars: "132k (2026-12)"
+  summary: Searches shadcn/ui registries for existing components before writing custom UI, adds them as source files, and applies the library's composition, form, styling and theming rules.
+  install:
+    - npx skills add shadcn-ui/ui --skill shadcn -a claude-code
+  requires:
+    - Node.js
+    - a project that uses shadcn/ui, or a new one created with its CLI
+  context_cost: medium
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: The interface is built with shadcn/ui, such as a dashboard or admin panel made of tables, charts, cards and forms.
+  notes: "When it loads, the skill runs the latest shadcn CLI to read the project's setup, and it pre-approves that CLI's commands. It keeps components consistent but does not give the project a look of its own: in one author's informal dashboard comparison the skill alone changed little, while a detailed brief and a brand file changed more. MIT."
+  evidence:
+    - https://github.com/shadcn-ui/ui/blob/main/skills/shadcn/SKILL.md
+    - https://ui.shadcn.com/docs/skills
+    - https://dorukyalcinsoy.com/blog/claude-ile-panel-yapma/
+
 - id: hallmark
   name: Hallmark
   kind: skill
@@ -844,6 +971,7 @@ tools:
   conflicts:
   - impeccable
   - ui-craft
+  - unslop
   evidence:
     - https://github.com/Nutlope/hallmark
     - https://mcpservers.org/es/agent-skills/nutlope/hallmark
@@ -869,6 +997,31 @@ tools:
   evidence:
     - https://x-cmd.com/skill/nextlevelbuilder/ui-ux-pro-max-skill
 
+- id: unslop
+  name: Unslop (heydamir)
+  kind: plugin
+  categories: [ui-design]
+  maintainer: community
+  author: Damir Sokolovsky
+  source: https://github.com/heydamir/unslop
+  stars: "34k (2026-12)"
+  summary: Audits an existing screen for AI-looking design signs, proposes a direction, then fixes spacing, colour, icons, copy, type, layout and motion in ordered passes.
+  install:
+    - claude plugin install unslop --marketplace heydamir/unslop
+  requires:
+    - "optional: Playwright and Chromium to copy a live page; FFmpeg for story videos"
+  context_cost: medium
+  file_impact: project-files
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: An existing screen looks AI-generated and needs a redesign, and no other design skill is in use.
+  conflicts: [impeccable, hallmark, taste-skill, unslop-anything, ui-craft]
+  notes: Shows its audit and direction and waits for an answer before editing. Generating a hero image uses a paid image service and is confirmed each time. A different project from unslop-anything. CC BY 4.0, so copies and adaptations need credit.
+  evidence:
+    - https://github.com/heydamir/unslop
+    - https://github.com/heydamir/unslop/blob/main/skills/unslop/SKILL.md
+
 - id: taste-skill
   name: taste-skill
   kind: skill
@@ -888,6 +1041,7 @@ tools:
   conflicts:
   - impeccable
   - ui-craft
+  - unslop
   evidence:
     - https://weihaoqu.github.io/learnAIDoc/wiki/taste-skill-ai-frontend-design/
 
@@ -910,6 +1064,7 @@ tools:
   conflicts:
   - impeccable
   - ui-craft
+  - unslop
   evidence:
     - https://skillsllm.com/skill/unslop-anything
 
@@ -1520,7 +1675,7 @@ tools:
   categories: [3d, game-dev]
   maintainer: community
   author: Siddharth Ahuja
-  source: https://github.com/ahujasid/blender-mcp
+  source: https://github.com/ahujasid/mcp-for-blender
   summary: Drives a live Blender — modelling, materials, scene inspection, viewport screenshots, Poly Haven and Sketchfab assets, Python.
   install:
     - claude mcp add blender uvx mcp-for-blender
@@ -2307,6 +2462,32 @@ tools:
   evidence:
     - https://developertoolkit.ai/en/ecosystem/mcp/web-research-mcp.md
 
+- id: agent-reach
+  name: Agent Reach
+  kind: cli
+  categories: [research]
+  maintainer: community
+  author: Neo Reid (Panniantong)
+  source: https://github.com/Panniantong/Agent-Reach
+  stars: "124k (2026-12)"
+  summary: Read-only search and reading across the web, GitHub, YouTube, Reddit, LinkedIn, X, Instagram and Chinese platforms.
+  install:
+    - uv tool install https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip
+    - agent-reach setup
+  requires:
+    - uv
+    - "optional: your own logins for Reddit, X, Instagram and similar sites"
+  context_cost: low
+  file_impact: own-folder
+  paid: optional
+  runs_on_user_machine: true
+  verdict: avoid
+  avoid_when: Any account you care about. Its login channels copy site sessions from Chrome into an automated background browser, and its own README warns that platforms may restrict accounts used this way. Use last30days, Exa or Firecrawl, and yt-dlp for transcripts.
+  notes: The channels that need no login (web, GitHub, YouTube) do not carry that risk, but other entries here already cover them. The project itself recommends a secondary account. The PyPI package of the same name is unrelated. MIT.
+  evidence:
+    - https://github.com/Panniantong/Agent-Reach/blob/main/docs/README_en.md
+    - https://github.com/Panniantong/Agent-Reach/blob/main/agent_reach/runtime/session_reuse.py
+
 # ───────────────────────── collections ─────────────────────────
 
 - id: everything-claude-code
@@ -2522,6 +2703,29 @@ tools:
   notes: Its purpose is editing CLAUDE.md, so review the diff.
   evidence:
   - https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-md-management
+
+- id: elephant-goldfish-model
+  name: Elephant-Goldfish Model (EGM)
+  kind: plugin
+  categories: [code-quality, essentials]
+  maintainer: community
+  author: Google (not an officially supported product)
+  source: https://github.com/google/elephant-goldfish-model
+  stars: "28.3k (2026-12)"
+  summary: Drafts a design document with full context, then has fresh reviewers that never saw the conversation check it against the code before anything is built.
+  install:
+    - claude plugin marketplace add google/elephant-goldfish-model
+    - claude plugin install egm@egm
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: A change is large or costly enough to deserve a written design reviewed before coding.
+  avoid_when: Small changes — several reviewers read the document and code separately, which uses many tokens.
+  notes: Each review stage writes a report file and waits for your decision. Its own README says it does not replace code review or tests. Superpowers also plans before coding; use one planning workflow per task. Apache 2.0.
+  evidence:
+    - https://github.com/google/elephant-goldfish-model
 
 - id: feature-dev
   name: feature-dev
@@ -2904,6 +3108,34 @@ tools:
   notes: Same engine as the Playwright MCP entry; use one. Apache 2.0.
   evidence:
   - https://github.com/microsoft/playwright-cli
+
+- id: craft-anything
+  name: Craft Anything
+  kind: app
+  categories: [web, game-dev, automation]
+  maintainer: community
+  author: ArtCraft (storytold)
+  source: https://github.com/storytold/craft-anything
+  stars: "56.1k (2026-12)"
+  summary: Studies a website, app or game, has Claude Code build a new version of it, then compares the result with the original and refines it. Desktop app, CLI and MCP server.
+  install:
+    - "# app for Windows, macOS or Linux: https://github.com/storytold/craft-anything/releases"
+    - "# optional, connects it to Claude Code: craft-anything-cli setup"
+  requires:
+    - a signed-in Claude Code for building; inspecting needs no AI
+    - "optional: Ghidra for deeper study of programs; a fal.ai key for generated pictures and 3D models"
+  context_cost: medium
+  file_impact: project-files
+  paid: optional
+  runs_on_user_machine: true
+  verdict: situational
+  use_when: Rebuilding or migrating a website, app or game that you own or have permission to examine.
+  avoid_when: Copying someone else's product — copyright, trademark and licence-terms risk.
+  notes: Early alpha. Auto mode is on by default, so the builder runs most commands without asking; turn it off in Settings → Safety to be asked. The default clean-room mode works only from what is visible from outside, but it is a rule and not a sandbox; Deep mode reads the original's code. Has 320 tools, offered to an agent in groups; Deep builds load them all. Connecting it to Claude Code adds an MCP server and a skill to the user's configuration. MIT or Apache 2.0.
+  evidence:
+    - https://github.com/storytold/craft-anything
+    - https://github.com/storytold/craft-anything/blob/main/docs/claude-code.md
+    - https://github.com/storytold/craft-anything/blob/main/docs/STATUS.md
 
 - id: agent-browser
   name: agent-browser (Vercel)
@@ -4385,6 +4617,411 @@ tools:
   evidence:
   - https://github.com/googleworkspace/cli
 
+- id: video-shotcraft
+  name: video-shotcraft
+  kind: skill
+  categories:
+  - video
+  - motion
+  maintainer: community
+  author: Vincentwei1021
+  source: https://github.com/Vincentwei1021/video-shotcraft
+  stars: 28.5k (2026-12)
+  summary: 'Product promo videos from your own app or web page with Remotion: real page captures, a library of shot recipes, beat sync and sound design.'
+  install:
+  - npx skills add Vincentwei1021/video-shotcraft
+  requires:
+  - Node.js
+  context_cost: medium
+  file_impact: project-files
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: A polished promo or launch film for a web or desktop product.
+  avoid_when: Projects committed to HyperFrames — it builds on Remotion.
+  notes: The main skill file is long and written in Chinese; the README is also in English and Turkish. Can publish finished videos to social platforms through Upload-Post, which needs its own API key; leave that unset unless you want it. Remotion has its own licence terms for companies. Apache 2.0.
+  evidence:
+  - https://github.com/Vincentwei1021/video-shotcraft
+
+- id: lemo-opuscar
+  name: Lemo-Opuscar
+  kind: plugin
+  categories:
+  - video
+  - motion
+  maintainer: community
+  author: Lemomo
+  source: https://github.com/lemomo-ai/lemo-opuscar
+  stars: 32.1k (2026-12)
+  summary: Short films made entirely in code in one of about a hundred ready visual styles, or a style of your own.
+  install:
+  - claude plugin marketplace add lemomo-ai/lemo-opuscar
+  - claude plugin install lemo-opuscar@lemolab
+  requires:
+  - Node.js 20+
+  - FFmpeg 7+
+  - Python 3.11+
+  context_cost: low
+  file_impact: project-files
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: A short film or explainer where the visual style matters most.
+  avoid_when: Editing footage you already have.
+  notes: On first use it downloads its library into your home folder, updates it on later runs and installs packages and a headless browser. Code is MIT; the guides and style prompts are CC BY-NC 4.0, so selling them or building them into a commercial product needs a separate licence. Films you make are yours.
+  evidence:
+  - https://github.com/lemomo-ai/lemo-opuscar
+
+- id: manim-skills
+  name: Manim skills
+  kind: skill
+  categories:
+  - video
+  - science
+  maintainer: community
+  author: adithya-s-k
+  source: https://github.com/adithya-s-k/manim_skill
+  stars: 1.5k (2026-12)
+  summary: 'Three skills for maths and science animation: planning the scenes, then writing Manim code for either Manim Community or ManimGL.'
+  install:
+  - npx skills add adithya-s-k/manim_skill
+  requires:
+  - Manim
+  - FFmpeg
+  context_cost: low
+  file_impact: none
+  paid: false
+  runs_on_user_machine: false
+  verdict: recommended
+  use_when: Maths, physics or algorithm explainers in the 3Blue1Brown style.
+  notes: Manim Community and ManimGL are not compatible; pick one before writing code. MIT.
+  evidence:
+  - https://github.com/adithya-s-k/manim_skill
+
+- id: manim
+  name: Manim Community
+  kind: library
+  categories:
+  - video
+  - science
+  - libraries
+  maintainer: community
+  author: Manim Community
+  source: https://github.com/ManimCommunity/manim
+  stars: 44.7k (2026-12)
+  summary: 'Python engine for precise mathematical animation: equations, graphs and geometry rendered to video.'
+  install:
+  - pip install manim
+  requires:
+  - Python 3.11+
+  - FFmpeg
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: dependency
+  use_when: The video explains maths, physics or algorithms.
+  notes: Formulas also need a LaTeX distribution. 3Blue1Brown's own version is a separate, incompatible project (3b1b/manim). MIT.
+  evidence:
+  - https://github.com/ManimCommunity/manim
+
+- id: librosa
+  name: librosa
+  kind: library
+  categories:
+  - audio
+  - libraries
+  maintainer: community
+  author: librosa team
+  source: https://github.com/librosa/librosa
+  stars: 10.4k (2026-12)
+  summary: 'Python library for audio and music analysis: tempo and beat tracking, onsets, spectrograms and pitch features.'
+  install:
+  - pip install librosa
+  requires:
+  - Python
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: dependency
+  use_when: Code has to analyse sound, for example cutting a video to the beat.
+  avoid_when: You need to generate music or speech — it only analyses and processes audio.
+  notes: ISC licence.
+  evidence:
+  - https://github.com/librosa/librosa
+
+- id: spannercg
+  name: SpannerCG
+  kind: plugin
+  categories:
+  - code-intelligence
+  maintainer: vendor
+  author: Google Cloud
+  source: https://github.com/cloudspannerecosystem/spannercg
+  stars: 3.5k (2026-12)
+  summary: 'One code graph shared by a whole team, held in Google Cloud Spanner: source, call paths and change impact in a single query.'
+  install:
+  - claude plugin marketplace add cloudspannerecosystem/spannercg
+  - claude plugin install spannercg@spannercg
+  requires:
+  - Node.js 22.16+
+  - A Cloud Spanner instance or a local Spanner Omni container
+  context_cost: low
+  file_impact: project-config
+  paid: true
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: A team on Google Cloud that wants one shared index across many or large repositories.
+  avoid_when: A single developer or a small project — the built-in search or a local graph tool is simpler and costs nothing to host.
+  notes: Spanner is billed by Google Cloud; the shared setup uses an Enterprise edition instance. The local Spanner Omni route is meant for trying it out and has its own edition terms. Derived from CodeGraph; Google's token savings figures are its own tests. MIT.
+  evidence:
+  - https://github.com/cloudspannerecosystem/spannercg
+  - https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner
+
+- id: jolt-physics
+  name: Jolt Physics
+  kind: library
+  categories:
+  - libraries
+  - game-dev
+  maintainer: community
+  author: Jorrit Rouwe
+  source: https://github.com/jrouwe/JoltPhysics
+  stars: 13.6k (2026-12)
+  summary: Rigid body physics and collision detection library in C++, built to use many cores.
+  install: []
+  requires:
+  - A C++ toolchain
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: dependency
+  use_when: A C++ game or engine that needs 3D physics.
+  notes: Godot 4.4 and later include Jolt as a built-in physics engine, so nothing extra is needed there; the separate godot-jolt extension is in maintenance mode. MIT.
+  evidence:
+  - https://github.com/jrouwe/JoltPhysics
+
+- id: terrain3d
+  name: Terrain3D
+  kind: library
+  categories:
+  - game-dev
+  - 3d
+  - libraries
+  maintainer: community
+  author: Tokisan Games
+  source: https://github.com/TokisanGames/Terrain3D
+  stars: 5.6k (2026-12)
+  summary: 'Editable terrain system for Godot 4: sculpting, texture painting, foliage and levels of detail.'
+  install: []
+  requires:
+  - Godot 4
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: dependency
+  use_when: A Godot 3D game with large outdoor ground.
+  avoid_when: 2D games, or terrain that needs caves and overhangs — use a voxel tool.
+  notes: Added to a Godot project as an add-on; sculpting is done by hand in the editor. MIT.
+  evidence:
+  - https://github.com/TokisanGames/Terrain3D
+
+- id: godot-voxel
+  name: Voxel Tools for Godot
+  kind: library
+  categories:
+  - game-dev
+  - 3d
+  - libraries
+  maintainer: community
+  author: Zylann
+  source: https://github.com/Zylann/godot_voxel
+  stars: 4.5k (2026-12)
+  summary: Voxel terrain for Godot 4, blocky or smooth, that can be edited while the game runs.
+  install: []
+  requires:
+  - Godot 4
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: dependency
+  use_when: A Godot game with diggable, destructible or endless terrain.
+  notes: Ships as an engine module or an extension; check which build matches your Godot version before starting. MIT.
+  evidence:
+  - https://github.com/Zylann/godot_voxel
+
+- id: effekseer
+  name: Effekseer
+  kind: app
+  categories:
+  - game-dev
+  maintainer: community
+  author: Effekseer Project
+  source: https://github.com/effekseer/Effekseer
+  stars: 2.9k (2026-12)
+  summary: Particle effect editor with runtimes that play the effects inside your game engine or application.
+  install: []
+  context_cost: low
+  file_impact: own-folder
+  paid: false
+  runs_on_user_machine: true
+  verdict: dependency
+  use_when: A game that needs hand-designed effects such as fire, magic or explosions.
+  notes: Effects are authored in the editor; the game needs the matching runtime or engine plug-in. MIT.
+  evidence:
+  - https://github.com/effekseer/Effekseer
+
+- id: recast-navigation
+  name: Recast Navigation
+  kind: library
+  categories:
+  - libraries
+  - game-dev
+  maintainer: community
+  author: Recast Navigation
+  source: https://github.com/recastnavigation/recastnavigation
+  stars: 8.9k (2026-12)
+  summary: Navigation mesh generation, pathfinding and crowd movement for games, in C++.
+  install: []
+  requires:
+  - A C++ toolchain
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: dependency
+  use_when: Characters in a custom engine that must find their way around 3D levels.
+  avoid_when: The engine already offers navigation — Unity, Unreal and Godot build on Recast.
+  notes: Zlib licence.
+  evidence:
+  - https://github.com/recastnavigation/recastnavigation
+
+- id: material-maker
+  name: Material Maker
+  kind: app
+  categories:
+  - game-dev
+  - 3d
+  maintainer: community
+  author: RodZill4
+  source: https://github.com/RodZill4/material-maker
+  stars: 6.7k (2026-12)
+  summary: Node-based app that makes procedural textures and paints 3D models.
+  install: []
+  context_cost: low
+  file_impact: own-folder
+  paid: false
+  runs_on_user_machine: true
+  verdict: dependency
+  use_when: A 3D game that needs its own materials without paid software.
+  notes: A separate desktop application built on Godot; this entry does not connect it to Claude. MIT.
+  evidence:
+  - https://github.com/RodZill4/material-maker
+
+- id: ozz-animation
+  name: ozz-animation
+  kind: library
+  categories:
+  - libraries
+  - game-dev
+  - 3d
+  maintainer: community
+  author: Guillaume Blanc
+  source: https://github.com/guillaumeblanc/ozz-animation
+  stars: 3.5k (2026-12)
+  summary: C++ library and converter tools for playing and blending 3D skeletal animation.
+  install: []
+  requires:
+  - A C++17 toolchain
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: dependency
+  use_when: A custom C++ engine that needs character animation.
+  avoid_when: The engine already animates skeletons, as Unity, Unreal and Godot do.
+  notes: MIT.
+  evidence:
+  - https://github.com/guillaumeblanc/ozz-animation
+
+- id: meshoptimizer
+  name: meshoptimizer
+  kind: library
+  categories:
+  - libraries
+  - game-dev
+  - 3d
+  maintainer: community
+  author: Arseny Kapoulkine
+  source: https://github.com/zeux/meshoptimizer
+  stars: 9.7k (2026-12)
+  summary: Library that shrinks and reorders 3D meshes so they load and render faster; includes the gltfpack tool for glTF files.
+  install: []
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: dependency
+  use_when: 3D models are too heavy for the web or a phone.
+  notes: gltfpack is also published as a prebuilt download and an npm package. Keep the original models, since simplification loses detail. MIT.
+  evidence:
+  - https://github.com/zeux/meshoptimizer
+
+- id: fastnoise2
+  name: FastNoise2
+  kind: library
+  categories:
+  - libraries
+  - game-dev
+  maintainer: community
+  author: Auburn
+  source: https://github.com/Auburn/FastNoise2
+  stars: 1.7k (2026-12)
+  summary: Node-based noise generation library in C++ for terrain and textures, using the processor vector instructions.
+  install: []
+  requires:
+  - A C++17 toolchain
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: dependency
+  use_when: A C++ project that generates large worlds procedurally and needs speed.
+  avoid_when: Small maps, where the engine's built-in noise is enough.
+  notes: Includes a visual node editor. MIT.
+  evidence:
+  - https://github.com/Auburn/FastNoise2
+
+- id: the-forge
+  name: The Forge
+  kind: library
+  categories:
+  - libraries
+  - game-dev
+  maintainer: community
+  author: Confetti
+  source: https://github.com/ConfettiFX/The-Forge
+  stars: 5.9k (2026-12)
+  summary: Cross-platform C++ rendering framework for DirectX 12, Vulkan and Metal.
+  install: []
+  requires:
+  - A C++ toolchain
+  - Deep graphics programming experience
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: dependency
+  use_when: Building your own renderer or engine for several platforms.
+  avoid_when: Making a game rather than a renderer — use a game engine.
+  notes: Apache 2.0; console support needs a separate licence from the authors.
+  evidence:
+  - https://github.com/ConfettiFX/The-Forge
+
 unverified:
   - navbar gallery
   - footer design
@@ -4394,5 +5031,4 @@ unverified:
   - motion design (as a single named skill)
   - wrong-nebula/forma
   - Clips Kitty
-  - storytold/craft-anything
   - "e-commerce agent pack: product-hunter, ad-factory, store-builder, order-shipper, support-agent, copycat, supplier-finder, pricing, email-flows, reviews, analytics"

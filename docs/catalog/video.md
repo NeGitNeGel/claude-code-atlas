@@ -1,20 +1,24 @@
 # Video production and editing
 
-<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-22 · [how verdicts are decided](../decision-framework.md)</sub>
+<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-26 · [how verdicts are decided](../decision-framework.md)</sub>
 
 | Tool | Verdict | Kind | Context cost | Writes to |
 | --- | --- | --- | --- | --- |
 | [ElevenLabs](#elevenlabs) | 🔵 recommended | mcp | medium | none |
 | [ffmpeg-skill](#ffmpeg-skill) | 🔵 recommended | skill | low | own folder |
 | [HyperFrames](#hyperframes) | 🔵 recommended | plugin | low | project files |
+| [Manim skills](#manim-skills) | 🔵 recommended | skill | low | none |
 | [Remotion](#remotion) | 🔵 recommended | plugin | low | project files |
 | [Claude Shorts](#claude-shorts) | 🟡 situational | skill | low | own folder |
 | [claude-code-video-toolkit](#claude-code-video-toolkit) | 🟡 situational | template | medium | project files |
 | [CoDesign (IMG.LY)](#codesign-imgly) | 🟡 situational | plugin | medium | own folder |
 | [fal MCP](#fal-mcp) | 🟡 situational | mcp | medium | none |
 | [Ghost Editor](#ghost-editor) | 🟡 situational | skill | low | own folder |
+| [Lemo-Opuscar](#lemo-opuscar) | 🟡 situational | plugin | low | project files |
+| [video-shotcraft](#video-shotcraft) | 🟡 situational | skill | medium | project files |
 | [Whisper](#whisper) | 🟡 situational | cli | low | none |
 | [yt-dlp](#yt-dlp) | 🟡 situational | cli | low | none |
+| [Manim Community](#manim-community) | 📦 dependency | library | low | project files |
 | [MotionClone](#motionclone) | 🔴 avoid | app | low | own folder |
 
 ### ElevenLabs
@@ -86,6 +90,29 @@ claude plugin marketplace add heygen-com/hyperframes
 ```
 
 <sub>Evidence: [1](https://github.com/heygen-com/hyperframes) · [2](https://claude.com/plugins/hyperframes)</sub>
+
+### Manim skills
+
+🔵 recommended · skill · community (adithya-s-k) · ★ 1.5k (2026-12)
+
+Three skills for maths and science animation: planning the scenes, then writing Manim code for either Manim Community or ManimGL.
+
+| | |
+| --- | --- |
+| Use when | Maths, physics or algorithm explainers in the 3Blue1Brown style. |
+| Context cost | low |
+| Writes to | none |
+| Paid | no |
+| Needs your own machine | no |
+| Requires | Manim, FFmpeg |
+| Notes | Manim Community and ManimGL are not compatible; pick one before writing code. MIT. |
+| Source | <https://github.com/adithya-s-k/manim_skill> |
+
+```text
+npx skills add adithya-s-k/manim_skill
+```
+
+<sub>Evidence: [1](https://github.com/adithya-s-k/manim_skill)</sub>
 
 ### Remotion
 
@@ -223,6 +250,55 @@ git clone https://github.com/kurbaitaev/ghost-editor ~/.claude/skills/ghost-edit
 
 <sub>Evidence: [1](https://alphasignal.ai/repo/ghost-editor-turns-claude-code-into-an-automated-short-form-video-studio) · [2](https://skillsllm.com/skill/ghost-editor)</sub>
 
+### Lemo-Opuscar
+
+🟡 situational · plugin · community (Lemomo) · ★ 32.1k (2026-12)
+
+Short films made entirely in code in one of about a hundred ready visual styles, or a style of your own.
+
+| | |
+| --- | --- |
+| Use when | A short film or explainer where the visual style matters most. |
+| Avoid when | Editing footage you already have. |
+| Context cost | low |
+| Writes to | **project files** |
+| Paid | optional |
+| Needs your own machine | no |
+| Requires | Node.js 20+, FFmpeg 7+, Python 3.11+ |
+| Notes | On first use it downloads its library into your home folder, updates it on later runs and installs packages and a headless browser. Code is MIT; the guides and style prompts are CC BY-NC 4.0, so selling them or building them into a commercial product needs a separate licence. Films you make are yours. |
+| Source | <https://github.com/lemomo-ai/lemo-opuscar> |
+
+```text
+claude plugin marketplace add lemomo-ai/lemo-opuscar
+claude plugin install lemo-opuscar@lemolab
+```
+
+<sub>Evidence: [1](https://github.com/lemomo-ai/lemo-opuscar)</sub>
+
+### video-shotcraft
+
+🟡 situational · skill · community (Vincentwei1021) · ★ 28.5k (2026-12)
+
+Product promo videos from your own app or web page with Remotion: real page captures, a library of shot recipes, beat sync and sound design.
+
+| | |
+| --- | --- |
+| Use when | A polished promo or launch film for a web or desktop product. |
+| Avoid when | Projects committed to HyperFrames — it builds on Remotion. |
+| Context cost | medium |
+| Writes to | **project files** |
+| Paid | optional |
+| Needs your own machine | no |
+| Requires | Node.js |
+| Notes | The main skill file is long and written in Chinese; the README is also in English and Turkish. Can publish finished videos to social platforms through Upload-Post, which needs its own API key; leave that unset unless you want it. Remotion has its own licence terms for companies. Apache 2.0. |
+| Source | <https://github.com/Vincentwei1021/video-shotcraft> |
+
+```text
+npx skills add Vincentwei1021/video-shotcraft
+```
+
+<sub>Evidence: [1](https://github.com/Vincentwei1021/video-shotcraft)</sub>
+
 ### Whisper
 
 🟡 situational · cli · official vendor (OpenAI)
@@ -264,6 +340,29 @@ pip install yt-dlp
 ```
 
 <sub>Evidence: [1](https://github.com/yt-dlp/yt-dlp)</sub>
+
+### Manim Community
+
+📦 dependency · library · community (Manim Community) · ★ 44.7k (2026-12)
+
+Python engine for precise mathematical animation: equations, graphs and geometry rendered to video.
+
+| | |
+| --- | --- |
+| Use when | The video explains maths, physics or algorithms. |
+| Context cost | low |
+| Writes to | **project files** |
+| Paid | no |
+| Needs your own machine | no |
+| Requires | Python 3.11+, FFmpeg |
+| Notes | Formulas also need a LaTeX distribution. 3Blue1Brown's own version is a separate, incompatible project (3b1b/manim). MIT. |
+| Source | <https://github.com/ManimCommunity/manim> |
+
+```text
+pip install manim
+```
+
+<sub>Evidence: [1](https://github.com/ManimCommunity/manim)</sub>
 
 ### MotionClone
 

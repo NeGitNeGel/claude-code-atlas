@@ -1,6 +1,6 @@
 # Code intelligence (language servers, codebase graphs)
 
-<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-22 · [how verdicts are decided](../decision-framework.md)</sub>
+<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-26 · [how verdicts are decided](../decision-framework.md)</sub>
 
 | Tool | Verdict | Kind | Context cost | Writes to |
 | --- | --- | --- | --- | --- |
@@ -8,6 +8,8 @@
 | [Language server plugins (11 languages)](#language-server-plugins-11-languages) | 🔵 recommended | plugin | low | none |
 | [Archify](#archify) | 🟡 situational | skill | low | own folder |
 | [Graphify](#graphify) | 🟡 situational | skill | medium | settings / hooks / CLAUDE.md |
+| [SpannerCG](#spannercg) | 🟡 situational | plugin | low | settings / hooks / CLAUDE.md |
+| [Understand Anything](#understand-anything) | 🟡 situational | plugin | low | own folder |
 
 ### Context7
 
@@ -100,3 +102,53 @@ pip install graphifyy && graphify install
 ```
 
 <sub>Evidence: [1](https://pypi.org/project/graphifyy/0.3.0/) · [2](https://github.com/Graphify-Labs/graphify)</sub>
+
+### SpannerCG
+
+🟡 situational · plugin · official vendor (Google Cloud) · ★ 3.5k (2026-12)
+
+One code graph shared by a whole team, held in Google Cloud Spanner: source, call paths and change impact in a single query.
+
+| | |
+| --- | --- |
+| Use when | A team on Google Cloud that wants one shared index across many or large repositories. |
+| Avoid when | A single developer or a small project — the built-in search or a local graph tool is simpler and costs nothing to host. |
+| Context cost | low |
+| Writes to | **settings / hooks / CLAUDE.md** |
+| Paid | yes |
+| Needs your own machine | no |
+| Requires | Node.js 22.16+, A Cloud Spanner instance or a local Spanner Omni container |
+| Notes | Spanner is billed by Google Cloud; the shared setup uses an Enterprise edition instance. The local Spanner Omni route is meant for trying it out and has its own edition terms. Derived from CodeGraph; Google's token savings figures are its own tests. MIT. |
+| Source | <https://github.com/cloudspannerecosystem/spannercg> |
+
+```text
+claude plugin marketplace add cloudspannerecosystem/spannercg
+claude plugin install spannercg@spannercg
+```
+
+<sub>Evidence: [1](https://github.com/cloudspannerecosystem/spannercg) · [2](https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner)</sub>
+
+### Understand Anything
+
+🟡 situational · plugin · community (Egonex / KnowifyLab) · ★ 97.7k (2026-12)
+
+Analyses a codebase into an interactive map of files, functions and dependencies, with guided tours, plain-language explanations and change-impact views.
+
+| | |
+| --- | --- |
+| Use when | People need to learn a large, unfamiliar codebase or explain it to newcomers. |
+| Avoid when | Small projects, or when only the agent needs the graph — Graphify is aimed at that. |
+| Context cost | low |
+| Writes to | own folder |
+| Paid | optional |
+| Needs your own machine | no |
+| Requires | Node.js |
+| Notes | The first analysis reads the whole codebase and can use many tokens; later runs cover changed files only. Hooks run at session start and after shell commands, but updating the map after commits is off until you enable it. Checks for a new release once a day. Formerly at Egonex-AI. The hosted sharing service is paid. MIT. |
+| Source | <https://github.com/KnowifyLab/Understand-Anything> |
+
+```text
+/plugin marketplace add KnowifyLab/Understand-Anything
+/plugin install understand-anything@understand-anything
+```
+
+<sub>Evidence: [1](https://github.com/KnowifyLab/Understand-Anything)</sub>

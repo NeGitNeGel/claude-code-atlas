@@ -1,6 +1,6 @@
 # Web apps, backends and deployment
 
-<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-22 · [how verdicts are decided](../decision-framework.md)</sub>
+<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-26 · [how verdicts are decided](../decision-framework.md)</sub>
 
 | Tool | Verdict | Kind | Context cost | Writes to |
 | --- | --- | --- | --- | --- |
@@ -23,11 +23,13 @@
 | [Backend Design](#backend-design) | 🟡 situational | plugin | medium | settings / hooks / CLAUDE.md |
 | [Chrome DevTools MCP](#chrome-devtools-mcp) | 🟡 situational | mcp | medium | none |
 | [Cloudflare MCP servers](#cloudflare-mcp-servers) | 🟡 situational | mcp | medium | none |
+| [Craft Anything](#craft-anything) | 🟡 situational | app | medium | project files |
 | [Firebase](#firebase) | 🟡 situational | plugin | medium | none |
 | [modern-web-guidance](#modern-web-guidance) | 🟡 situational | plugin | low | none |
 | [Playwright CLI](#playwright-cli) | 🟡 situational | cli | low | own folder |
 | [Scrolltide AI Studio](#scrolltide-ai-studio) | 🟡 situational | plugin | low | project files |
 | [Sentry](#sentry) | 🟡 situational | plugin | medium | none |
+| [shadcn/ui skill](#shadcnui-skill) | 🟡 situational | skill | medium | project files |
 | [Stripe](#stripe) | 🟡 situational | mcp | medium | none |
 | [Supabase](#supabase) | 🟡 situational | plugin | medium | none |
 | [Vercel](#vercel) | 🟡 situational | plugin | medium | none |
@@ -465,6 +467,31 @@ Remote, OAuth-secured servers split by product area (Workers, DNS, R2…).
 
 <sub>Evidence: [1](https://scrimba.com/articles/best-mcp-servers-for-developers-2026/)</sub>
 
+### Craft Anything
+
+🟡 situational · app · community (ArtCraft (storytold)) · ★ 56.1k (2026-12)
+
+Studies a website, app or game, has Claude Code build a new version of it, then compares the result with the original and refines it. Desktop app, CLI and MCP server.
+
+| | |
+| --- | --- |
+| Use when | Rebuilding or migrating a website, app or game that you own or have permission to examine. |
+| Avoid when | Copying someone else's product — copyright, trademark and licence-terms risk. |
+| Context cost | medium |
+| Writes to | **project files** |
+| Paid | optional |
+| Needs your own machine | yes |
+| Requires | a signed-in Claude Code for building; inspecting needs no AI, optional: Ghidra for deeper study of programs; a fal.ai key for generated pictures and 3D models |
+| Notes | Early alpha. Auto mode is on by default, so the builder runs most commands without asking; turn it off in Settings → Safety to be asked. The default clean-room mode works only from what is visible from outside, but it is a rule and not a sandbox; Deep mode reads the original's code. Has 320 tools, offered to an agent in groups; Deep builds load them all. Connecting it to Claude Code adds an MCP server and a skill to the user's configuration. MIT or Apache 2.0. |
+| Source | <https://github.com/storytold/craft-anything> |
+
+```text
+# app for Windows, macOS or Linux: https://github.com/storytold/craft-anything/releases
+# optional, connects it to Claude Code: craft-anything-cli setup
+```
+
+<sub>Evidence: [1](https://github.com/storytold/craft-anything) · [2](https://github.com/storytold/craft-anything/blob/main/docs/claude-code.md) · [3](https://github.com/storytold/craft-anything/blob/main/docs/STATUS.md)</sub>
+
 ### Firebase
 
 🟡 situational · plugin · official vendor (Google)
@@ -574,6 +601,29 @@ Production errors and traces inside the session.
 ```
 
 <sub>Evidence: [1](https://designrevision.com/blog/official-claude-code-plugins.md)</sub>
+
+### shadcn/ui skill
+
+🟡 situational · skill · official vendor (shadcn) · ★ 132k (2026-12)
+
+Searches shadcn/ui registries for existing components before writing custom UI, adds them as source files, and applies the library's composition, form, styling and theming rules.
+
+| | |
+| --- | --- |
+| Use when | The interface is built with shadcn/ui, such as a dashboard or admin panel made of tables, charts, cards and forms. |
+| Context cost | medium |
+| Writes to | **project files** |
+| Paid | no |
+| Needs your own machine | no |
+| Requires | Node.js, a project that uses shadcn/ui, or a new one created with its CLI |
+| Notes | When it loads, the skill runs the latest shadcn CLI to read the project's setup, and it pre-approves that CLI's commands. It keeps components consistent but does not give the project a look of its own: in one author's informal dashboard comparison the skill alone changed little, while a detailed brief and a brand file changed more. MIT. |
+| Source | <https://github.com/shadcn-ui/ui> |
+
+```text
+npx skills add shadcn-ui/ui --skill shadcn -a claude-code
+```
+
+<sub>Evidence: [1](https://github.com/shadcn-ui/ui/blob/main/skills/shadcn/SKILL.md) · [2](https://ui.shadcn.com/docs/skills) · [3](https://dorukyalcinsoy.com/blog/claude-ile-panel-yapma/)</sub>
 
 ### Stripe
 

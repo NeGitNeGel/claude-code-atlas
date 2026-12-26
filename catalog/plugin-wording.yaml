@@ -311,3 +311,54 @@ notion-skills:
   notes: MIT. Anthropic's official directory also lists a Notion MCP plugin.
 blender-skills:
   summary: 94 Blender skills — modelling, texture mapping, rigging, animation, export to Unity/Unreal/Godot.
+video-shotcraft:
+  requires:
+  - the Node runtime
+  notes: The main skill file is long and written in Chinese; the README is also in English and Turkish. Can publish finished videos to social platforms through Upload-Post, which needs its own account; leave that unused unless you want it. Remotion has its own licence terms for companies. Apache 2.0.
+lemo-opuscar:
+  requires:
+  - the Node runtime (20 or later)
+  - FFmpeg 7+
+  - a recent Python (3.11 or later)
+  notes: On first use it fetches its library into your home folder, updates it on later runs and adds packages and a headless browser. Code is MIT; the guides and style prompts are CC BY-NC 4.0, so selling them or building them into a commercial product needs a separate licence. Films you make are yours.
+spannercg:
+  requires:
+  - a recent Node runtime (22.16 or later)
+  - a Cloud Spanner instance or a local Spanner Omni container
+  notes: Spanner is billed by Google Cloud; the shared setup uses an Enterprise edition instance. The local Spanner Omni route is meant for trying it out and has its own edition terms. Derived from CodeGraph; the savings figures Google publishes come from its own tests. MIT.
+meshoptimizer:
+  notes: The gltfpack tool is also published ready built. Keep the original models, since simplification loses detail. MIT.
+shadcn:
+  requires:
+  - a recent Node runtime
+  - a project that uses shadcn/ui, or a new one created with its command-line tool
+  notes: "When it loads, the skill runs the latest shadcn command-line tool to read the project's setup, and it pre-approves that tool's commands. It keeps components consistent but does not give the project a look of its own: in one author's informal dashboard comparison the skill alone changed little, while a detailed brief and a brand file changed more. MIT."
+claude-hud:
+  requires:
+  - a recent Node runtime (22.18 or later)
+  - a recent Claude Code (2.1.260 or later)
+  notes: It measures usage and does not reduce it. Replaces the current status line, after asking. Reads the session transcript locally; its README describes a restricted process without access to sign-in data or the network. MIT.
+session-report:
+  summary: Builds an HTML report of recent Claude Code usage from local transcripts, by project, skill, helper agent and most expensive prompts.
+  requires:
+  - a recent Node runtime
+codex-plugin-cc:
+  requires:
+  - a recent Node runtime (18.18 or later)
+  - a ChatGPT account (the free plan works) or a paid OpenAI API account
+elephant-goldfish-model:
+  avoid_when: Small changes — several reviewers read the document and code separately, which uses a lot of model capacity.
+understand-anything:
+  requires:
+  - a recent Node runtime
+  notes: The first analysis reads the whole codebase and can use a lot of model capacity; later runs cover changed files only. Small scripts run automatically at session start and after terminal commands, but updating the map after commits is off until you enable it. Checks for a new release once a day. Formerly at Egonex-AI. The hosted sharing service is paid. MIT.
+agent-reach:
+  requires:
+  - a Python tool runner
+  - "optional: your own logins for Reddit, X, Instagram and similar sites"
+craft-anything:
+  summary: Studies a website, app or game, has Claude Code build a new version of it, then compares the result with the original and refines it. Desktop app, terminal program and MCP server.
+  requires:
+  - a signed-in Claude Code for building; inspecting needs no AI
+  - "optional: Ghidra for deeper study of programs; a paid fal account for generated pictures and 3D models"
+  notes: Early alpha. Auto mode is on by default, so the builder runs most commands without asking; turn it off in the app's safety options to be asked. The default clean-room mode works only from what is visible from outside, but it is a rule and not a sandbox; Deep mode reads the original's code. Has 320 tools, offered to an agent in groups; Deep builds load them all. Connecting it to Claude Code adds an MCP server and a skill to the user's configuration. MIT or Apache 2.0.
