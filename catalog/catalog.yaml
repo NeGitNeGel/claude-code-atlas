@@ -19,7 +19,7 @@
 
 meta:
   schema_version: 1
-  last_reviewed: "2026-12-25"
+  last_reviewed: "2026-12-26"
 
 categories:
   essentials: Essentials for any project
@@ -219,6 +219,54 @@ tools:
     - https://blog.jetbrains.com/ai/2026/07/ponytail-skill-claude-tested/
     - https://gitee.com/devai/ponytail
 
+- id: claude-hud
+  name: Claude HUD
+  kind: plugin
+  categories: [token-efficiency]
+  maintainer: community
+  author: Jarrod Watts
+  source: https://github.com/jarrodwatts/claude-hud
+  stars: "29.4k (2026-12)"
+  summary: Status line that shows context use and subscription limits, with optional lines for tools, agents and todos.
+  install:
+    - /plugin marketplace add jarrodwatts/claude-hud
+    - /plugin install claude-hud@claude-hud
+    - "# then, inside Claude Code: /hud"
+  requires:
+    - Node.js 22.18+
+    - Claude Code 2.1.260+
+  context_cost: low
+  file_impact: project-config
+  paid: false
+  runs_on_user_machine: true
+  verdict: situational
+  use_when: You work in the terminal and want to see context and limits filling up while you work.
+  notes: It measures usage and does not reduce it. Replaces the current status line, after asking. Reads the session transcript locally; its README describes a restricted process without access to credentials or the network. MIT.
+  evidence:
+    - https://github.com/jarrodwatts/claude-hud
+
+- id: session-report
+  name: session-report
+  kind: plugin
+  categories: [token-efficiency]
+  maintainer: anthropic
+  author: Anthropic
+  source: https://github.com/anthropics/claude-plugins-official/tree/main/plugins/session-report
+  summary: Builds an HTML report of recent Claude Code usage from local transcripts, by project, skill, subagent and most expensive prompts.
+  install:
+    - /plugin install session-report@claude-plugins-official
+  requires:
+    - Node.js
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: true
+  verdict: situational
+  use_when: Usage is higher than expected and you want to see which projects, skills or prompts cause it.
+  notes: Covers the last seven days unless told otherwise. Saves the report in the current folder; it can quote your prompts, so keep it out of the repository.
+  evidence:
+    - https://github.com/anthropics/claude-plugins-official/tree/main/plugins/session-report
+
 - id: caveman
   name: Caveman
   kind: plugin
@@ -371,6 +419,31 @@ tools:
 
 # ───────────────────────── code intelligence ─────────────────────────
 
+- id: understand-anything
+  name: Understand Anything
+  kind: plugin
+  categories: [code-intelligence]
+  maintainer: community
+  author: Egonex / KnowifyLab
+  source: https://github.com/KnowifyLab/Understand-Anything
+  stars: "97.7k (2026-12)"
+  summary: Analyses a codebase into an interactive map of files, functions and dependencies, with guided tours, plain-language explanations and change-impact views.
+  install:
+    - /plugin marketplace add KnowifyLab/Understand-Anything
+    - /plugin install understand-anything@understand-anything
+  requires:
+    - Node.js
+  context_cost: low
+  file_impact: own-folder
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: People need to learn a large, unfamiliar codebase or explain it to newcomers.
+  avoid_when: Small projects, or when only the agent needs the graph — Graphify is aimed at that.
+  notes: The first analysis reads the whole codebase and can use many tokens; later runs cover changed files only. Hooks run at session start and after shell commands, but updating the map after commits is off until you enable it. Checks for a new release once a day. Formerly at Egonex-AI. The hosted sharing service is paid. MIT.
+  evidence:
+    - https://github.com/KnowifyLab/Understand-Anything
+
 - id: lsp-plugins
   name: Language server plugins (11 languages)
   kind: plugin
@@ -433,6 +506,32 @@ tools:
   - open-code-review
   evidence:
     - https://designrevision.com/blog/official-claude-code-plugins.md
+
+- id: codex-plugin-cc
+  name: Codex for Claude Code
+  kind: plugin
+  categories: [code-quality]
+  maintainer: vendor
+  author: OpenAI
+  source: https://github.com/openai/codex-plugin-cc
+  stars: "36.2k (2026-12)"
+  summary: Runs OpenAI's Codex from Claude Code for a second code review, a review that challenges the design, or a delegated task.
+  install:
+    - /plugin marketplace add openai/codex-plugin-cc
+    - /plugin install codex@openai-codex
+    - "# then, inside Claude Code: /codex:setup"
+  requires:
+    - Node.js 18.18+
+    - a ChatGPT account (the free plan works) or an OpenAI API key
+  context_cost: low
+  file_impact: project-files
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: A risky change deserves a second opinion from a different model family.
+  notes: Sends the code under review to OpenAI and counts against Codex limits. The two review commands are read-only; a delegated task can edit files. An optional review gate at the end of every turn is off by default, and OpenAI warns it can loop and drain limits. Apache 2.0.
+  evidence:
+    - https://github.com/openai/codex-plugin-cc
 
 - id: pr-review-toolkit
   name: pr-review-toolkit
@@ -744,6 +843,7 @@ tools:
   - unslop-anything
   - interfaces-skills
   - ui-craft
+  - unslop
   notes: "`init` writes PRODUCT.md and `document` writes DESIGN.md; the SKILL.md stays in context once loaded."
   evidence:
     - https://claudemarketplaces.com/plugins/pbakaus-impeccable/impeccable
@@ -799,6 +899,7 @@ tools:
   - hallmark
   - taste-skill
   - unslop-anything
+  - unslop
   notes: The plugin also registers an MCP server (check_anti_slop, tokens_lint, acceptance_bar, score_ui) and can keep design memory in a `.ui-craft/` folder. Much smaller user base than Impeccable.
   evidence:
   - https://github.com/educlopez/ui-craft
@@ -870,6 +971,7 @@ tools:
   conflicts:
   - impeccable
   - ui-craft
+  - unslop
   evidence:
     - https://github.com/Nutlope/hallmark
     - https://mcpservers.org/es/agent-skills/nutlope/hallmark
@@ -895,6 +997,31 @@ tools:
   evidence:
     - https://x-cmd.com/skill/nextlevelbuilder/ui-ux-pro-max-skill
 
+- id: unslop
+  name: Unslop (heydamir)
+  kind: plugin
+  categories: [ui-design]
+  maintainer: community
+  author: Damir Sokolovsky
+  source: https://github.com/heydamir/unslop
+  stars: "34k (2026-12)"
+  summary: Audits an existing screen for AI-looking design signs, proposes a direction, then fixes spacing, colour, icons, copy, type, layout and motion in ordered passes.
+  install:
+    - claude plugin install unslop --marketplace heydamir/unslop
+  requires:
+    - "optional: Playwright and Chromium to copy a live page; FFmpeg for story videos"
+  context_cost: medium
+  file_impact: project-files
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: An existing screen looks AI-generated and needs a redesign, and no other design skill is in use.
+  conflicts: [impeccable, hallmark, taste-skill, unslop-anything, ui-craft]
+  notes: Shows its audit and direction and waits for an answer before editing. Generating a hero image uses a paid image service and is confirmed each time. A different project from unslop-anything. CC BY 4.0, so copies and adaptations need credit.
+  evidence:
+    - https://github.com/heydamir/unslop
+    - https://github.com/heydamir/unslop/blob/main/skills/unslop/SKILL.md
+
 - id: taste-skill
   name: taste-skill
   kind: skill
@@ -914,6 +1041,7 @@ tools:
   conflicts:
   - impeccable
   - ui-craft
+  - unslop
   evidence:
     - https://weihaoqu.github.io/learnAIDoc/wiki/taste-skill-ai-frontend-design/
 
@@ -936,6 +1064,7 @@ tools:
   conflicts:
   - impeccable
   - ui-craft
+  - unslop
   evidence:
     - https://skillsllm.com/skill/unslop-anything
 
@@ -2333,6 +2462,32 @@ tools:
   evidence:
     - https://developertoolkit.ai/en/ecosystem/mcp/web-research-mcp.md
 
+- id: agent-reach
+  name: Agent Reach
+  kind: cli
+  categories: [research]
+  maintainer: community
+  author: Neo Reid (Panniantong)
+  source: https://github.com/Panniantong/Agent-Reach
+  stars: "124k (2026-12)"
+  summary: Read-only search and reading across the web, GitHub, YouTube, Reddit, LinkedIn, X, Instagram and Chinese platforms.
+  install:
+    - uv tool install https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip
+    - agent-reach setup
+  requires:
+    - uv
+    - "optional: your own logins for Reddit, X, Instagram and similar sites"
+  context_cost: low
+  file_impact: own-folder
+  paid: optional
+  runs_on_user_machine: true
+  verdict: avoid
+  avoid_when: Any account you care about. Its login channels copy site sessions from Chrome into an automated background browser, and its own README warns that platforms may restrict accounts used this way. Use last30days, Exa or Firecrawl, and yt-dlp for transcripts.
+  notes: The channels that need no login (web, GitHub, YouTube) do not carry that risk, but other entries here already cover them. The project itself recommends a secondary account. The PyPI package of the same name is unrelated. MIT.
+  evidence:
+    - https://github.com/Panniantong/Agent-Reach/blob/main/docs/README_en.md
+    - https://github.com/Panniantong/Agent-Reach/blob/main/agent_reach/runtime/session_reuse.py
+
 # ───────────────────────── collections ─────────────────────────
 
 - id: everything-claude-code
@@ -2548,6 +2703,29 @@ tools:
   notes: Its purpose is editing CLAUDE.md, so review the diff.
   evidence:
   - https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-md-management
+
+- id: elephant-goldfish-model
+  name: Elephant-Goldfish Model (EGM)
+  kind: plugin
+  categories: [code-quality, essentials]
+  maintainer: community
+  author: Google (not an officially supported product)
+  source: https://github.com/google/elephant-goldfish-model
+  stars: "28.3k (2026-12)"
+  summary: Drafts a design document with full context, then has fresh reviewers that never saw the conversation check it against the code before anything is built.
+  install:
+    - claude plugin marketplace add google/elephant-goldfish-model
+    - claude plugin install egm@egm
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: A change is large or costly enough to deserve a written design reviewed before coding.
+  avoid_when: Small changes — several reviewers read the document and code separately, which uses many tokens.
+  notes: Each review stage writes a report file and waits for your decision. Its own README says it does not replace code review or tests. Superpowers also plans before coding; use one planning workflow per task. Apache 2.0.
+  evidence:
+    - https://github.com/google/elephant-goldfish-model
 
 - id: feature-dev
   name: feature-dev

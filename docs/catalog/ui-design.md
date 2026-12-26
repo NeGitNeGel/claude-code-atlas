@@ -1,6 +1,6 @@
 # UI design and front-end craft
 
-<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-25 · [how verdicts are decided](../decision-framework.md)</sub>
+<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-26 · [how verdicts are decided](../decision-framework.md)</sub>
 
 | Tool | Verdict | Kind | Context cost | Writes to |
 | --- | --- | --- | --- | --- |
@@ -26,6 +26,7 @@
 | [theme-factory (Anthropic example skill)](#theme-factory-anthropic-example-skill) | 🟡 situational | skill | low | none |
 | [UI Craft](#ui-craft) | 🟡 situational | plugin | medium | own folder |
 | [UI UX Pro Max](#ui-ux-pro-max) | 🟡 situational | plugin | medium | own folder |
+| [Unslop (heydamir)](#unslop-heydamir) | 🟡 situational | plugin | medium | project files |
 | [visual-explainer](#visual-explainer) | 🟡 situational | skill | low | own folder |
 | [Open Design](#open-design) | 🧺 cherry-pick | collection | high | own folder |
 | [taste-skill](#taste-skill) | 🔴 avoid | skill | medium | none |
@@ -67,7 +68,7 @@ Builds on Anthropic's frontend-design with 24 commands (shape, critique, audit, 
 | Writes to | **project files** |
 | Paid | no |
 | Needs your own machine | no |
-| Conflicts with | frontend-design, hallmark, taste-skill, unslop-anything, interfaces-skills, ui-craft |
+| Conflicts with | frontend-design, hallmark, taste-skill, unslop-anything, interfaces-skills, ui-craft, unslop |
 | Notes | `init` writes PRODUCT.md and `document` writes DESIGN.md; the SKILL.md stays in context once loaded. |
 | Source | <https://github.com/pbakaus/impeccable> |
 
@@ -291,7 +292,7 @@ Opinionated anti-generic design rules, 22 themes, design DNA from a URL or scree
 | Writes to | **project files** |
 | Paid | no |
 | Needs your own machine | no |
-| Conflicts with | impeccable, ui-craft |
+| Conflicts with | impeccable, ui-craft, unslop |
 | Source | <https://github.com/Nutlope/hallmark> |
 
 ```text
@@ -495,7 +496,7 @@ Design-engineering skill with anti-slop rules, a craft checklist, 25 slash comma
 | Writes to | own folder |
 | Paid | no |
 | Needs your own machine | no |
-| Conflicts with | impeccable, frontend-design, hallmark, taste-skill, unslop-anything |
+| Conflicts with | impeccable, frontend-design, hallmark, taste-skill, unslop-anything, unslop |
 | Notes | The plugin also registers an MCP server (check_anti_slop, tokens_lint, acceptance_bar, score_ui) and can keep design memory in a `.ui-craft/` folder. Much smaller user base than Impeccable. |
 | Source | <https://github.com/educlopez/ui-craft> |
 
@@ -528,6 +529,30 @@ Searchable database of UI styles, palettes, font pairings and chart types; propo
 ```
 
 <sub>Evidence: [1](https://x-cmd.com/skill/nextlevelbuilder/ui-ux-pro-max-skill)</sub>
+
+### Unslop (heydamir)
+
+🟡 situational · plugin · community (Damir Sokolovsky) · ★ 34k (2026-12)
+
+Audits an existing screen for AI-looking design signs, proposes a direction, then fixes spacing, colour, icons, copy, type, layout and motion in ordered passes.
+
+| | |
+| --- | --- |
+| Use when | An existing screen looks AI-generated and needs a redesign, and no other design skill is in use. |
+| Context cost | medium |
+| Writes to | **project files** |
+| Paid | optional |
+| Needs your own machine | no |
+| Requires | optional: Playwright and Chromium to copy a live page; FFmpeg for story videos |
+| Conflicts with | impeccable, hallmark, taste-skill, unslop-anything, ui-craft |
+| Notes | Shows its audit and direction and waits for an answer before editing. Generating a hero image uses a paid image service and is confirmed each time. A different project from unslop-anything. CC BY 4.0, so copies and adaptations need credit. |
+| Source | <https://github.com/heydamir/unslop> |
+
+```text
+claude plugin install unslop --marketplace heydamir/unslop
+```
+
+<sub>Evidence: [1](https://github.com/heydamir/unslop) · [2](https://github.com/heydamir/unslop/blob/main/skills/unslop/SKILL.md)</sub>
 
 ### visual-explainer
 
@@ -587,7 +612,7 @@ Anti-generic front-end rules for landing pages and portfolios.
 | Writes to | none |
 | Paid | no |
 | Needs your own machine | no |
-| Conflicts with | impeccable, ui-craft |
+| Conflicts with | impeccable, ui-craft, unslop |
 | Source | <https://github.com/Leonxlnx/taste-skill> |
 
 ```text
@@ -609,7 +634,7 @@ Finds and fixes AI-looking UI and UX in web and mobile apps.
 | Writes to | **project files** |
 | Paid | no |
 | Needs your own machine | no |
-| Conflicts with | impeccable, ui-craft |
+| Conflicts with | impeccable, ui-craft, unslop |
 | Source | <https://github.com/erkamyaman/unslop-anything> |
 
 ```text

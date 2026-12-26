@@ -333,3 +333,26 @@ shadcn:
   - a recent Node runtime
   - a project that uses shadcn/ui, or a new one created with its command-line tool
   notes: "When it loads, the skill runs the latest shadcn command-line tool to read the project's setup, and it pre-approves that tool's commands. It keeps components consistent but does not give the project a look of its own: in one author's informal dashboard comparison the skill alone changed little, while a detailed brief and a brand file changed more. MIT."
+claude-hud:
+  requires:
+  - a recent Node runtime (22.18 or later)
+  - a recent Claude Code (2.1.260 or later)
+  notes: It measures usage and does not reduce it. Replaces the current status line, after asking. Reads the session transcript locally; its README describes a restricted process without access to sign-in data or the network. MIT.
+session-report:
+  summary: Builds an HTML report of recent Claude Code usage from local transcripts, by project, skill, helper agent and most expensive prompts.
+  requires:
+  - a recent Node runtime
+codex-plugin-cc:
+  requires:
+  - a recent Node runtime (18.18 or later)
+  - a ChatGPT account (the free plan works) or a paid OpenAI API account
+elephant-goldfish-model:
+  avoid_when: Small changes — several reviewers read the document and code separately, which uses a lot of model capacity.
+understand-anything:
+  requires:
+  - a recent Node runtime
+  notes: The first analysis reads the whole codebase and can use a lot of model capacity; later runs cover changed files only. Small scripts run automatically at session start and after terminal commands, but updating the map after commits is off until you enable it. Checks for a new release once a day. Formerly at Egonex-AI. The hosted sharing service is paid. MIT.
+agent-reach:
+  requires:
+  - a Python tool runner
+  - "optional: your own logins for Reddit, X, Instagram and similar sites"

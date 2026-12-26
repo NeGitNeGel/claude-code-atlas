@@ -1,6 +1,6 @@
 # Web animation and motion
 
-<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-25 · [how verdicts are decided](../decision-framework.md)</sub>
+<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-26 · [how verdicts are decided](../decision-framework.md)</sub>
 
 | Tool | Verdict | Kind | Context cost | Writes to |
 | --- | --- | --- | --- | --- |
@@ -256,7 +256,7 @@ Design-engineering skill with anti-slop rules, a craft checklist, 25 slash comma
 | Writes to | own folder |
 | Paid | no |
 | Needs your own machine | no |
-| Conflicts with | impeccable, frontend-design, hallmark, taste-skill, unslop-anything |
+| Conflicts with | impeccable, frontend-design, hallmark, taste-skill, unslop-anything, unslop |
 | Notes | The plugin also registers an MCP server (check_anti_slop, tokens_lint, acceptance_bar, score_ui) and can keep design memory in a `.ui-craft/` folder. Much smaller user base than Impeccable. |
 | Source | <https://github.com/educlopez/ui-craft> |
 

@@ -13,7 +13,7 @@ a decision framework, starter kits for common projects, and a plugin that applie
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/NeGitNeGel/claude-code-atlas/badge)](https://scorecard.dev/viewer/?uri=github.com/NeGitNeGel/claude-code-atlas)
 
 <!-- atlas:count -->
-**211 tools** · last reviewed **2026-12-25**
+**218 tools** · last reviewed **2026-12-26**
 <!-- /stack-atlas:count -->
 
 [Türkçe](README.tr.md)
@@ -70,15 +70,15 @@ The atlas answers a narrower question: **for the project in front of you, what i
 <!-- atlas:categories -->
 | Category | Tools | Start with |
 | --- | --- | --- |
-| [Essentials for any project](docs/catalog/essentials.md) | 16 | find-skills, claude-code-setup, Superpowers |
-| [Token efficiency and output style](docs/catalog/token-efficiency.md) | 7 | — |
-| [Code intelligence (language servers, codebase graphs)](docs/catalog/code-intelligence.md) | 5 | Context7, Language server plugins (11 languages) |
-| [Code review, security and repo workflow](docs/catalog/code-quality.md) | 17 | security-guidance, Superpowers, code-review |
+| [Essentials for any project](docs/catalog/essentials.md) | 17 | find-skills, claude-code-setup, Superpowers |
+| [Token efficiency and output style](docs/catalog/token-efficiency.md) | 9 | — |
+| [Code intelligence (language servers, codebase graphs)](docs/catalog/code-intelligence.md) | 6 | Context7, Language server plugins (11 languages) |
+| [Code review, security and repo workflow](docs/catalog/code-quality.md) | 19 | security-guidance, Superpowers, code-review |
 | [Web apps, backends and deployment](docs/catalog/web.md) | 30 | Playwright, Vercel agent-skills, Web Quality Skills |
 | [Databases](docs/catalog/databases.md) | 9 | Supabase agent skills, Neon skills, MongoDB skills |
 | [Cloud, infrastructure and observability](docs/catalog/cloud.md) | 10 | AWS Agent Toolkit, Azure skills, HashiCorp skills |
 | [Languages and frameworks](docs/catalog/languages.md) | 9 | Angular skills, Vue skills, Svelte plugin |
-| [UI design and front-end craft](docs/catalog/ui-design.md) | 26 | Impeccable, frontend-design, Vercel agent-skills |
+| [UI design and front-end craft](docs/catalog/ui-design.md) | 27 | Impeccable, frontend-design, Vercel agent-skills |
 | [Web animation and motion](docs/catalog/motion.md) | 12 | GSAP skills (official), HyperFrames, pixelfx |
 | [Video production and editing](docs/catalog/video.md) | 16 | HyperFrames, Remotion, ffmpeg-skill |
 | [Voice, music and sound](docs/catalog/audio.md) | 9 | ffmpeg-skill, ElevenLabs, LiveKit skills |
@@ -92,7 +92,7 @@ The atlas answers a narrower question: **for the project in front of you, what i
 | [Automation and integrations](docs/catalog/automation.md) | 7 | — |
 | [Marketing, SEO and social](docs/catalog/marketing.md) | 7 | Marketing (Anthropic) |
 | [Business functions (sales, finance, legal, product, support)](docs/catalog/business.md) | 5 | Knowledge-work plugins (Anthropic) |
-| [Web research and scraping](docs/catalog/research.md) | 6 | Playwright, Firecrawl |
+| [Web research and scraping](docs/catalog/research.md) | 7 | Playwright, Firecrawl |
 | [Science and academic research](docs/catalog/science.md) | 5 | Manim skills |
 | [Writing, notes and documentation](docs/catalog/writing.md) | 5 | Obsidian skills |
 | [Large collections (cherry-pick only)](docs/catalog/collections.md) | 11 | — |
@@ -114,6 +114,7 @@ A few findings that change what you should install:
 <!-- atlas:avoid -->
 | Tool | Why not |
 | --- | --- |
+| Agent Reach | Any account you care about. Its login channels copy site sessions from Chrome into an automated background browser, and its own README warns that platforms may restrict accounts used this way. Use last30days, Exa or Firecrawl, and yt-dlp for transcripts. |
 | better-godot-mcp | Godot AI is available — larger, more complete, actively released. |
 | Caveman | Adds ~1–1.5k input tokens per turn to save output tokens, and replies get harder to read. |
 | dsh-game-studio | Built for DeepSeek Harness; it does not run in Claude Code. |

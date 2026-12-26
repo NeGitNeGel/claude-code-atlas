@@ -1,6 +1,6 @@
 # Essentials for any project
 
-<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-25 · [how verdicts are decided](../decision-framework.md)</sub>
+<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-26 · [how verdicts are decided](../decision-framework.md)</sub>
 
 | Tool | Verdict | Kind | Context cost | Writes to |
 | --- | --- | --- | --- | --- |
@@ -10,6 +10,7 @@
 | [Context7](#context7) | 🔵 recommended | mcp | low | none |
 | [Superpowers](#superpowers) | 🔵 recommended | plugin | medium | none |
 | [claude-mem](#claude-mem) | 🟡 situational | plugin | high | own folder |
+| [Elephant-Goldfish Model (EGM)](#elephant-goldfish-model-egm) | 🟡 situational | plugin | low | project files |
 | [feature-dev](#feature-dev) | 🟡 situational | plugin | low | none |
 | [GitHub](#github) | 🟡 situational | plugin | medium | none |
 | [gstack](#gstack) | 🟡 situational | collection | medium | settings / hooks / CLAUDE.md |
@@ -155,6 +156,30 @@ Records what Claude does through lifecycle hooks, compresses it with an observer
 ```
 
 <sub>Evidence: [1](https://github.com/thedotmack/claude-mem) · [2](https://www.datacamp.com/pt/tutorial/claude-mem-guide) · [3](https://www.augmentcode.com/learn/claude-mem-persistent-memory-claude-code)</sub>
+
+### Elephant-Goldfish Model (EGM)
+
+🟡 situational · plugin · community (Google (not an officially supported product)) · ★ 28.3k (2026-12)
+
+Drafts a design document with full context, then has fresh reviewers that never saw the conversation check it against the code before anything is built.
+
+| | |
+| --- | --- |
+| Use when | A change is large or costly enough to deserve a written design reviewed before coding. |
+| Avoid when | Small changes — several reviewers read the document and code separately, which uses many tokens. |
+| Context cost | low |
+| Writes to | **project files** |
+| Paid | no |
+| Needs your own machine | no |
+| Notes | Each review stage writes a report file and waits for your decision. Its own README says it does not replace code review or tests. Superpowers also plans before coding; use one planning workflow per task. Apache 2.0. |
+| Source | <https://github.com/google/elephant-goldfish-model> |
+
+```text
+claude plugin marketplace add google/elephant-goldfish-model
+claude plugin install egm@egm
+```
+
+<sub>Evidence: [1](https://github.com/google/elephant-goldfish-model)</sub>
 
 ### feature-dev
 

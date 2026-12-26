@@ -1,6 +1,6 @@
 # Code intelligence (language servers, codebase graphs)
 
-<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-25 · [how verdicts are decided](../decision-framework.md)</sub>
+<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-26 · [how verdicts are decided](../decision-framework.md)</sub>
 
 | Tool | Verdict | Kind | Context cost | Writes to |
 | --- | --- | --- | --- | --- |
@@ -9,6 +9,7 @@
 | [Archify](#archify) | 🟡 situational | skill | low | own folder |
 | [Graphify](#graphify) | 🟡 situational | skill | medium | settings / hooks / CLAUDE.md |
 | [SpannerCG](#spannercg) | 🟡 situational | plugin | low | settings / hooks / CLAUDE.md |
+| [Understand Anything](#understand-anything) | 🟡 situational | plugin | low | own folder |
 
 ### Context7
 
@@ -126,3 +127,28 @@ claude plugin install spannercg@spannercg
 ```
 
 <sub>Evidence: [1](https://github.com/cloudspannerecosystem/spannercg) · [2](https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner)</sub>
+
+### Understand Anything
+
+🟡 situational · plugin · community (Egonex / KnowifyLab) · ★ 97.7k (2026-12)
+
+Analyses a codebase into an interactive map of files, functions and dependencies, with guided tours, plain-language explanations and change-impact views.
+
+| | |
+| --- | --- |
+| Use when | People need to learn a large, unfamiliar codebase or explain it to newcomers. |
+| Avoid when | Small projects, or when only the agent needs the graph — Graphify is aimed at that. |
+| Context cost | low |
+| Writes to | own folder |
+| Paid | optional |
+| Needs your own machine | no |
+| Requires | Node.js |
+| Notes | The first analysis reads the whole codebase and can use many tokens; later runs cover changed files only. Hooks run at session start and after shell commands, but updating the map after commits is off until you enable it. Checks for a new release once a day. Formerly at Egonex-AI. The hosted sharing service is paid. MIT. |
+| Source | <https://github.com/KnowifyLab/Understand-Anything> |
+
+```text
+/plugin marketplace add KnowifyLab/Understand-Anything
+/plugin install understand-anything@understand-anything
+```
+
+<sub>Evidence: [1](https://github.com/KnowifyLab/Understand-Anything)</sub>

@@ -2,7 +2,7 @@
 # left_out lists details that are only on the tool's Atlas page.
 meta:
   schema_version: 1
-  last_reviewed: '2026-12-25'
+  last_reviewed: '2026-12-26'
 categories:
   essentials: Essentials for any project
   context-efficiency: Context efficiency and output style
@@ -162,6 +162,44 @@ tools:
   - caveman
   notes: 'Independent test (JetBrains, 80 paired tasks): code −15%, cost −10.3%, time −11%, against an advertised −54% code
     / −20% cost.'
+- id: claude-hud
+  name: Claude HUD
+  kind: plugin
+  categories:
+  - context-efficiency
+  maintainer: community
+  author: Jarrod Watts
+  summary: Status line that shows context use and subscription limits, with optional lines for tools, agents and todos.
+  requires:
+  - a recent Node runtime (22.18 or later)
+  - a recent Claude Code (2.1.260 or later)
+  context_cost: low
+  file_impact: project-config
+  paid: false
+  runs_on_user_machine: true
+  verdict: situational
+  use_when: You work in the terminal and want to see context and limits filling up while you work.
+  notes: It measures usage and does not reduce it. Replaces the current status line, after asking. Reads the session transcript
+    locally; its README describes a restricted process without access to sign-in data or the network. MIT.
+- id: session-report
+  name: session-report
+  kind: plugin
+  categories:
+  - context-efficiency
+  maintainer: anthropic
+  author: Anthropic
+  summary: Builds an HTML report of recent Claude Code usage from local transcripts, by project, skill, helper agent and most
+    expensive prompts.
+  requires:
+  - a recent Node runtime
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: true
+  verdict: situational
+  use_when: Usage is higher than expected and you want to see which projects, skills or prompts cause it.
+  notes: Covers the last seven days unless told otherwise. Saves the report in the current folder; it can quote your prompts,
+    so keep it out of the repository.
 - id: caveman
   name: Caveman
   kind: plugin
@@ -276,6 +314,27 @@ tools:
   avoid_when: Small projects — the graph costs more to build than it saves.
   notes: Writes a section into project memory and runs automatically before tool calls; document extraction sends file contents
     to the model.
+- id: understand-anything
+  name: Understand Anything
+  kind: plugin
+  categories:
+  - code-intelligence
+  maintainer: community
+  author: Egonex / KnowifyLab
+  summary: Analyses a codebase into an interactive map of files, functions and dependencies, with guided tours, plain-language
+    explanations and change-impact views.
+  requires:
+  - a recent Node runtime
+  context_cost: low
+  file_impact: own-folder
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: People need to learn a large, unfamiliar codebase or explain it to newcomers.
+  avoid_when: Small projects, or when only the agent needs the graph — Graphify is aimed at that.
+  notes: The first analysis reads the whole codebase and can use a lot of model capacity; later runs cover changed files only.
+    Small scripts run automatically at session start and after terminal commands, but updating the map after commits is off
+    until you enable it. Checks for a new release once a day. Formerly at Egonex-AI. The hosted sharing service is paid. MIT.
 - id: lsp-plugins
   name: Language server plugins (11 languages)
   kind: plugin
@@ -323,6 +382,27 @@ tools:
   use_when: Any non-trivial change before merge.
   conflicts:
   - open-code-review
+- id: codex-plugin-cc
+  name: Codex for Claude Code
+  kind: plugin
+  categories:
+  - code-quality
+  maintainer: vendor
+  author: OpenAI
+  summary: Runs OpenAI's Codex from Claude Code for a second code review, a review that challenges the design, or a delegated
+    task.
+  requires:
+  - a recent Node runtime (18.18 or later)
+  - a ChatGPT account (the free plan works) or a paid OpenAI API account
+  context_cost: low
+  file_impact: project-files
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: A risky change deserves a second opinion from a different model family.
+  notes: Sends the code under review to OpenAI and counts against Codex limits. The two review commands are read-only; a delegated
+    task can edit files. An optional review gate at the end of every turn is off by default, and OpenAI warns it can loop
+    and drain limits. Apache 2.0.
 - id: pr-review-toolkit
   name: pr-review-toolkit
   kind: plugin
@@ -556,6 +636,7 @@ tools:
   - unslop-anything
   - interfaces-skills
   - ui-craft
+  - unslop
   notes: Writes product and design notes into the project; its main skill stays in context once loaded.
 - id: frontend-design
   name: frontend-design
@@ -598,6 +679,7 @@ tools:
   - hallmark
   - taste-skill
   - unslop-anything
+  - unslop
   notes: Also registers an MCP server and can keep design memory in its own folder. Much smaller user base than Impeccable.
 - id: theme-factory
   name: theme-factory (Anthropic example skill)
@@ -655,6 +737,7 @@ tools:
   conflicts:
   - impeccable
   - ui-craft
+  - unslop
 - id: ui-ux-pro-max
   name: UI UX Pro Max
   kind: plugin
@@ -672,6 +755,31 @@ tools:
   runs_on_user_machine: false
   verdict: situational
   use_when: Choosing a design system from scratch; can sit next to Impeccable as a reference source.
+- id: unslop
+  name: Unslop (heydamir)
+  kind: plugin
+  categories:
+  - ui-design
+  maintainer: community
+  author: Damir Sokolovsky
+  summary: Audits an existing screen for AI-looking design signs, proposes a direction, then fixes spacing, colour, icons,
+    copy, type, layout and motion in ordered passes.
+  requires:
+  - 'optional: Playwright and Chromium to copy a live page; FFmpeg for story videos'
+  context_cost: medium
+  file_impact: project-files
+  paid: optional
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: An existing screen looks AI-generated and needs a redesign, and no other design skill is in use.
+  conflicts:
+  - impeccable
+  - hallmark
+  - taste-skill
+  - unslop-anything
+  - ui-craft
+  notes: Shows its audit and direction and waits for an answer before editing. Generating a hero image uses a paid image service
+    and is confirmed each time. A different project from unslop-anything. CC BY 4.0, so copies and adaptations need credit.
 - id: taste-skill
   name: taste-skill
   kind: skill
@@ -689,6 +797,7 @@ tools:
   conflicts:
   - impeccable
   - ui-craft
+  - unslop
 - id: unslop-anything
   name: unslop-anything
   kind: skill
@@ -706,6 +815,7 @@ tools:
   conflicts:
   - impeccable
   - ui-craft
+  - unslop
 - id: open-design
   name: Open Design
   kind: collection
@@ -1799,6 +1909,27 @@ tools:
   runs_on_user_machine: false
   verdict: situational
   use_when: Research that needs meaning-based search beyond the built-in web search.
+- id: agent-reach
+  name: Agent Reach
+  kind: cli
+  categories:
+  - research
+  maintainer: community
+  author: Neo Reid (Panniantong)
+  summary: Read-only search and reading across the web, GitHub, YouTube, Reddit, LinkedIn, X, Instagram and Chinese platforms.
+  requires:
+  - a Python tool runner
+  - 'optional: your own logins for Reddit, X, Instagram and similar sites'
+  context_cost: low
+  file_impact: own-folder
+  paid: optional
+  runs_on_user_machine: true
+  verdict: avoid
+  avoid_when: Any account you care about. Its login channels copy site sessions from Chrome into an automated background browser,
+    and its own README warns that platforms may restrict accounts used this way. Use last30days, Exa or Firecrawl, and yt-dlp
+    for transcripts.
+  notes: The channels that need no login (web, GitHub, YouTube) do not carry that risk, but other entries here already cover
+    them. The project itself recommends a secondary account. The PyPI package of the same name is unrelated. MIT.
 - id: everything-claude-code
   name: everything-claude-code (ECC)
   kind: collection
@@ -1956,6 +2087,25 @@ tools:
   verdict: recommended
   use_when: Several people or many sessions rely on the project memory file.
   notes: Its purpose is editing the project memory file, so review the diff.
+- id: elephant-goldfish-model
+  name: Elephant-Goldfish Model (EGM)
+  kind: plugin
+  categories:
+  - code-quality
+  - essentials
+  maintainer: community
+  author: Google (not an officially supported product)
+  summary: Drafts a design document with full context, then has fresh reviewers that never saw the conversation check it against
+    the code before anything is built.
+  context_cost: low
+  file_impact: project-files
+  paid: false
+  runs_on_user_machine: false
+  verdict: situational
+  use_when: A change is large or costly enough to deserve a written design reviewed before coding.
+  avoid_when: Small changes — several reviewers read the document and code separately, which uses a lot of model capacity.
+  notes: Each review stage writes a report file and waits for your decision. Its own README says it does not replace code
+    review or tests. Superpowers also plans before coding; use one planning workflow per task. Apache 2.0.
 - id: feature-dev
   name: feature-dev
   kind: plugin

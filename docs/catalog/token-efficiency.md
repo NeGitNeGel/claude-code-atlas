@@ -1,16 +1,43 @@
 # Token efficiency and output style
 
-<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-25 · [how verdicts are decided](../decision-framework.md)</sub>
+<sub>Generated from `catalog/catalog.yaml` · last reviewed 2026-12-26 · [how verdicts are decided](../decision-framework.md)</sub>
 
 | Tool | Verdict | Kind | Context cost | Writes to |
 | --- | --- | --- | --- | --- |
+| [Claude HUD](#claude-hud) | 🟡 situational | plugin | low | settings / hooks / CLAUDE.md |
 | [claude-mem](#claude-mem) | 🟡 situational | plugin | high | own folder |
 | [Context Mode](#context-mode) | 🟡 situational | plugin | high | own folder |
 | [Graphify](#graphify) | 🟡 situational | skill | medium | settings / hooks / CLAUDE.md |
 | [Headroom](#headroom) | 🟡 situational | cli | low | settings / hooks / CLAUDE.md |
 | [Ponytail](#ponytail) | 🟡 situational | plugin | high | none |
+| [session-report](#session-report) | 🟡 situational | plugin | low | project files |
 | [Caveman](#caveman) | 🔴 avoid | plugin | high | none |
 | [RTK (Rust Token Killer)](#rtk-rust-token-killer) | 🔴 avoid | cli | high | settings / hooks / CLAUDE.md |
+
+### Claude HUD
+
+🟡 situational · plugin · community (Jarrod Watts) · ★ 29.4k (2026-12)
+
+Status line that shows context use and subscription limits, with optional lines for tools, agents and todos.
+
+| | |
+| --- | --- |
+| Use when | You work in the terminal and want to see context and limits filling up while you work. |
+| Context cost | low |
+| Writes to | **settings / hooks / CLAUDE.md** |
+| Paid | no |
+| Needs your own machine | yes |
+| Requires | Node.js 22.18+, Claude Code 2.1.260+ |
+| Notes | It measures usage and does not reduce it. Replaces the current status line, after asking. Reads the session transcript locally; its README describes a restricted process without access to credentials or the network. MIT. |
+| Source | <https://github.com/jarrodwatts/claude-hud> |
+
+```text
+/plugin marketplace add jarrodwatts/claude-hud
+/plugin install claude-hud@claude-hud
+# then, inside Claude Code: /hud
+```
+
+<sub>Evidence: [1](https://github.com/jarrodwatts/claude-hud)</sub>
 
 ### claude-mem
 
@@ -136,6 +163,29 @@ Stops the agent over-building; every reply ends with what was skipped and the ri
 ```
 
 <sub>Evidence: [1](https://blog.jetbrains.com/ai/2026/07/ponytail-skill-claude-tested/) · [2](https://gitee.com/devai/ponytail)</sub>
+
+### session-report
+
+🟡 situational · plugin · Anthropic (Anthropic)
+
+Builds an HTML report of recent Claude Code usage from local transcripts, by project, skill, subagent and most expensive prompts.
+
+| | |
+| --- | --- |
+| Use when | Usage is higher than expected and you want to see which projects, skills or prompts cause it. |
+| Context cost | low |
+| Writes to | **project files** |
+| Paid | no |
+| Needs your own machine | yes |
+| Requires | Node.js |
+| Notes | Covers the last seven days unless told otherwise. Saves the report in the current folder; it can quote your prompts, so keep it out of the repository. |
+| Source | <https://github.com/anthropics/claude-plugins-official/tree/main/plugins/session-report> |
+
+```text
+/plugin install session-report@claude-plugins-official
+```
+
+<sub>Evidence: [1](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/session-report)</sub>
 
 ### Caveman
 
